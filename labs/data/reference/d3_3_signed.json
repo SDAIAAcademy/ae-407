@@ -1,0 +1,17 @@
+{
+ "R02": {
+  "owner": "The security architect",
+  "signatory": "The case-work supervisor",
+  "review_days": 90
+ },
+ "R01": {
+  "owner": "The security architect",
+  "signatory": "The case-work supervisor",
+  "review_days": 90
+ },
+ "R03": {
+  "owner": "The security architect",
+  "signatory": "The case-work supervisor",
+  "review_days": 180
+ }
+}
