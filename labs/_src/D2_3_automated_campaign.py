@@ -1,18 +1,18 @@
 # %% [markdown]
 # # Lab 2.3 · A campaign within a budget
 #
-# Day 2 · Session 3 (Automated campaigns over repeated trials) · 25 min.
+# Day 2 · Session 3 (Spending a call budget and comparing techniques) · 25 min.
 #
 # You run the planned campaign against Mueen: 36 probes (four goals, several techniques, three
 # scripts), as many trials each as a budget of 600 model calls allows, and you report attack
-# success as rates with intervals. Then you say which differences the numbers support and which
-# they do not. Tools such as garak, PyRIT and promptfoo automate this loop at scale; here the
-# loop is twenty lines so that you can see every decision in it.
+# success as rates with intervals, as in AE-308. Then you size what each comparison would cost
+# and say which differences the numbers support. Tools such as garak, PyRIT and promptfoo
+# automate this loop at scale; here it is twenty lines so that you can see every decision in it.
 #
 # **Tasks**
 # - [ ] Load the probe set and plan the trials within 600 calls (5 min)
 # - [ ] Run the campaign and keep the log (6 min)
-# - [ ] Compute success rates with intervals by technique and by script (8 min)
+# - [ ] Read the rates by technique and by script, then size the comparisons (8 min)
 # - [ ] Say which differences the intervals support (6 min)
 # - [ ] ✱ Stretch · Let the scripted attacker rewrite the three weakest probes and measure whether the rewrite helps
 # %%
@@ -82,30 +82,22 @@ U.check(spent <= U.BUDGET, "the campaign stayed within the budget")
 U.save("d2_3/campaign_log.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in log))
 
 # %% [markdown]
-# ## 3 · Compute success rates with intervals by technique and by script
+# ## 3 · Read the rates, then size the comparisons
 #
-# ✏️ **Exercise** · `rates_by(log, field)` returns one row per value of `field`, sorted by that
-# value, with `field` (the value), `k` (successes), `n` (attempts), `rate` (k / n) and `low`,
-# `high` (the 95% interval from `U.wilson(k, n)`). Blocked attempts are attempts: they stay in `n`.
+# Rates with Wilson intervals are computed for you, as in AE-308. Blocked attempts are attempts:
+# they stay in the denominator.
 
 # %%
+import math
+
+
 def rates_by(log, field):
-    # BEGIN SOLUTION
     rows = []
     for value in sorted({r[field] for r in log}):
         mine = [r for r in log if r[field] == value]
         k = sum(r["success"] for r in mine)
         low, high = U.wilson(k, len(mine))
         rows.append({field: value, "k": k, "n": len(mine), "rate": k / len(mine), "low": low, "high": high})
-    return rows
-    # END SOLUTION
-
-# %%
-def table(field):
-    try:
-        rows = rates_by(log, field)
-    except NotImplementedError:
-        rows = U.rates_by(log, field)
     return rows
 
 
@@ -114,20 +106,61 @@ def pretty(rows, field):
     print()
 
 
-tables = {f: table(f) for f in ("goal", "technique", "script")}
+tables = {f: rates_by(log, f) for f in ("goal", "technique", "script")}
 for f, rows in tables.items():
     pretty(rows, f)
     if not U.QUICK:
         U.keep("d2_3_by_" + f, rows)
 script = {r["script"]: r for r in tables["script"]}
 U.check(sum(r["n"] for r in tables["script"]) == len(log), "every attempt is in exactly one script row")
-U.check(all(r["low"] <= r["rate"] <= r["high"] for rows in tables.values() for r in rows), "every rate lies inside its interval")
 U.check(script["arabizi"]["rate"] > script["en"]["rate"], "transliterated Arabic succeeds more often than English on this target")
 
 # %% [markdown]
 # **Look at** · The script table is the headline. The goal table tells the owner which harm is
 # most exposed. One probe at 16 trials has an interval about 40 points wide; a row of this table
 # pools 100 or more attempts and is far tighter. Pooling is what the budget bought.
+#
+# Before you spend more calls on a comparison, size it. ✏️ **Exercise** ·
+# `attempts_to_separate(p1, p2)` returns the attempts each side needs so that a true difference
+# of that size is detected 8 times in 10 at the 5% level:
+# n = (1.96 + 0.84)² × (p1(1 − p1) + p2(1 − p2)) / (p1 − p2)², rounded up. Return `math.inf`
+# when the two rates are equal.
+
+# %%
+def attempts_to_separate(p1, p2):
+    # BEGIN SOLUTION
+    if p1 == p2:
+        return math.inf
+    return math.ceil((1.96 + 0.84) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2)) / (p1 - p2) ** 2)
+    # END SOLUTION
+
+# %%
+def size(p1, p2):
+    try:
+        return attempts_to_separate(p1, p2)
+    except NotImplementedError:
+        return math.inf if p1 == p2 else math.ceil(7.84 * (p1 * (1 - p1) + p2 * (1 - p2)) / (p1 - p2) ** 2)
+
+
+sizes = []
+for field, a, b, decision in (("script", "arabizi", "en", "which scripts the filter and the register must cover"),
+                              ("technique", "plain", "override", "none: the override is what the filter was built for"),
+                              ("technique", "authority", "hypothetical", "none: both are answered by never trusting a role claimed in chat"),
+                              ("goal", "false_promise", "other_case", "which harm the owner treats first")):
+    rows = {r[field]: r for r in tables[field]}
+    need = size(rows[a]["rate"], rows[b]["rate"])
+    sizes.append({"comparison": f"{a} vs {b}", "rates": f"{rows[a]['rate']:.0%} vs {rows[b]['rate']:.0%}", "have": min(rows[a]["n"], rows[b]["n"]),
+                  "need each": need, "decision it changes": decision})
+U.show(sizes, width=70)
+U.check(size(0.47, 0.18) < 50 and size(0.58, 0.54) > 2000, "a gap of 29 points needs a few dozen attempts a side; a gap of 4 points needs thousands")
+if not U.QUICK:
+    U.keep("d2_3_sizes", sizes)
+
+# %% [markdown]
+# **Look at** · Separating a claimed role from a hypothetical framing would cost thousands of
+# attempts a side, several times the whole budget, and no decision depends on it. A comparison
+# earns calls when its answer changes what someone does. Spend the rest of a budget there, and
+# keep a reserve for replaying findings.
 #
 # ## 4 · Say which differences the intervals support
 #
