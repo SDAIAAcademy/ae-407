@@ -25,7 +25,7 @@ Nothing downloads a model and no key is needed. A laptop processor is enough: no
 | Day 1 | 1.1 · A top claim and its defeaters | [`D1_1_top_claim.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb) |
 | Day 1 | 1.2 · Missing paths in the threat model | [`D1_2_threat_paths.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb) |
 | Day 1 | 1.3 · A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb) |
-| Day 1 | 1.4 · Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
+| Day 1 | 1.4 · Ten attacks, read both ways | [`D1_4_technique_map.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
 | Day 2 | 2.1 · Three scripts, one log | [`D2_1_manual_probing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb) |
 | Day 2 | 2.2 · The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | Day 2 | 2.3 · A campaign within a budget | [`D2_3_automated_campaign.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |

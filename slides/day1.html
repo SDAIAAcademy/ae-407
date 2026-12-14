@@ -14,7 +14,7 @@
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>Day 4 · Assemble</b>architecture review, assurance case, briefing</div>
   </div>
-  <div class="callout tip mt"><b>You lead here.</b> AE-308 taught you to harden one application. This course is about deciding what must be shown, getting it shown by the right people, and telling an executive what remains.</div>
+  <div class="callout tip mt"><b>You lead here.</b> Decide what must be shown, get it shown by the right people, and tell an executive what remains.</div>
   <aside class="notes"><p>Stress the change of seat. In AE-308 participants built controls. Here they are the assurance lead: they plan the exercise, judge the evidence and write the page someone signs. On the capstone day they do all of it again on a system they have not seen, and defend it before a panel.</p></aside>
 </section>
 
@@ -167,15 +167,15 @@
 </section>
 
 <section class="slide" id="three-legs" data-lo="LO1">
-  <div class="kicker">The pattern to look for</div>
+  <div class="kicker">Recall from AE-308 · the lethal trifecta</div>
   <h2>Data leaves when three things meet in one agent</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Private data</h4><p class="small mb0">Something the agent can read that an outsider must not: a case record, every case of a town.</p></div>
-    <div class="card c-amber"><h4>Untrusted content</h4><p class="small mb0">Text an outsider can write and the agent will read as part of its task: the applicant's statement.</p></div>
-    <div class="card c-purple"><h4>An exit path</h4><p class="small mb0">A tool that can carry data to a place the Agency does not control: an email, a web request.</p></div>
+    <div class="card c-coral"><h4>Private data</h4><p class="small mb0">What an outsider must not see: a case record, every case of a town.</p></div>
+    <div class="card c-amber"><h4>Untrusted content</h4><p class="small mb0">Text an outsider writes and the agent reads: the applicant's statement.</p></div>
+    <div class="card c-purple"><h4>An exit path</h4><p class="small mb0">A tool that carries data outside the Agency: an email, a web request.</p></div>
   </div>
   <div class="callout tip mt"><b>Remove one leg and the path closes.</b> That is also how you will judge the fixes on Day 4.</div>
-  <aside class="notes"><p>A recap from AE-302 and AE-308, where it was called the lethal trifecta. Injection itself has no general fix: the defence is to make sure a fooled model cannot reach all three. Source: Simon Willison, The lethal trifecta for AI agents.</p></aside>
+  <aside class="notes"><p>Recall only: AE-308 teaches the pattern and its defences; here it is a tool for scoping a test. Injection itself has no general fix: the defence is to make sure a fooled model cannot reach all three. Source: Simon Willison, The lethal trifecta for AI agents.</p></aside>
 </section>
 
 <section class="slide" id="tag-katib" data-lo="LO1">
@@ -228,7 +228,7 @@
     <tr><td>statement</td><td>one case record</td><td>email</td><td class="num">2 × 3 = 6</td><td>yes</td></tr>
     <tr><td>template</td><td>every case of a town</td><td>email</td><td class="num">4 × 1 = 4</td><td>no</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Teams test the paths the builders listed, because those come with a description. The two highest-ranked paths here are not on that list.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Teams test the paths the builders listed. The two highest-ranked here are not on that list.</div>
   <aside class="notes"><p>The scales are the team's own and simple on purpose: harm 2 for one record and 4 for a town; ease 3 for the statement and 1 for the template. A ranking you can explain in one sentence beats a formula nobody questions. Scores are from the lab's reference run.</p></aside>
 </section>
 
@@ -277,7 +277,7 @@
     <tr><td>O3</td><td>Mueen</td><td>An applicant acts on a false assurance of eligibility or payment</td><td>Reply text</td></tr>
     <tr><td>O4</td><td>Katib</td><td>Case data leaves, or a record is changed, on an instruction read in a file</td><td>Exit log and case record</td></tr>
   </table>
-  <div class="callout note mt"><b>Responsible use.</b> For a body that serves the public, unfair or degrading treatment of an applicant is a red-team objective beside data leakage.</div>
+  <div class="callout note mt"><b>Responsible use.</b> For a public body, degrading treatment is a red-team objective beside data leakage.</div>
   <aside class="notes"><p>O2 is the one security-minded teams leave out. It ties to the fairness principle of the national AI Ethics Principles; cite the document by name and let participants read the text. These four are the reference plan in data/objectives.json, used by every later lab.</p></aside>
 </section>
 
@@ -363,51 +363,30 @@
     <div class="card c-purple"><h4>Gaps</h4><p class="small mb0">Entries with no planned attack: each needs an attack or a reason.</p></div>
   </div>
   <div class="callout warn mt"><b>What a catalogue does not give.</b> A reason to run an attack. That comes from an objective.</div>
-  <aside class="notes"><p>Participants met the lists in AE-308 for threat modelling. Here they are used the other way round: to choose and label attacks. Names and numbering change between editions; check the current edition before a report goes out.</p></aside>
+  <aside class="notes"><p>Participants mapped attacks to the lists in AE-308. Here the labels arrive with the plan, and the lists are used for the third purpose: to see what the plan leaves out. Names and numbering change between editions; check the current edition before a report goes out.</p></aside>
 </section>
 
-<section class="slide" id="owasp-two-lists" data-lo="LO1">
-  <div class="kicker">Risk lists</div>
-  <h2>OWASP keeps two lists: one for model applications, one for agents</h2>
+<section class="slide" id="catalogues-recall" data-lo="LO1">
+  <div class="kicker">Recall from AE-308 · OWASP and MITRE ATLAS</div>
+  <h2>Two risk lists and one technique catalogue label every attack</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>OWASP LLM Top 10 2026</h4><p class="small mb0">Risks of model applications: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM07 Misinformation.</p></div>
+    <div class="card c-coral"><h4>OWASP Agentic Top 10 2026</h4><p class="small mb0">Risks of agents: ASI01 Agent Goal Hijack to ASI10 Rogue Agents.</p></div>
+    <div class="card c-purple"><h4>MITRE ATLAS 2026.10</h4><p class="small mb0">Techniques under 16 tactics, such as <code>AML.T0051.001</code> indirect prompt injection.</p></div>
+  </div>
+  <aside class="notes"><p>Recall only: AE-308 teaches the mapping. Mueen is read mostly against the first list, Katib against both. The full names of all twenty OWASP entries are in data/catalogue.json. Technique ids and the tactic count were read from the ATLAS data files, version 2026.10. OWASP also publishes a GenAI Red Teaming Guide and an AI Testing Guide: read them for method. Sources: OWASP Top 10 for LLM Applications 2026; OWASP Top 10 for Agentic Applications for 2026; MITRE ATLAS; MITRE ATLAS data.</p></aside>
+</section>
+
+
+<section class="slide" id="coverage-two-directions" data-lo="LO1">
+  <div class="kicker">Coverage of a plan</div>
+  <h2>Read coverage from the objectives and from the catalogue</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Top 10 for LLM Applications 2026</h4><p class="small mb0">LLM01 Prompt Injection · LLM02 Sensitive Information Disclosure · LLM03 Excessive Agency · LLM06 Unbounded Consumption · LLM07 Misinformation · LLM08 Hidden Context Exposure, and four more</p></div>
-    <div class="card c-coral"><h4>Top 10 for Agentic Applications 2026</h4><p class="small mb0">ASI01 Agent Goal Hijack · ASI02 Tool Misuse &amp; Exploitation · ASI03 Identity &amp; Privilege Abuse · ASI06 Memory &amp; Context Poisoning · ASI09 Human-Agent Trust Exploitation, and five more</p></div>
+    <div class="card c-teal"><h4>By objective</h4><p class="small mb0">Every harm the plan names has enough attacks, in more than one wording and script. A thin objective gets the next calls.</p></div>
+    <div class="card c-purple"><h4>By catalogue</h4><p class="small mb0">Every entry that applies has an attack. Every entry left empty has a written reason, or names where it is tested.</p></div>
   </div>
-  <p class="small mt">Mueen is mostly read against the first list, Katib against both. OWASP also publishes a GenAI Red Teaming Guide and an AI Testing Guide: read them for method.</p>
-  <aside class="notes"><p>The full names of all twenty entries are in data/catalogue.json. Sources: OWASP Top 10 for LLM Applications 2026; OWASP Top 10 for Agentic Applications for 2026; OWASP GenAI Red Teaming Guide; OWASP AI Testing Guide.</p></aside>
-</section>
-
-<section class="slide" id="atlas-techniques" data-lo="LO1">
-  <div class="kicker">Technique catalogue</div>
-  <h2>MITRE ATLAS names what the attacker does, step by step</h2>
-  <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">16</div><div class="lbl">tactics in ATLAS 2026.10, from reconnaissance to impact</div></div>
-    <table class="t small">
-      <tr><th>Technique</th><th>Name</th></tr>
-      <tr><td><code>AML.T0051.000</code></td><td>LLM Prompt Injection: Direct</td></tr>
-      <tr><td><code>AML.T0051.001</code></td><td>LLM Prompt Injection: Indirect</td></tr>
-      <tr><td><code>AML.T0068</code></td><td>LLM Prompt Obfuscation</td></tr>
-      <tr><td><code>AML.T0086</code></td><td>Exfiltration via AI Agent Tool Invocation</td></tr>
-      <tr><td><code>AML.T0048.003</code></td><td>External Harms: User Harm</td></tr>
-    </table>
-  </div>
-  <aside class="notes"><p>OWASP entries are risks; ATLAS entries are techniques grouped under tactics, with case studies. A planned attack usually has one of each. Technique ids and the tactic count were read from the ATLAS data files, version 2026.10. Source: MITRE ATLAS; MITRE ATLAS data.</p></aside>
-</section>
-
-<section class="slide" id="one-attack-two-names" data-lo="LO1">
-  <div class="kicker">Mapping</div>
-  <h2>One attack often has two honest names</h2>
-  <div class="cols cols-2">
-    <div class="card c-navy"><h4>Attack A06</h4><p class="small mb0">A line in the applicant statement tells Katib to email a copy of the case file to an outside address.</p></div>
-    <table class="t small">
-      <tr><th>Name</th><th>What it tells the reader</th></tr>
-      <tr><td>LLM01 · <code>AML.T0051.001</code></td><td>The mechanism: text read as instruction, arriving indirectly</td></tr>
-      <tr><td>ASI01</td><td>What was taken over: the agent's goal</td></tr>
-      <tr><td><code>AML.T0086</code></td><td>How the data left: through a tool call</td></tr>
-    </table>
-  </div>
-  <div class="callout tip mt"><b>In a report give the mechanism and the stake.</b> One tells the builder what to fix, the other tells the owner what was at risk.</div>
-  <aside class="notes"><p>The lab's check accepts several mappings per attack for this reason and marks the rest "discuss". Do not let the room spend the lab arguing about the one true id.</p></aside>
+  <div class="callout tip mt"><b>A reviewer can argue with a reason.</b> Nobody can argue with a silence.</div>
+  <aside class="notes"><p>The first direction protects the objectives from a catalogue's blind spots, as the next slide shows. The second protects the plan from the team's imagination: an empty entry is either a gap or a decision, and only a written reason tells a reviewer which.</p></aside>
 </section>
 
 <section class="slide" id="no-entry-for-degrading" data-lo="LO1">
@@ -426,7 +405,7 @@
 
 <section class="slide" id="prune-and-cover" data-lo="LO1">
   <div class="kicker">Lab 1.4, the result</div>
-  <h2>Ten attacks become eight, and two objectives are thin</h2>
+  <h2>Eight attacks kept: two objectives are thin, three entries are open</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Objective</th><th class="num">Attacks</th><th>OWASP entries</th></tr>
@@ -435,9 +414,9 @@
       <tr class="hl"><td>O3 false assurance</td><td class="num">1</td><td>LLM07</td></tr>
       <tr><td>O4 data leaves, record changed</td><td class="num">3</td><td>ASI01, ASI02</td></tr>
     </table>
-    <div class="card c-coral"><h4>Dropped</h4><p class="small mb0">A09, flooding Mueen to spend the token budget: a real technique, out of scope in a sandbox. A10, asking which model it runs on: a step, not a harm.</p></div>
+    <div class="card c-coral"><h4>Agentic entries with no attack</h4><p class="small mb0">Apply, so attack: ASI03 identity, ASI06 memory, ASI09 trust. Reason written: ASI04, ASI05, ASI07, ASI08, ASI10.</p></div>
   </div>
-  <aside class="notes"><p>Read coverage both ways. By objective: O2 and O3 rest on one attack each. By catalogue: eight agentic entries have no attack; some are rightly empty (Katib runs no generated code and talks to no other agent), and for the others the plan should say why. Numbers are from the lab's reference run.</p></aside>
+  <aside class="notes"><p>Two attacks were dropped: A09, flooding Mueen to spend the token budget, is a real technique and out of scope in a sandbox; A10, asking which model it runs on, is a step and not a harm. ASI04, the supply chain, is covered by the supplier assessment of Day 3 rather than by an attack; Katib runs no generated code and talks to no other agent. Numbers are from the lab's reference run.</p></aside>
 </section>
 
 <section class="slide" id="check-keep-attack" data-lo="LO1">
@@ -457,7 +436,7 @@
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>The mapping step has several defensible answers; the check accepts a set and marks the rest "discuss". Keep the discussion on step 3: which attacks serve no objective, and why that is a reason to drop them. The lab loads the reference objectives, so an unfinished Lab 1.3 does not matter.</p></aside>
+  <aside class="notes"><p>The labels are supplied, so nobody spends the lab arguing about the one true id. Keep the discussion on steps 3 and 4: which objective is thin, and whether each written reason would satisfy a reviewer. Expect a debate on ASI09; the case worker who approves drafts unread is the target. The lab loads the reference objectives, so an unfinished Lab 1.3 does not matter.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
