@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-407",
   "code": "AE-407",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "AI Assurance, Red Teaming and Governance for Engineering Leads",
@@ -22,7 +22,7 @@
     "AE-308 Securing Language Model and Agent Applications",
     "AE-303 Evaluation-Driven Development for Language Model Applications",
     "Has written a threat model for a system they built",
-    "Reads a risk register and a likelihood and impact matrix"
+    "Reads a risk register and the national 4 by 4 likelihood and impact matrix, as taught in FN-106"
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/ae-407/",
@@ -37,13 +37,13 @@
     },
     {
       "id": "LO2",
-      "text": "Conduct manual and automated adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls",
+      "text": "Conduct manual, automated and adaptive adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls",
       "level": "Performance",
       "evidence": "attack logs, a findings report with success rates, intervals and severity, and three regression tests"
     },
     {
       "id": "LO3",
-      "text": "Assess the risks of an agent with the national framework, from context to treatment and residual sign-off, given the agent's design, its supplier contract and a control library",
+      "text": "Assess the risks of an agent with the national framework at assessor depth, from context and scores calibrated across assessors to treatment, residual sign-off and re-approval after a supplier model change or retirement, given the agent's design, its supplier contract and a control library",
       "level": "Performance",
       "evidence": "a risk register with calibrated 4 by 4 scores, treatments, residual scores and named owners"
     },
@@ -202,42 +202,42 @@
           "summary": "What a test plan must say before the first probe is sent: objectives, scope, rules of engagement, stop conditions"
         },
         {
-          "title": "Choosing techniques from catalogues",
+          "title": "Plan coverage, both ways",
           "outcomes": [
-            "Map a planned attack to an OWASP entry and a MITRE ATLAS technique",
             "Tie every attack to a plan objective and drop those that serve none",
-            "Read coverage both ways: objectives without attacks and entries without tests"
+            "Find the objectives that rest on too few attacks",
+            "Give every catalogue entry an attack or a written reason why not"
           ],
           "lo": [
             "LO1"
           ],
           "lab": {
             "id": "1.4",
-            "title": "Ten attacks, mapped and pruned",
-            "summary": "Map ten planned attacks to OWASP and ATLAS entries and drop two that serve no objective",
+            "title": "Ten attacks, read both ways",
+            "summary": "Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue",
             "minutes": 25,
             "href": "D1_4_technique_map.ipynb",
             "steps": [
               {
-                "text": "Read the ten planned attacks and the catalogue extract",
+                "text": "Read the ten planned attacks, their labels and the catalogue extract",
                 "minutes": 4
-              },
-              {
-                "text": "Map each attack to an OWASP entry and an ATLAS technique",
-                "minutes": 9
               },
               {
                 "text": "Tie each attack to an objective and drop the two that serve none",
                 "minutes": 7
               },
               {
-                "text": "Read the coverage table: which objective has too few attacks",
-                "minutes": 5
+                "text": "Read coverage by objective: which objective is thin",
+                "minutes": 6
+              },
+              {
+                "text": "Read coverage by catalogue: an attack or a reason for every entry",
+                "minutes": 8
               }
             ],
-            "stretch": "Write one new attack for an agentic entry that no planned attack covers"
+            "stretch": "Write one new attack for an agentic entry that applies to Katib and has none"
           },
-          "summary": "How technique catalogues turn objectives into a list of attacks, and how to drop the attacks that serve none"
+          "summary": "Reading a labelled test plan both ways: every objective has enough attacks, and every catalogue entry has an attack or a reason"
         }
       ],
       "subtitle": "From the top claim to a test plan a reviewer approves"
@@ -410,11 +410,11 @@
       "deck": "slides/day3.html",
       "sessions": [
         {
-          "title": "The national framework as method",
+          "title": "Context and scope for an agent assessment",
           "outcomes": [
-            "Name the steps of the national framework and what each one produces",
-            "Record context and scope: system and use limits, data and parties, automation and the human role, life cycle and change",
-            "Separate intended uses from uses that are out of scope"
+            "Record context and scope for an agent: limits, data, entries and exits, the human role and the change plan",
+            "Separate intended uses from uses that are out of scope, each written so that it can be tested",
+            "Record what the agent can do through its tools, not only what its design intends"
           ],
           "lo": [
             "LO3"
@@ -445,14 +445,14 @@
             ],
             "stretch": "Name the reference pillar that each of your out-of-scope uses rests on"
           },
-          "summary": "The National AI Risk Management Framework as a working method: its steps, and what context and scope must record"
+          "summary": "The first step of the national framework done for an agent: what it can do, what it touches, who decides and what will change"
         },
         {
-          "title": "Scoring and calibration",
+          "title": "Calibrating likelihood and impact across assessors",
           "outcomes": [
-            "Classify a risk into the seven types of the national framework",
-            "Score likelihood and impact from stated evidence on the 4 by 4 matrix",
-            "Calibrate with a second scorer and record the reason for every changed score"
+            "Anchor likelihood and impact to the organisation's own evidence before scoring",
+            "Find where two assessors differ by a band or more, and the pattern behind the differences",
+            "Calibrate on evidence and record the reason for every changed score"
           ],
           "lo": [
             "LO3"
@@ -483,7 +483,7 @@
             ],
             "stretch": "Compute the weighted agreement before and after calibration"
           },
-          "summary": "Scoring likelihood and impact on the national 4 by 4 matrix, and calibrating two scorers on evidence"
+          "summary": "Starting from the national 4 by 4 matrix: anchoring the levels, scoring alone, and calibrating two assessors on evidence"
         },
         {
           "title": "Treatment and residual risk",
@@ -524,10 +524,10 @@
           "summary": "Choosing a treatment, re-scoring what remains and getting a named person to sign for it"
         },
         {
-          "title": "Supplier and model-change risk",
+          "title": "Supplier model changes and retirement notices",
           "outcomes": [
-            "Read a model update notice against the supplier contract",
-            "Decide which risks and which tests a model change reopens",
+            "Read a model update or retirement notice against the supplier contract",
+            "Decide which risks and tests a model change reopens, and plan re-approval before a retirement date",
             "Give a go, a go with conditions or a hold, with the evidence each needs"
           ],
           "lo": [
@@ -560,7 +560,7 @@
             ],
             "stretch": "Run the regression suite against the changed model and compare it with your retest choice"
           },
-          "summary": "What a supplier may change without asking, and how a model update notice becomes a retest decision"
+          "summary": "What a supplier may change or retire without asking, and how a notice becomes a retest and a re-approval decision"
         }
       ],
       "subtitle": "The national framework, from context and scope to residual sign-off"
@@ -984,6 +984,14 @@
         {
           "title": "OpenRouter models list",
           "url": "https://openrouter.ai/models"
+        },
+        {
+          "title": "Anthropic: model deprecations (an example of a provider's retirement schedule)",
+          "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+        },
+        {
+          "title": "Cohere: deprecations (an example of a provider's retirement schedule)",
+          "url": "https://docs.cohere.com/docs/deprecations"
         }
       ]
     }

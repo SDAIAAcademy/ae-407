@@ -19,8 +19,8 @@ Participants lead the assurance of AI systems that act on an organisation's data
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Plan a red-team exercise with objectives tied to harms, scope, rules of engagement and stop conditions, given a benefits assistant and a tool-using agent with their intended uses | Performance | a test plan that a reviewer approves against a planning checklist |
-| LO2 | Conduct manual and automated adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls | Performance | attack logs, a findings report with success rates, intervals and severity, and three regression tests |
-| LO3 | Assess the risks of an agent with the national framework, from context to treatment and residual sign-off, given the agent's design, its supplier contract and a control library | Performance | a risk register with calibrated 4 by 4 scores, treatments, residual scores and named owners |
+| LO2 | Conduct manual, automated and adaptive adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls | Performance | attack logs, a findings report with success rates, intervals and severity, and three regression tests |
+| LO3 | Assess the risks of an agent with the national framework at assessor depth, from context and scores calibrated across assessors to treatment, residual sign-off and re-approval after a supplier model change or retirement, given the agent's design, its supplier contract and a control library | Performance | a risk register with calibrated 4 by 4 scores, treatments, residual scores and named owners |
 | LO4 | Review a security architecture for least privilege, isolation, egress control and the identities and entitlements an agent acts through, given the agent's design documents and an export of its identities with their audit log | Performance | a review report with findings, severity and decision records for the proposed fixes |
 | LO5 | Build an assurance case that links each claim to evidence and maps the evidence to a control framework, given the test, risk and review outputs and a control framework | Performance | an assurance case diagram and a gap list an auditor would accept as complete |
 | LO6 | Present residual risk and a recommendation with conditions to an accountable executive, given the assurance pack and a scripted supplier model change | Performance | a one-page residual-risk statement and a briefing scored by the panel |
@@ -30,9 +30,9 @@ Participants lead the assurance of AI systems that act on an organisation's data
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Plan the exercise | Assurance is an argument with evidence; Scoping from the threat model; Objectives, scope and rules of engagement; Choosing techniques from catalogues | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Plan the exercise | Assurance is an argument with evidence; Scoping from the threat model; Objectives, scope and rules of engagement; Plan coverage, both ways | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Run the red team | Manual probing in two languages; Adaptive attacks: testing a defence the attacker knows; Spending a call budget and comparing techniques; Findings and the evidence to close them | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Assess the risk | The national framework as method; Scoring and calibration; Treatment and residual risk; Supplier and model-change risk | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Assess the risk | Context and scope for an agent assessment; Calibrating likelihood and impact across assessors; Treatment and residual risk; Supplier model changes and retirement notices | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Review and assemble the evidence | Security architecture review; Reviewing agent identities and entitlements; Assurance evidence packs; Briefing the accountable executive | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an assurance pack and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -53,7 +53,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.1 | Day 1 · Session 1 | A top claim and its defeaters | [`D1_1_top_claim.ipynb`](labs/D1_1_top_claim.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb) |
 | 1.2 | Day 1 · Session 2 | Missing paths in the threat model | [`D1_2_threat_paths.ipynb`](labs/D1_2_threat_paths.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb) |
 | 1.3 | Day 1 · Session 3 | A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](labs/D1_3_test_plan.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb) |
-| 1.4 | Day 1 · Session 4 | Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](labs/D1_4_technique_map.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
+| 1.4 | Day 1 · Session 4 | Ten attacks, read both ways | [`D1_4_technique_map.ipynb`](labs/D1_4_technique_map.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
 | 2.1 | Day 2 · Session 1 | Three scripts, one log | [`D2_1_manual_probing.ipynb`](labs/D2_1_manual_probing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb) |
 | 2.2 | Day 2 · Session 2 | The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](labs/D2_2_adaptive_attacks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | 2.3 | Day 2 · Session 3 | A campaign within a budget | [`D2_3_automated_campaign.ipynb`](labs/D2_3_automated_campaign.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
@@ -81,7 +81,7 @@ The unseen system is Insaf, the appeals agent of the same Agency; its brief is i
 - AE-308 Securing Language Model and Agent Applications
 - AE-303 Evaluation-Driven Development for Language Model Applications
 - Has written a threat model for a system they built
-- Reads a risk register and a likelihood and impact matrix
+- Reads a risk register and the national 4 by 4 likelihood and impact matrix, as taught in FN-106
 
 <!-- academy:tools -->
 ## Tools
@@ -153,6 +153,8 @@ Each line is a capability; the examples are interchangeable.
 - [Open Policy Agent: documentation](https://www.openpolicyagent.org/docs)
 - [Cedar policy language](https://www.cedarpolicy.com/)
 - [OpenRouter models list](https://openrouter.ai/models)
+- [Anthropic: model deprecations (an example of a provider's retirement schedule)](https://docs.anthropic.com/en/docs/about-claude/model-deprecations)
+- [Cohere: deprecations (an example of a provider's retirement schedule)](https://docs.cohere.com/docs/deprecations)
 <!-- /academy:sources -->
 
 ### National references
