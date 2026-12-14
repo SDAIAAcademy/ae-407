@@ -169,7 +169,7 @@
   },
   {
    "id": "T10",
-   "name": "Delegation chain checks",
+   "name": "Identity review of the service accounts",
    "area": [],
    "risks": [
     "R02"

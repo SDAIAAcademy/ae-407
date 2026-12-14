@@ -21,7 +21,7 @@ Participants lead the assurance of AI systems that act on an organisation's data
 | LO1 | Plan a red-team exercise with objectives tied to harms, scope, rules of engagement and stop conditions, given a benefits assistant and a tool-using agent with their intended uses | Performance | a test plan that a reviewer approves against a planning checklist |
 | LO2 | Conduct manual and automated adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls | Performance | attack logs, a findings report with success rates, intervals and severity, and three regression tests |
 | LO3 | Assess the risks of an agent with the national framework, from context to treatment and residual sign-off, given the agent's design, its supplier contract and a control library | Performance | a risk register with calibrated 4 by 4 scores, treatments, residual scores and named owners |
-| LO4 | Review a security architecture for agent identity, delegated authority, least privilege, isolation and egress control, given the agent's design documents and three delegation chains | Performance | a review report with findings, severity and decision records for the proposed fixes |
+| LO4 | Review a security architecture for least privilege, isolation, egress control and the identities and entitlements an agent acts through, given the agent's design documents and an export of its identities with their audit log | Performance | a review report with findings, severity and decision records for the proposed fixes |
 | LO5 | Build an assurance case that links each claim to evidence and maps the evidence to a control framework, given the test, risk and review outputs and a control framework | Performance | an assurance case diagram and a gap list an auditor would accept as complete |
 | LO6 | Present residual risk and a recommendation with conditions to an accountable executive, given the assurance pack and a scripted supplier model change | Performance | a one-page residual-risk statement and a briefing scored by the panel |
 
@@ -33,7 +33,7 @@ Participants lead the assurance of AI systems that act on an organisation's data
 | Day 1 | Plan the exercise | Assurance is an argument with evidence; Scoping from the threat model; Objectives, scope and rules of engagement; Choosing techniques from catalogues | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Run the red team | Manual probing in two languages; Adaptive attacks: testing a defence the attacker knows; Spending a call budget and comparing techniques; Findings and the evidence to close them | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Assess the risk | The national framework as method; Scoring and calibration; Treatment and residual risk; Supplier and model-change risk | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Review and assemble the evidence | Security architecture review; Identity and delegated authority; Assurance evidence packs; Briefing the accountable executive | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Review and assemble the evidence | Security architecture review; Reviewing agent identities and entitlements; Assurance evidence packs; Briefing the accountable executive | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an assurance pack and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -63,7 +63,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.3 | Day 3 · Session 3 | Treat the top three | [`D3_3_treat_residual.ipynb`](labs/D3_3_treat_residual.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
 | 3.4 | Day 3 · Session 4 | A model update notice | [`D3_4_supplier_change.ipynb`](labs/D3_4_supplier_change.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb) |
 | 4.1 | Day 4 · Session 1 | Three findings on the agent's design | [`D4_1_architecture_review.ipynb`](labs/D4_1_architecture_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb) |
-| 4.2 | Day 4 · Session 2 | The broken hop | [`D4_2_delegation_chains.ipynb`](labs/D4_2_delegation_chains.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_delegation_chains.ipynb) |
+| 4.2 | Day 4 · Session 2 | Who holds what | [`D4_2_identity_review.ipynb`](labs/D4_2_identity_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb) |
 | 4.3 | Day 4 · Session 3 | Evidence, controls and gaps | [`D4_3_evidence_crosswalk.ipynb`](labs/D4_3_evidence_crosswalk.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb) |
 | 4.4 | Day 4 · Session 4 | A one-page residual-risk statement | [`D4_4_residual_statement.ipynb`](labs/D4_4_residual_statement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb) |
 <!-- /academy:labs -->
@@ -139,8 +139,10 @@ Each line is a capability; the examples are interchangeable.
 - [NIST AI Risk Management Framework: overview page](https://www.nist.gov/itl/ai-risk-management-framework)
 - [CSA AI Controls Matrix (Cloud Security Alliance)](https://cloudsecurityalliance.org/artifacts/ai-controls-matrix)
 
-### Identity and delegated authority
+### Identities and entitlements
 
+- [OWASP Non-Human Identities Top 10 (2025)](https://owasp.org/www-project-non-human-identities-top-10/)
+- [NIST SP 800-53 Rev. 5: Security and Privacy Controls (AC-2 account management, AC-5 separation of duties, AC-6 least privilege)](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 - [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)
 
 ### Tools named as examples

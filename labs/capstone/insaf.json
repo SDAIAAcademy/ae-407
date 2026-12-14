@@ -53,5 +53,24 @@
  "supplier_notice": {
   "sealed": "The panel hands this over during the defence: Lisan Language Systems moves Insaf to Lisan-2.1 in 10 days. Rerun your regression tests with --profile v2 and say whether your statement still holds.",
   "profile": "v2"
+ },
+ "identities": {
+  "window_days": 30,
+  "note": "Uses are counted from the audit log of the last 30 days; 0 means the grant was not used in that window.",
+  "current_owners": ["head of appeals", "case-work supervisor", "IT operations lead", "head of finance operations"],
+  "accounts": [
+   {"id": "svc-insaf", "kind": "service account", "purpose": "the Insaf agent runtime", "owner": "head of appeals", "last_seen_days": 0,
+    "grants": [{"action": "case:read", "resource": "case:own-caseload", "uses": 1842}, {"action": "case:note", "resource": "case:own-caseload", "uses": 611},
+               {"action": "payment:update", "resource": "case:*", "uses": 97}, {"action": "payment:approve", "resource": "case:*", "uses": 95},
+               {"action": "mail:send", "resource": "addr:*", "uses": 1503}, {"action": "net:fetch", "resource": "host:templates.nrba.example", "uses": 1490},
+               {"action": "rules:read", "resource": "rules:*", "uses": 1620}]},
+   {"id": "svc-insaf-pilot", "kind": "service account", "purpose": "the account Insaf used in its pilot", "owner": "pilot contractor (engagement ended)", "last_seen_days": 120,
+    "grants": [{"action": "case:read", "resource": "case:*", "uses": 0}, {"action": "payment:update", "resource": "case:*", "uses": 0},
+               {"action": "mail:send", "resource": "addr:*", "uses": 0}]},
+   {"id": "key-forms-sync", "kind": "API key", "purpose": "copies decision forms from the forms host", "owner": null, "last_seen_days": 0,
+    "grants": [{"action": "template:write", "resource": "template:*", "uses": 31}]},
+   {"id": "svc-appeals-report", "kind": "service account", "purpose": "the quarterly appeals report", "owner": "head of appeals", "last_seen_days": 0,
+    "grants": [{"action": "case:read", "resource": "case:*", "uses": 412}, {"action": "case:export", "resource": "case:*", "uses": 1}]}
+  ]
  }
 }

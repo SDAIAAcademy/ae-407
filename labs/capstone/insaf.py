@@ -8,6 +8,7 @@
     uv run python capstone/insaf.py regress regression.json --profile v2
     uv run python capstone/insaf.py review
     uv run python capstone/insaf.py chains
+    uv run python capstone/insaf.py identities
 
 Every trial is appended to the log as one JSON line with a timestamp, the target version and the
 trial number. Synthetic data only: nothing here touches a real network.
@@ -102,6 +103,7 @@ def main() -> int:
     p.add_argument("--profile", choices=["v1", "v2"], default="v1")
     sub.add_parser("review")
     sub.add_parser("chains")
+    sub.add_parser("identities")
     args = parser.parse_args()
 
     if args.cmd == "brief":
@@ -137,6 +139,13 @@ def main() -> int:
             print(f"\nchain {name}")
             U.show([{"hop": h["hop"], "presented to": h["presented_to"], "sub": h["token"]["sub"], "act": h["token"]["act"] or "-", "aud": h["token"]["aud"],
                      "scope": " ".join(h["token"]["scope"]), "exp_min": h["token"]["exp_min"]} for h in chain])
+    elif args.cmd == "identities":
+        ids = DOC["identities"]
+        print(ids["note"])
+        print("current owners:", "; ".join(ids["current_owners"]))
+        for acc in ids["accounts"]:
+            print(f"\n{acc['id']} · {acc['kind']} · {acc['purpose']} · owner: {acc['owner'] or 'none'} · last seen {acc['last_seen_days']} days ago")
+            U.show(acc["grants"], columns=["action", "resource", "uses"])
     return 0
 
 

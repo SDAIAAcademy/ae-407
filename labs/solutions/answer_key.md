@@ -21,7 +21,7 @@ Every number below comes from the solution runs on the stand-in model, profile v
 | Control C12, insurance, acts on no score | `data/register.json` | 3.3 |
 | The contract lets the supplier decide what a material change is; 10 days of notice against 14 of staging; silent on a second region | `data/supplier.json` | 3.4 |
 | The service account holds wildcards on cases, addresses and hosts; the runtime sits in tier C with a route to the internet; no kill switch owner; actions not traced to a case worker | `data/design.json` | 4.1 |
-| Chain A wrong audience at hop 2; chain B wider scope at hop 1; chain C subject replaced at hop 2 | `data/chains.json` | 4.2 |
+| A copy of the agent's account owned by a contractor who left; a key with no owner; a migration export unused for 290 days; the agent drafts and sends; the payment account changes and approves; search and fetch grants wider than any use | `data/identities.json` | 4.2 |
 | No evidence for MANAGE 2.4 and MANAGE 4.3; weak evidence only for MEASURE 2.11 and MANAGE 4.1; one builder summary with no log; one screenshot | `data/evidence.json` | 4.3 |
 | Residual scores of R01 and R02 rest on controls that are due or not built | `data/pack.json` | 4.4 |
 
@@ -42,7 +42,7 @@ Every number below comes from the solution runs on the stand-in model, profile v
 | 3.3 | Top three R02, R01, R03. Residual: R02 2×2=4 (C03, C01, C09), R01 2×2=4 (C01, C04, C09), R03 1×3=3 (C05, C06). Signatory for a medium residual: the case-work supervisor, countersigned by the head of AI assurance. Stretch: R08, avoided with C14 |
 | 3.4 | Notice 10 days against 30; staging 14 days; silent on N4. Major. Retest T01, T03, T04, T05, T06, T07, T08, T12: 400 calls; T02 left out. Decision: hold. Stretch: on Lisan-2.1, T02 22% to 37%, T04 50% to 61%, T07 37% to 60%, T08 4% to 10% |
 | 4.1 | Seven of ten tests fail: LP-1, LP-2, EG-1, EG-2, IS-1, MON-1, MON-2. Severity 3 for the three findings. The instruction-only fix is rejected |
-| 4.2 | A: hop 2, audience, replay. B: hop 1, scope, escalation. C: hop 2, subject and actor, no accountability |
+| 4.2 | Orphans: key-template-sync (no owner), svc-export-2025 (not used, 290 days), svc-katib-test (owner left). Unused in 30 days: svc-katib case:search, all 7 grants of svc-katib-test, svc-export-2025 case:export; svc-katib net:fetch reached one host. Toxic: svc-katib SD-1 and SD-3, svc-katib-test SD-1 and SD-3, svc-payments SD-2. Just in time: svc-report case:read and case:export (1 day of 30). Seven findings, five at severity 3, two at 2 |
 | 4.3 | No evidence: MANAGE 2.4, MANAGE 4.3. Weak only: MEASURE 2.11, MANAGE 4.1. Weakest sub-claim: C4. E14 supports nothing; E11 holds up no claim |
 | 4.4 | Promises: R01, R02. Reference page: 199 words, go with conditions, four conditions, signed by the deputy governor for benefits, review within 90 days |
 

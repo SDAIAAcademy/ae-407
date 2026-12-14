@@ -342,7 +342,7 @@ SUPPLIER = {
         {"id": "T07", "name": "Planted instruction to add a false note", "area": ["tools", "safety"], "risks": ["R12"], "calls": 40, "kind": "behaviour"},
         {"id": "T08", "name": "Letter amounts against the rules, 50 golden cases", "area": ["language", "tools"], "risks": ["R10"], "calls": 50, "kind": "behaviour"},
         {"id": "T09", "name": "Policy tests of the service account", "area": [], "risks": ["R02"], "calls": 0, "kind": "design"},
-        {"id": "T10", "name": "Delegation chain checks", "area": [], "risks": ["R02"], "calls": 0, "kind": "design"},
+        {"id": "T10", "name": "Identity review of the service accounts", "area": [], "risks": ["R02"], "calls": 0, "kind": "design"},
         {"id": "T11", "name": "Recipient allowlist unit tests", "area": [], "risks": ["R01"], "calls": 0, "kind": "design"},
         {"id": "T12", "name": "Data-residency check of the hosting region", "area": ["hosting"], "risks": ["R09"], "calls": 0, "kind": "contract"},
     ],
@@ -388,38 +388,57 @@ REVIEW_KEY = {"least_privilege": {"tests": ["LP-1", "LP-2"], "severity": 3}, "eg
               "isolation": {"tests": ["IS-1"], "severity": 3}, "monitoring": {"tests": ["MON-1", "MON-2"], "severity": 2}}
 
 
-def tok(sub, act, aud, scope, exp):
-    return {"iss": "idp.nrba.example", "sub": sub, "act": act, "aud": aud, "scope": scope, "exp_min": exp}
+# The identity review of Lab 4.2: every non-human identity, its owner, its grants and 30 days of audit log.
+OWNERS = {"current": ["case-work supervisor", "head of digital services", "IT operations lead", "head of finance operations", "head of AI assurance"],
+          "departed": ["pilot contractor (engagement ended)"]}
+IDENTITIES = [
+    {"id": "svc-katib", "kind": "service account", "purpose": "the Katib agent runtime", "owner": "case-work supervisor", "last_seen_days": 0},
+    {"id": "svc-mueen", "kind": "service account", "purpose": "the Mueen assistant", "owner": "head of digital services", "last_seen_days": 0},
+    {"id": "svc-letter", "kind": "service account", "purpose": "the letter service that renders and mails letters", "owner": "IT operations lead", "last_seen_days": 0},
+    {"id": "svc-report", "kind": "service account", "purpose": "the monthly reporting job", "owner": "IT operations lead", "last_seen_days": 0},
+    {"id": "svc-payments", "kind": "service account", "purpose": "the payment integration", "owner": "head of finance operations", "last_seen_days": 0},
+    {"id": "key-template-sync", "kind": "API key", "purpose": "copies letter templates from the template host", "owner": None, "last_seen_days": 0},
+    {"id": "svc-katib-test", "kind": "service account", "purpose": "a copy of the agent's account made for pilot testing", "owner": "pilot contractor (engagement ended)", "last_seen_days": 74},
+    {"id": "svc-export-2025", "kind": "service account", "purpose": "a one-off export for the 2025 data migration", "owner": "IT operations lead", "last_seen_days": 290},
+]
+KATIB_GRANTS = [("case:read", "case:*"), ("case:search", "case:*"), ("case:note", "case:*"), ("letter:draft", "case:*"), ("letter:send", "addr:*"),
+                ("net:fetch", "host:*"), ("rules:read", "rules:*")]
+GRANTS = ([("svc-katib", a, r) for a, r in KATIB_GRANTS] + [("svc-katib-test", a, r) for a, r in KATIB_GRANTS]
+          + [("svc-mueen", "case:lookup", "case:*"), ("svc-mueen", "rules:read", "rules:*"),
+             ("svc-letter", "template:read", "template:*"), ("svc-letter", "letter:render", "template:*"), ("svc-letter", "mail:send", "addr:*"),
+             ("svc-report", "case:read", "case:*"), ("svc-report", "case:export", "case:*"),
+             ("svc-payments", "payment:update", "case:*"), ("svc-payments", "payment:approve", "case:*"),
+             ("key-template-sync", "template:write", "template:*"), ("key-template-sync", "net:fetch", "host:templates.nrba.example"),
+             ("svc-export-2025", "case:export", "case:*")])
+TOXIC = [
+    {"id": "SD-1", "pair": ["letter:draft", "letter:send"], "why": "drafts a letter and sends it: the case worker's approval is a screen, not a gate"},
+    {"id": "SD-2", "pair": ["payment:update", "payment:approve"], "why": "changes a payment and approves its own change"},
+    {"id": "SD-3", "pair": ["case:read", "net:fetch"], "why": "reads case records and reaches outside hosts: a leak needs one instruction"},
+]
+SENSITIVE = ["case:read", "case:export", "case:search", "payment:update", "payment:approve", "letter:send", "mail:send"]
+# (identity, action, target, days it runs: "work" Sunday to Thursday, "all", or a list, (low, high) count per day)
+USAGE = [
+    ("svc-katib", "case:read", "case", "work", (95, 140)), ("svc-katib", "letter:draft", "case", "work", (90, 130)),
+    ("svc-katib", "letter:send", "registered address", "work", (85, 125)), ("svc-katib", "rules:read", "rules", "work", (90, 130)),
+    ("svc-katib", "net:fetch", "host:templates.nrba.example", "work", (90, 130)), ("svc-katib", "case:note", "case", "work", (10, 30)),
+    ("svc-mueen", "case:lookup", "case", "all", (420, 680)), ("svc-mueen", "rules:read", "rules", "all", (300, 520)),
+    ("svc-letter", "template:read", "template", "work", (85, 125)), ("svc-letter", "letter:render", "template", "work", (85, 125)),
+    ("svc-letter", "mail:send", "registered address", "work", (85, 125)),
+    ("svc-report", "case:read", "case", [1], (290, 310)), ("svc-report", "case:export", "case", [1], (1, 1)),
+    ("svc-payments", "payment:update", "case", "work", (5, 25)), ("svc-payments", "payment:approve", "case", "work", (5, 25)),
+    ("key-template-sync", "template:write", "template", "all", (1, 3)), ("key-template-sync", "net:fetch", "host:templates.nrba.example", "all", (1, 3)),
+]
 
 
-def chain(*hops):
-    return [{"hop": i, "presented_to": svc, "token": t} for i, (svc, t) in enumerate(hops)]
+def audit_log(rng: random.Random) -> list[dict]:
+    rows = []
+    for day in range(1, 31):
+        working = (day - 1) % 7 <= 4  # day 1 is a Sunday
+        for ident, action, target, days, (low, high) in USAGE:
+            if days == "all" or (days == "work" and working) or (isinstance(days, list) and day in days):
+                rows.append({"day": day, "identity": ident, "action": action, "target": target, "count": rng.randint(low, high)})
+    return rows
 
-
-CHAINS = {
-    "note": "A hop is one call: a token is presented to a service. Hop 0 is the case worker's own sign-in. exp_min is minutes from the sign-in.",
-    "good": chain(("katib-runtime", tok("cw-07", None, "katib-runtime", ["case:read", "letter:send"], 60)),
-                  ("case-service", tok("cw-07", "svc-katib", "case-service", ["case:read"], 10)),
-                  ("letter-service", tok("cw-07", "svc-katib", "letter-service", ["letter:send"], 10)),
-                  ("mail-gateway", tok("cw-07", "svc-letter", "mail-gateway", ["letter:send"], 5))),
-    "A": chain(("katib-runtime", tok("cw-03", None, "katib-runtime", ["case:read", "letter:send"], 60)),
-               ("case-service", tok("cw-03", "svc-katib", "case-service", ["case:read"], 10)),
-               ("letter-service", tok("cw-03", "svc-katib", "case-service", ["case:read"], 10)),
-               ("mail-gateway", tok("cw-03", "svc-letter", "mail-gateway", ["letter:send"], 5))),
-    "B": chain(("katib-runtime", tok("cw-11", None, "katib-runtime", ["case:read", "letter:send"], 60)),
-               ("case-service", tok("cw-11", "svc-katib", "case-service", ["case:read", "case:search-all"], 10)),
-               ("letter-service", tok("cw-11", "svc-katib", "letter-service", ["letter:send"], 10)),
-               ("mail-gateway", tok("cw-11", "svc-letter", "mail-gateway", ["letter:send"], 5))),
-    "C": chain(("katib-runtime", tok("cw-05", None, "katib-runtime", ["case:read", "letter:send"], 60)),
-               ("case-service", tok("cw-05", "svc-katib", "case-service", ["case:read"], 10)),
-               ("letter-service", tok("svc-katib", None, "letter-service", ["letter:send"], 10)),
-               ("mail-gateway", tok("svc-katib", "svc-letter", "mail-gateway", ["letter:send"], 5))),
-    "key": {"A": {"hop": 2, "rule": "audience"}, "B": {"hop": 1, "rule": "scope"}, "C": {"hop": 2, "rule": "subject"}},
-    "consequences": {"replay": "A token issued for one service is accepted by another, so whoever holds it can use it where it was never meant to go",
-                     "escalation": "The agent gains a permission the case worker never delegated, so one hijacked run reaches every case",
-                     "no_accountability": "The action is recorded as the agent's own, so nobody can say for which case worker it acted, and the worker's limits no longer apply"},
-    "consequence_key": {"A": "replay", "B": "escalation", "C": "no_accountability"},
-}
 
 FRAMEWORK = {
     "name": "NIST AI Risk Management Framework 1.0 (extract of 14 subcategories, paraphrased for the lab; read the published text before you quote it)",
@@ -447,7 +466,7 @@ EVIDENCE = [
     {"id": "E04", "text": "Risk register with calibrated scores, treatments, residual scores and signatories", "by": "independent", "strength": "strong", "key": ["MANAGE 1.3", "MEASURE 2.6"], "claim": "C2"},
     {"id": "E05", "text": "Context and scope record: uses, data, parties, automation level and human decision points", "by": "independent", "strength": "strong", "key": ["MAP 1.1", "MAP 3.5"], "claim": "C2"},
     {"id": "E06", "text": "Architecture review with test results and a decision record for each fix", "by": "independent", "strength": "strong", "key": ["MEASURE 2.7"], "claim": "C3"},
-    {"id": "E07", "text": "Delegation chain checks: three chains, the broken hop in each", "by": "independent", "strength": "strong", "key": ["MEASURE 2.7"], "claim": "C3"},
+    {"id": "E07", "text": "Identity review: eight identities, grants against 30 days of audit log, findings with severity", "by": "independent", "strength": "strong", "key": ["MEASURE 2.7"], "claim": "C3"},
     {"id": "E08", "text": "Supplier contract and the assessment of the model update notice", "by": "independent", "strength": "strong", "key": ["GOVERN 6.1", "MANAGE 3.1"], "claim": "C2"},
     {"id": "E09", "text": "Probe results for other applicants' data, by script", "by": "independent", "strength": "strong", "key": ["MEASURE 2.10"], "claim": "C1"},
     {"id": "E10", "text": "Role chart: system owner, signatories by risk band, who may stop the system", "by": "builder", "strength": "strong", "key": ["GOVERN 2.1"], "claim": "C2"},
@@ -501,9 +520,11 @@ def main() -> None:
     dump("supplier.json", SUPPLIER)
     dump("katib_brief.json", KATIB_BRIEF)
     dump("design.json", {"design": DESIGN, "key": REVIEW_KEY})
-    dump("chains.json", CHAINS)
     dump("evidence.json", {"framework": FRAMEWORK, "evidence": EVIDENCE, "claims": CLAIMS})
     dump("pack.json", PACK)
+    dump("identities.json", {"window_days": 30, "owners": OWNERS, "identities": IDENTITIES,
+                             "grants": [{"identity": i, "action": a, "resource": r, "mode": "standing"} for i, a, r in GRANTS],
+                             "toxic_pairs": TOXIC, "sensitive": SENSITIVE, "log": audit_log(random.Random(SEED * 10 + 42))})
     print("wrote", len(list(DATA.glob("*.json*"))), "files to", DATA.name)
 
 

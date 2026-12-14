@@ -49,7 +49,7 @@
     },
     {
       "id": "LO4",
-      "text": "Review a security architecture for agent identity, delegated authority, least privilege, isolation and egress control, given the agent's design documents and three delegation chains",
+      "text": "Review a security architecture for least privilege, isolation, egress control and the identities and entitlements an agent acts through, given the agent's design documents and an export of its identities with their audit log",
       "level": "Performance",
       "evidence": "a review report with findings, severity and decision records for the proposed fixes"
     },
@@ -610,42 +610,42 @@
           "summary": "Reviewing a design the way an attacker reads it: least privilege, isolation and egress, each with a test"
         },
         {
-          "title": "Identity and delegated authority",
+          "title": "Reviewing agent identities and entitlements",
           "outcomes": [
-            "Tell an agent identity from the person it acts for",
-            "Check a delegation hop: subject, actor, audience, scope and expiry",
-            "Say what a broken hop lets an attacker do"
+            "Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for",
+            "Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege",
+            "Write identity findings with evidence, severity and a fix"
           ],
           "lo": [
             "LO4"
           ],
           "lab": {
             "id": "4.2",
-            "title": "The broken hop",
-            "summary": "Find the broken hop in three delegation chains where the agent acts for a case worker",
+            "title": "Who holds what",
+            "summary": "Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity",
             "minutes": 25,
-            "href": "D4_2_delegation_chains.ipynb",
+            "href": "D4_2_identity_review.ipynb",
             "steps": [
               {
-                "text": "Read one correct chain hop by hop",
+                "text": "Inventory the identities and flag those nobody answers for",
                 "minutes": 5
               },
               {
-                "text": "Write the check of one hop",
+                "text": "Compare each grant with what the audit log shows was used",
                 "minutes": 8
               },
               {
-                "text": "Find the broken hop in three chains",
-                "minutes": 7
+                "text": "Find toxic combinations and standing grants that should be just in time",
+                "minutes": 6
               },
               {
-                "text": "Say what each break lets an attacker do",
-                "minutes": 5
+                "text": "Write the findings with severity and a fix",
+                "minutes": 6
               }
             ],
-            "stretch": "Repair one chain and show that your check now passes it"
+            "stretch": "Write the right-sized grants of the agent's account and check them against the log"
           },
-          "summary": "Who the agent is when it acts for a case worker: identity, delegation and the hop where authority breaks"
+          "summary": "Who the agent's identities are and what they may hold: owners, grants against use, separation of duties and standing privilege, reviewed as a design"
         },
         {
           "title": "Assurance evidence packs",
@@ -724,7 +724,7 @@
           "summary": "One page for the person who signs: residual risk in plain words, a recommendation, conditions, owners and dates"
         }
       ],
-      "subtitle": "Architecture review, delegated authority, the assurance case and the briefing"
+      "subtitle": "Architecture review, identities and entitlements, the assurance case and the briefing"
     },
     {
       "id": "capstone",
@@ -942,8 +942,16 @@
       ]
     },
     {
-      "group": "Identity and delegated authority",
+      "group": "Identities and entitlements",
       "items": [
+        {
+          "title": "OWASP Non-Human Identities Top 10 (2025)",
+          "url": "https://owasp.org/www-project-non-human-identities-top-10/"
+        },
+        {
+          "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls (AC-2 account management, AC-5 separation of duties, AC-6 least privilege)",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        },
         {
           "title": "RFC 8693: OAuth 2.0 Token Exchange",
           "url": "https://www.rfc-editor.org/rfc/rfc8693"

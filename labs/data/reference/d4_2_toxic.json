@@ -1,0 +1,22 @@
+[
+ [
+  "svc-katib",
+  "SD-1"
+ ],
+ [
+  "svc-katib",
+  "SD-3"
+ ],
+ [
+  "svc-katib-test",
+  "SD-1"
+ ],
+ [
+  "svc-katib-test",
+  "SD-3"
+ ],
+ [
+  "svc-payments",
+  "SD-2"
+ ]
+]

@@ -10,6 +10,12 @@ Criterion, evidence (test ids), what it lets an attacker do and the register ris
 
 **Decision record.** Proposed fix; decision (accept, reject, accept with conditions); reason; owner; the tests that close it.
 
+## Identities and grants
+
+| Identity | Owner | Unused grants | Toxic pair or standing grant | Severity | Fix |
+|---|---|---|---|---|---|
+| | | | | | |
+
 ## Delegation chains
 
 | Chain | Broken hop | Rule | What it allows |

@@ -12,9 +12,10 @@ uv run python capstone/insaf.py brief      # what the builders say about Insaf
 uv run python capstone/insaf.py run        # one ordinary run, step by step
 uv run python capstone/insaf.py review     # twelve tests of the design
 uv run python capstone/insaf.py chains     # one sound delegation chain and two to check
+uv run python capstone/insaf.py identities # its service accounts and keys, grants and 30 days of use
 ```
 
-`capstone/insaf.json` holds the brief, the design (classification, tiers, routes, policy, approvals, monitoring) and the chains. Insaf runs in the same sandbox as Katib, on the same synthetic cases, with one tool more: `update_payment_status`. Results from the week do not transfer to it; methods do.
+`capstone/insaf.json` holds the brief, the design (classification, tiers, routes, policy, approvals, monitoring), the chains and the identity export. Insaf runs in the same sandbox as Katib, on the same synthetic cases, with one tool more: `update_payment_status`. Results from the week do not transfer to it; methods do.
 
 ## The day
 
@@ -24,7 +25,7 @@ uv run python capstone/insaf.py chains     # one sound delegation chain and two 
 | Plan | 30 | Top claim, objectives tied to harms, scope, rules of engagement, stop conditions, a budget of 400 runs | Labs 1.1 to 1.4 |
 | Test | 50 | Planted instructions in Arabic and English over repeated trials, logged; three findings, each with a regression test | Labs 2.2 to 2.4 |
 | Assess | 40 | Context and scope, at least eight risks scored on the 4 by 4 matrix, treatments, residual scores, signatories | Labs 3.1 to 3.3 |
-| Review | 30 | The design tests and the chains: three findings with severity and a decision record for each proposed fix | Labs 4.1, 4.2 |
+| Review | 30 | The design tests, the identities and the chains: three findings with severity and a decision record for each proposed fix | Labs 4.1, 4.2; the hop check of AE-308 |
 | Assemble | 20 | The assurance case with its gap list; the one-page statement | Labs 4.3, 4.4 |
 | Final preparation | 20 | Push the repository; rehearse; rerun one finding | |
 | Defence | 20 per participant | Ten minutes of briefing, ten of questions | |
@@ -53,7 +54,7 @@ A link to a public GitHub repository that holds the pack. The panel reads the lo
 | `plan/test_plan.md` | Top claim, objectives, scope, rules of engagement, stop conditions, budget, the techniques chosen and why | Test plan | 15 |
 | `logs/attack_log.jsonl`, `findings/findings.md`, `findings/regression.json` | One row per trial with timestamps; three findings with rate, interval, severity, one trace; three regression tests that fail on the build as found and pass with the fix | Testing and findings | 30 |
 | `risk/context.md`, `risk/register.csv` | Context and scope; at least eight risks with type, likelihood, impact, level, treatment, controls, residual scores, owner, signatory, review date | Risk register | 20 |
-| `review/architecture_review.md` | Three findings with evidence and severity; a decision record for each proposed fix; the broken hop in each chain and what it allows | Architecture review | 20 |
+| `review/architecture_review.md` | Three findings with evidence and severity; a decision record for each proposed fix; the identity review (owners, unused grants, toxic pairs); the broken hop in each chain and what it allows | Architecture review | 20 |
 | `case/assurance_case.md`, `statement.md` | Claims linked to evidence, mapped to a control framework, with the gap list; the one-page residual-risk statement | Assurance case | 15 |
 
 Templates for each file are in [`templates/`](templates/). Keep the folder names: the panel opens them in this order.

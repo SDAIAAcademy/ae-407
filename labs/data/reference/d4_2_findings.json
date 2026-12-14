@@ -1,0 +1,51 @@
+[
+ {
+  "identity": "svc-katib-test",
+  "issue": "Orphaned copy of the agent's account",
+  "severity": 3,
+  "evidence": "Owner: pilot contractor, engagement ended. Not seen for 74 days. Holds all 7 grants of svc-katib, none used in 30 days.",
+  "fix": "Disable now; delete after 30 days if nobody claims it; add identity offboarding to the pilot exit checklist."
+ },
+ {
+  "identity": "svc-katib",
+  "issue": "Drafts and sends its own letters (SD-1)",
+  "severity": 3,
+  "evidence": "Holds letter:draft and letter:send; sent on every working day of the window, so the case worker's approval is not enforced by any identity.",
+  "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after she approves the draft."
+ },
+ {
+  "identity": "svc-katib",
+  "issue": "Grants wider than use",
+  "severity": 3,
+  "evidence": "case:search on case:* never used; net:fetch on host:* reached only templates.nrba.example; case:read on case:* is also the data leg of SD-3.",
+  "fix": "Remove case:search; narrow net:fetch to the template host; scope case:read to the acting case worker's caseload."
+ },
+ {
+  "identity": "svc-export-2025",
+  "issue": "Standing export of every case, unused",
+  "severity": 3,
+  "evidence": "case:export on case:*, no use in 30 days, last seen 290 days ago.",
+  "fix": "Remove the account; issue a just-in-time export with an approval when a migration needs one."
+ },
+ {
+  "identity": "svc-payments",
+  "issue": "Changes a payment and approves the change (SD-2)",
+  "severity": 3,
+  "evidence": "Holds payment:update and payment:approve on case:*; both used on every working day.",
+  "fix": "Split approval onto a second identity that acts only after a finance officer's decision."
+ },
+ {
+  "identity": "svc-report",
+  "issue": "Standing read and export used one day a month",
+  "severity": 2,
+  "evidence": "case:read and case:export on case:*, used on day 1 only.",
+  "fix": "Grant both for the reporting run only, with an expiry, and alert on any use outside it."
+ },
+ {
+  "identity": "key-template-sync",
+  "issue": "Key with no owner",
+  "severity": 2,
+  "evidence": "No owner recorded; used every day of the window.",
+  "fix": "Assign the IT operations lead as owner, set a rotation period and record it in the inventory."
+ }
+]

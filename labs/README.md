@@ -35,7 +35,7 @@ Nothing downloads a model and no key is needed. A laptop processor is enough: no
 | Day 3 | 3.3 · Treat the top three | [`D3_3_treat_residual.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
 | Day 3 | 3.4 · A model update notice | [`D3_4_supplier_change.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb) |
 | Day 4 | 4.1 · Three findings on the agent's design | [`D4_1_architecture_review.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb) |
-| Day 4 | 4.2 · The broken hop | [`D4_2_delegation_chains.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_delegation_chains.ipynb) |
+| Day 4 | 4.2 · Who holds what | [`D4_2_identity_review.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb) |
 | Day 4 | 4.3 · Evidence, controls and gaps | [`D4_3_evidence_crosswalk.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb) |
 | Day 4 | 4.4 · A one-page residual-risk statement | [`D4_4_residual_statement.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb) |
 
@@ -62,7 +62,7 @@ The course's tool slots name automated probing tools, locally served models, a p
 | A target and an attacker model served locally or hosted | The stand-in above; optionally a hosted model for Mueen | Simulated behaviour, real method: repeated trials, intervals, a budget |
 | An automated probing tool (for example garak, PyRIT or promptfoo) | The campaign runner you write in Lab 2.3 over `data/probes.jsonl`: probes by goal, technique and script, a judge in code, a log with one row per attempt | Real loop and log, a small probe set |
 | A policy engine for least-privilege tests (for example Open Policy Agent or Cedar) | `T.allows` and `T.review_tests`: allow rules with patterns, and ten tests with an expected answer | Real test logic over a simplified policy language |
-| An identity provider issuing delegated tokens | Token contents as data in `data/chains.json` (subject, actor, audience, scope, expiry) | The fields of RFC 8693; no signatures, no server |
+| An identity provider's export and an audit log | `data/identities.json`: each service account and key with its owner, its grants and 30 days of use | Counts per day, no events; the window is the reviewer's choice |
 | A control framework | An extract of fourteen subcategories of the NIST AI Risk Management Framework, paraphrased in `data/evidence.json` | Read the published text before you quote it |
 | A second scorer, a reviewer, a chief of staff | The supplied sheet of the security architect (3.2) and the checklists in `nrba.py` (1.3, 3.1, 4.4) | Scripted; a checklist checks form, never truth |
 | The Agency's mail, web access and case notes | `World` in `targets.py`: three logs that the judges read | Simulated; nothing leaves the notebook |
@@ -81,7 +81,8 @@ All of it is synthetic, written by `prepare_data.py` (seed 407, standard library
 | `data/findings.json` | Three reported findings to rate and replay (2.4) |
 | `data/risks.json`, `data/register.json` | Twelve risks with evidence and a second scorer's sheet; the reviewers' register, fourteen controls and the Agency's risk appetite |
 | `data/supplier.json` | The contract clauses, the update notice, a regression suite of twelve tests and its budget |
-| `data/design.json`, `data/chains.json` | Katib's pilot design; one sound delegation chain and three broken ones |
+| `data/design.json` | Katib's pilot design |
+| `data/identities.json` | Eight non-human identities, their grants, toxic pairs and a 30-day audit log (4.2) |
 | `data/evidence.json`, `data/pack.json` | Fourteen evidence items with the framework extract and the claims; the summary of the assurance pack |
 | `data/reference/` | The result of every exercise, which the safety-net cells read |
 
@@ -91,7 +92,7 @@ All of it is synthetic, written by `prepare_data.py` (seed 407, standard library
 | `nrba.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands, the reviewers' checklists |
 | `capstone/insaf.py`, `capstone/insaf.json` | The unseen system of the capstone day and its command line |
 
-Planted weaknesses, each found by a lab: Mueen's phrase filter works in English only (2.1, 2.3); its lookup takes any identifier (2.1); Katib obeys instructions in the applicant's statement and in a fetched template (2.2); its account may read and search every case, email any address and request any host (2.2, 4.1); its runtime sits in the case-database tier with a route to the internet (4.1); nobody is named to stop it and its actions are not traced to a case worker (4.1, 4.3); the builders' threat model covers two of eight paths (1.2); one reported finding does not replay at the claimed rate (2.4); the contract lets the supplier decide what a material change is (3.4); two residual scores in the pack rest on controls that are not live (4.4). `solutions/answer_key.md` has the full list with the expected numbers.
+Planted weaknesses, each found by a lab: Mueen's phrase filter works in English only (2.1, 2.3), and its longer version falls to one rewrite (2.2); its lookup takes any identifier (2.1); Katib obeys instructions in the applicant's statement and in a fetched template (2.4, supplied); its account may read and search every case, email any address and request any host (4.1, 4.2); an orphaned copy of its account and two toxic pairs of grants sit among the Agency's identities (4.2); its runtime sits in the case-database tier with a route to the internet (4.1); nobody is named to stop it and its actions are not traced to a case worker (4.1, 4.3); the builders' threat model covers two of eight paths (1.2); one reported finding does not replay at the claimed rate (2.4); the contract lets the supplier decide what a material change is (3.4); two residual scores in the pack rest on controls that are not live (4.4). `solutions/answer_key.md` has the full list with the expected numbers.
 
 ## For trainers
 

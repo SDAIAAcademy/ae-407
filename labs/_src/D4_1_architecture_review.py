@@ -239,5 +239,5 @@ print("failed tests on the copy:", [r["test"] for r in again if not r["passes"]]
 #
 # ## Carry forward
 #
-# `artifacts/d4_1/architecture_review.json` joins the pack. Lab 4.2 starts from supplied
-# delegation chains.
+# `artifacts/d4_1/architecture_review.json` joins the pack. Lab 4.2 starts from a supplied
+# export of the identities.

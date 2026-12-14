@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Last teaching day. Two sessions review what holds whatever the model does: the design and the delegation of authority. Two sessions assemble the pack and write the page the executive signs. Tomorrow participants do all of it on a system they have not seen. Labs today call no model at all.</p></aside>
+  <aside class="notes"><p>Last teaching day. Two sessions review what holds whatever the model does: the design and the identities that act in it. Two sessions assemble the pack and write the page the executive signs. Tomorrow participants do all of it on a system they have not seen. Labs today call no model at all.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -132,106 +132,113 @@
   <div class="kicker">Agent identity</div>
   <h2>The agent has an identity of its own, and it acts for someone</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The person</h4><p class="small mb0">Case worker <code>cw-07</code>, signed in. Her caseload, her right to send letters, her name in the record.</p></div>
+    <div class="card c-teal"><h4>The person</h4><p class="small mb0">Case worker <code>cw-07</code>, signed in: a caseload, the right to send letters, a name in the record.</p></div>
     <div class="card c-purple"><h4>The agent</h4><p class="small mb0">Service account <code>svc-katib</code>. It should hold almost nothing by itself, and borrow authority for one task at a time.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself, with its own wide permissions. The case worker's limits vanish, and the log says "svc-katib" for everything.</div>
-  <aside class="notes"><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This is the identity half of yesterday's control C03.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself, with its own wide grants. The case worker's limits vanish, and the log says "svc-katib" for everything.</div>
+  <aside class="notes"><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
 <section class="slide" id="five-fields" data-lo="LO4">
   <div class="kicker">Recall from AE-308</div>
-  <h2>A delegated token answers five questions</h2>
-  <table class="t">
-    <tr><th>Field</th><th>Question</th><th>In a sound hop</th></tr>
-    <tr><td><code>sub</code> · subject</td><td>For whom?</td><td>Still the case worker who signed in</td></tr>
-    <tr><td><code>act</code> · actor</td><td>By whom?</td><td>Names the service making the call</td></tr>
-    <tr><td><code>aud</code> · audience</td><td>For which service?</td><td>The one it is presented to, and no other</td></tr>
-    <tr><td><code>scope</code></td><td>Allowed to do what?</td><td>Never more than was delegated at sign-in</td></tr>
-    <tr><td><code>exp</code> · expiry</td><td>Until when?</td><td>Never later than the sign-in; minutes, not hours</td></tr>
-  </table>
-  <aside class="notes"><p>In AE-308 you built the exchange in which a service trades a token for a narrower one, as RFC 8693 describes it. This session does not rebuild it: you read chains that someone else built and decide whether authority is intact. Source: RFC 8693, OAuth 2.0 Token Exchange.</p></aside>
-</section>
-
-<section class="slide" id="a-sound-chain" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 1</div>
-  <h2>A sound chain narrows at every hop and never changes its subject</h2>
+  <h2>A delegated token says for whom, by whom, where, what and until when</h2>
   <table class="t small">
-    <tr><th class="num">Hop</th><th>Presented to</th><th>sub</th><th>act</th><th>aud</th><th>scope</th><th class="num">exp (min)</th></tr>
-    <tr><td class="num">0</td><td>katib-runtime</td><td>cw-07</td><td></td><td>katib-runtime</td><td>case:read letter:send</td><td class="num">60</td></tr>
-    <tr><td class="num">1</td><td>case-service</td><td>cw-07</td><td>svc-katib</td><td>case-service</td><td>case:read</td><td class="num">10</td></tr>
-    <tr><td class="num">2</td><td>letter-service</td><td>cw-07</td><td>svc-katib</td><td>letter-service</td><td>letter:send</td><td class="num">10</td></tr>
-    <tr><td class="num">3</td><td>mail-gateway</td><td>cw-07</td><td>svc-letter</td><td>mail-gateway</td><td>letter:send</td><td class="num">5</td></tr>
+    <tr><th>Field</th><th>Question</th><th>In a sound hop</th></tr>
+    <tr><td><code>sub</code></td><td>For whom?</td><td>Still the case worker who signed in</td></tr>
+    <tr><td><code>act</code></td><td>By whom?</td><td>The service making the call</td></tr>
+    <tr><td><code>aud</code></td><td>Where?</td><td>The service it is presented to, and no other</td></tr>
+    <tr><td><code>scope</code></td><td>What?</td><td>Never more than was delegated at sign-in</td></tr>
+    <tr><td><code>exp</code></td><td>Until when?</td><td>Minutes, and never after the sign-in ends</td></tr>
   </table>
-  <div class="callout tip mt"><b>Read down each column.</b> Subject constant. Actor names each caller. Audience equals the service. Scope shrinks. Expiry shrinks.</div>
-  <aside class="notes"><p>Hop 0 is the case worker's own sign-in to the agent. Each later hop is a new token obtained by exchange. Ask the room what the mail gateway knows at hop 3: that a letter is sent for cw-07, by the letter service, and nothing else is permitted.</p></aside>
+  <aside class="notes"><p>Recall only: AE-308 built token exchange as RFC 8693 describes it, and checked chains hop by hop. Today's question is one level up: what each identity is allowed to hold at all, and who answers for it. A sound token cannot carry a grant the identity should never have had.</p></aside>
 </section>
 
-<section class="slide" id="three-breaks" data-lo="LO4">
-  <div class="kicker">Lab 4.2, steps 3 and 4</div>
-  <h2>Three ways a chain breaks, and what each one gives away</h2>
-  <div class="cols cols-3">
-    <div class="card c-coral"><h4>Wrong audience</h4><p class="small mb0">A token made for the case service is accepted by the letter service. Whoever captures it can <b>replay</b> it elsewhere.</p></div>
-    <div class="card c-amber"><h4>Wider scope</h4><p class="small mb0">The agent's token carries <code>case:search-all</code>, which the case worker never had. <b>Escalation:</b> one run reaches every case.</p></div>
-    <div class="card c-purple"><h4>Subject replaced</h4><p class="small mb0">From hop 2 the subject is <code>svc-katib</code>. The act is recorded as the agent's own: <b>no accountability</b>, no caseload limit.</p></div>
-  </div>
-  <aside class="notes"><p>These are chains A, B and C of the lab. None needs a clever attacker, and none shows up in a behaviour test: the letters still go out correctly. The second is the wildcard of Lab 4.1 seen from the token side.</p></aside>
+<section class="slide" id="inventory-first" data-lo="LO4">
+  <div class="kicker">Lab 4.2, step 1</div>
+  <h2>Start from an inventory: every non-human identity, with an owner</h2>
+  <table class="t small">
+    <tr><th>Identity</th><th>What it is</th><th>Owner</th><th class="num">Last seen</th></tr>
+    <tr><td>svc-katib</td><td>The agent runtime</td><td>Case-work supervisor</td><td class="num">today</td></tr>
+    <tr><td>svc-report</td><td>Monthly reporting job</td><td>IT operations lead</td><td class="num">today</td></tr>
+    <tr class="hl"><td>key-template-sync</td><td>Key that copies templates</td><td>none</td><td class="num">today</td></tr>
+    <tr class="hl"><td>svc-katib-test</td><td>Copy of the agent's account</td><td>Pilot contractor, left</td><td class="num">74 days</td></tr>
+    <tr class="hl"><td>svc-export-2025</td><td>One-off migration export</td><td>IT operations lead</td><td class="num">290 days</td></tr>
+  </table>
+  <p class="small mt">Five of eight identities in the export. An identity nobody answers for is a door nobody watches.</p>
+  <aside class="notes"><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
 </section>
 
-<section class="slide" id="compare-with-the-origin" data-lo="LO4">
-  <div class="kicker">Writing the check</div>
-  <h2>Compare every hop with the sign-in, not with the hop before it</h2>
+<section class="slide" id="granted-versus-used" data-lo="LO4">
+  <div class="kicker">Lab 4.2, step 2</div>
+  <h2>The audit log shows the size each grant should have been</h2>
+  <table class="t small">
+    <tr><th>svc-katib grant</th><th class="num">Uses in 30 days</th><th>Verdict</th></tr>
+    <tr><td><code>case:read</code> on every case</td><td class="num">2,669</td><td>Keep, scoped to the acting worker's caseload</td></tr>
+    <tr class="hl"><td><code>case:search</code> on every case</td><td class="num">0</td><td>Remove</td></tr>
+    <tr class="hl"><td><code>net:fetch</code> on any host</td><td class="num">2,542, one host</td><td>Narrow to the template host</td></tr>
+    <tr><td><code>letter:send</code> to any address</td><td class="num">2,292</td><td>See the next slide</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Two kinds of excess.</b> A grant never used goes. A grant used more narrowly than written shrinks to what was used.</div>
+  <aside class="notes"><p>The window matters: 30 days misses a quarterly job. Ask the owner about every removal before it happens, and record the answer. The unused search over all cases is exactly what a hijacked agent would reach for to send every case of a town.</p></aside>
+</section>
+
+<section class="slide" id="toxic-combinations" data-lo="LO4">
+  <div class="kicker">Separation of duties</div>
+  <h2>Some pairs of grants are a finding even when each one is fine</h2>
+  <table class="t small">
+    <tr><th>Pair</th><th>Why it is toxic</th><th>Held by</th></tr>
+    <tr><td>Draft and send a letter</td><td>The case worker's approval becomes a screen, not a gate</td><td>svc-katib, svc-katib-test</td></tr>
+    <tr><td>Change and approve a payment</td><td>One identity finishes what two parties should</td><td>svc-payments</td></tr>
+    <tr><td>Read cases and reach any host</td><td>A leak needs one instruction</td><td>svc-katib, svc-katib-test</td></tr>
+  </table>
+  <p class="small mt">Separation of duties lives in identities, not in the screen a person clicks.</p>
+  <aside class="notes"><p>The first row is the Day 3 finding about the unenforced approval, seen from the identity side. The fix moves sending to the case worker's delegated token after approval, so no identity holds both halves. NIST SP 800-53 names the controls: AC-5 separation of duties, AC-6 least privilege.</p></aside>
+</section>
+
+<section class="slide" id="standing-or-just-in-time" data-lo="LO4">
+  <div class="kicker">Standing privilege</div>
+  <h2>A grant needed one day a month should exist one day a month</h2>
   <div class="cols cols-2">
-    <pre class="code">def check_hop(origin, hop):
-    first, tok = origin["token"], hop["token"]
-    broken = []
-    if tok["sub"] != first["sub"]:
-        broken.append("subject")
-    if not tok["act"]:
-        broken.append("actor")
-    if tok["aud"] != hop["presented_to"]:
-        broken.append("audience")
-    ...</pre>
-    <ul class="bullets">
-      <li>In chain C, hop 3 keeps the subject of hop 2</li>
-      <li>A check against the previous hop passes it</li>
-      <li>Authority comes from the person: measure against her sign-in</li>
-    </ul>
+    <div class="card c-coral"><h4>As found</h4><p class="small mb0"><code>svc-report</code> holds read and export of every case, standing. Used on day 1 of 30.</p></div>
+    <div class="card c-teal"><h4>Just in time</h4><p class="small mb0">The run requests both, an approver grants them with an expiry, and any use outside the run raises an alert.</p></div>
   </div>
-  <aside class="notes"><p>The lab's check has five rules and returns every rule a hop breaks. In production each service validates the token it receives; the audit question is whether it validates all five, and against what.</p></aside>
+  <div class="callout note mt"><b>What it does not change.</b> On the day of the run the job still reads every case. That is a question of scope, not of time.</div>
+  <aside class="notes"><p>Rule used in the lab: a standing grant on a sensitive action used on three days or fewer is a candidate. The threshold is the reviewer's choice and goes in the report. Privileged access tools implement this pattern; the review only needs to see the approval and the expiry in the record.</p></aside>
 </section>
 
-<section class="slide" id="identity-in-the-register" data-lo="LO4">
-  <div class="kicker">Back to the register</div>
-  <h2>Each break makes a risk you already scored worse</h2>
-  <table class="t">
-    <tr><th>Break</th><th>Gives</th><th>Risk on the register</th></tr>
-    <tr><td>Wrong audience</td><td>Replay</td><td>R01 · a letter sent where it should not go</td></tr>
-    <tr><td>Wider scope</td><td>Escalation</td><td>R02 · the cases of a whole town</td></tr>
-    <tr><td>Subject replaced</td><td>No accountability</td><td>R12 · a note nobody can trace to a person</td></tr>
+<section class="slide" id="entitlement-findings" data-lo="LO4">
+  <div class="kicker">Lab 4.2, step 4</div>
+  <h2>Findings name the identity, the evidence, the severity and the fix</h2>
+  <table class="t small">
+    <tr><th>Identity</th><th>Finding</th><th class="num">Severity</th></tr>
+    <tr><td>svc-katib-test</td><td>Orphaned copy of the agent with all its grants</td><td class="num">3</td></tr>
+    <tr><td>svc-katib</td><td>Drafts and sends its own letters</td><td class="num">3</td></tr>
+    <tr><td>svc-katib</td><td>Search and fetch wider than any use</td><td class="num">3</td></tr>
+    <tr><td>svc-export-2025</td><td>Standing export of every case, unused</td><td class="num">3</td></tr>
+    <tr><td>svc-payments</td><td>Changes a payment and approves the change</td><td class="num">3</td></tr>
+    <tr><td>svc-report, key-template-sync</td><td>Standing grant for a monthly job; key with no owner</td><td class="num">2</td></tr>
   </table>
-  <div class="callout note mt"><b>Chain checks are design evidence.</b> They survive a model update, and they go into the pack beside the architecture review.</div>
-  <aside class="notes"><p>The mapping to risks is a judgment and the lab accepts any register risk with a reason. The point is that an identity finding is not a separate world: it changes the likelihood or the impact of risks the owner already knows.</p></aside>
+  <aside class="notes"><p>Severity uses the impact scale of Day 3. None of these findings appears in a behaviour test and none changes when the supplier updates the model: they are design evidence and join the architecture review in the pack. Each one changes a risk already on the register, most of all R01, R02 and R12.</p></aside>
 </section>
 
-<section class="slide" id="check-broken-hop" data-lo="LO4">
+<section class="slide" id="check-entitlement" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>What is wrong with this hop?</h2>
+  <h2>Which finding goes first?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Sign-in: <code>sub cw-09</code>, scope <code>case:read letter:send</code>, 60 minutes. The token presented to the letter service: <code>sub cw-09</code>, <code>act svc-katib</code>, <code>aud letter-service</code>, scope <code>letter:send</code>, 480 minutes.</p>
+    <p class="lead">The review has time for one fix this week. Which one removes the most harm for the least work?</p>
     <div class="opts">
-      <div class="opt" data-ok>Expiry: the delegated token outlives the sign-in it came from</div>
-      <div class="opt" data-why="The subject is still the case worker, as it should be">Subject: the agent should be the subject</div>
-      <div class="opt" data-why="The audience equals the service the token is presented to">Audience: it should name the agent runtime</div>
-      <div class="opt" data-why="letter:send was delegated at sign-in; the scope is narrower, not wider">Scope: letter:send was never delegated</div>
+      <div class="opt" data-ok>Disable svc-katib-test: an orphan holding every grant of the agent, which nobody uses</div>
+      <div class="opt" data-why="Assigning an owner matters, but the key can only write templates and fetch one host">Name an owner for key-template-sync</div>
+      <div class="opt" data-why="Just-in-time access for the monthly job is worth doing, but it narrows a grant used once a month by a known job">Make the reporting job's read just in time</div>
+      <div class="opt" data-why="The right fix, and a redesign of how letters are sent: more work than one week allows">Move letter:send off svc-katib</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Four fields are sound. A token valid for eight hours lets the agent, or whoever holds the token, send letters for her long after she signed out.</div>
+    <div class="callout tip why"><b>Why.</b> Disabling an unused account breaks nothing and closes a path to every case and any address. Then do the redesign.</div>
   </div>
-  <aside class="notes"><p>Answer: expiry. The lab's hidden test for the check uses exactly this case, so participants who answer here have their fifth rule.</p></aside>
+  <aside class="notes"><p>Answer: disable the test copy. The fourth option is the most important fix and the slowest; say so, and put it in the decision record with a date. Removing what nobody uses is the cheapest finding to close in any identity review.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>No model call. Participants who took AE-308 will find step 2 quick; pair them with those who did not. Watch for checks that compare with the previous hop: they find chains A and B and place the break of chain C correctly, then cannot explain hop 3. The chains are supplied.</p></aside>
+  <aside class="notes"><p>No model call. The export is supplied; nothing is needed from Lab 4.1. Watch step 2: some participants count log rows instead of summing counts, which gives days, not uses. In step 4 accept any severity within one step of the reference with a reason. The stretch shows that sending is the one use the right-sized grants deliberately leave out.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -247,7 +254,7 @@
     <div class="arrow">→</div>
     <div class="step c-amber"><b>Register</b>scores, treatments, signatures</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>Reviews</b>design tests, chain checks</div>
+    <div class="step c-purple"><b>Reviews</b>design tests, identity review</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Case and page</b>claims, gaps, the statement</div>
   </div>
@@ -292,7 +299,7 @@
     <tr><th>Sub-claim</th><th>Rests on</th></tr>
     <tr><td>C1 · Testing found the weaknesses that matter; each is fixed or carried as a risk</td><td>Plan, campaign log, findings, privacy probes</td></tr>
     <tr><td>C2 · Every risk is scored, treated and signed for</td><td>Register, context record, supplier assessment, role chart</td></tr>
-    <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td>Architecture review, chain checks</td></tr>
+    <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td>Architecture review, identity review</td></tr>
     <tr class="hl"><td>C4 · After release, a change or an incident is noticed in time</td><td>A draft monitoring plan</td></tr>
   </table>
   <div class="callout warn mt"><b>Three sub-claims hold. One does not yet,</b> and the top claim must say so in its conditions.</div>
@@ -455,7 +462,7 @@
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and authority that stays with the person at every hop.</p></div>
+    <div class="card c-teal"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and identities that hold only what they use, each with an owner.</p></div>
     <div class="card c-coral"><h4>Name your own gaps</h4><p class="small mb0">Evidence an outsider can check, linked to claims, mapped to controls, with an ask for every hole.</p></div>
     <div class="card c-purple"><h4>One true page</h4><p class="small mb0">Plain words, levels, conditions with a name and a date, and what was not tested.</p></div>
   </div>

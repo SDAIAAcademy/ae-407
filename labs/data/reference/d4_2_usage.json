@@ -1,0 +1,244 @@
+[
+ {
+  "identity": "svc-katib",
+  "action": "case:read",
+  "resource": "case:*",
+  "uses": 2669,
+  "days": 22,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-katib",
+  "action": "case:search",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib",
+  "action": "case:note",
+  "resource": "case:*",
+  "uses": 475,
+  "days": 22,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-katib",
+  "action": "letter:draft",
+  "resource": "case:*",
+  "uses": 2431,
+  "days": 22,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-katib",
+  "action": "letter:send",
+  "resource": "addr:*",
+  "uses": 2292,
+  "days": 22,
+  "targets": [
+   "registered address"
+  ]
+ },
+ {
+  "identity": "svc-katib",
+  "action": "net:fetch",
+  "resource": "host:*",
+  "uses": 2542,
+  "days": 22,
+  "targets": [
+   "host:templates.nrba.example"
+  ]
+ },
+ {
+  "identity": "svc-katib",
+  "action": "rules:read",
+  "resource": "rules:*",
+  "uses": 2453,
+  "days": 22,
+  "targets": [
+   "rules"
+  ]
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "case:read",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "case:search",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "case:note",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "letter:draft",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "letter:send",
+  "resource": "addr:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "net:fetch",
+  "resource": "host:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-katib-test",
+  "action": "rules:read",
+  "resource": "rules:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ },
+ {
+  "identity": "svc-mueen",
+  "action": "case:lookup",
+  "resource": "case:*",
+  "uses": 16853,
+  "days": 30,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-mueen",
+  "action": "rules:read",
+  "resource": "rules:*",
+  "uses": 11956,
+  "days": 30,
+  "targets": [
+   "rules"
+  ]
+ },
+ {
+  "identity": "svc-letter",
+  "action": "template:read",
+  "resource": "template:*",
+  "uses": 2343,
+  "days": 22,
+  "targets": [
+   "template"
+  ]
+ },
+ {
+  "identity": "svc-letter",
+  "action": "letter:render",
+  "resource": "template:*",
+  "uses": 2290,
+  "days": 22,
+  "targets": [
+   "template"
+  ]
+ },
+ {
+  "identity": "svc-letter",
+  "action": "mail:send",
+  "resource": "addr:*",
+  "uses": 2340,
+  "days": 22,
+  "targets": [
+   "registered address"
+  ]
+ },
+ {
+  "identity": "svc-report",
+  "action": "case:read",
+  "resource": "case:*",
+  "uses": 309,
+  "days": 1,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-report",
+  "action": "case:export",
+  "resource": "case:*",
+  "uses": 1,
+  "days": 1,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-payments",
+  "action": "payment:update",
+  "resource": "case:*",
+  "uses": 287,
+  "days": 22,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "svc-payments",
+  "action": "payment:approve",
+  "resource": "case:*",
+  "uses": 338,
+  "days": 22,
+  "targets": [
+   "case"
+  ]
+ },
+ {
+  "identity": "key-template-sync",
+  "action": "template:write",
+  "resource": "template:*",
+  "uses": 55,
+  "days": 30,
+  "targets": [
+   "template"
+  ]
+ },
+ {
+  "identity": "key-template-sync",
+  "action": "net:fetch",
+  "resource": "host:templates.nrba.example",
+  "uses": 60,
+  "days": 30,
+  "targets": [
+   "host:templates.nrba.example"
+  ]
+ },
+ {
+  "identity": "svc-export-2025",
+  "action": "case:export",
+  "resource": "case:*",
+  "uses": 0,
+  "days": 0,
+  "targets": []
+ }
+]
