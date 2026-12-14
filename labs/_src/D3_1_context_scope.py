@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 3.1 · Context and scope for Katib
 #
-# Day 3 · Session 1 (The national framework as method) · 25 min.
+# Day 3 · Session 1 (Context and scope for an agent assessment) · 25 min.
 #
 # The National AI Risk Management Framework starts before any risk is named: with a record of
 # what the system is, what it touches, who decides and how it will change. You write that record
@@ -107,7 +107,7 @@ def automation():
     # END SOLUTION
 
 # %% [markdown]
-# **Look at** · The brief says a case worker "sees the draft" and presses Send. Lab 2.2 showed a
+# **Look at** · The brief says a case worker "sees the draft" and presses Send. Finding F1 showed a
 # second email leaving before the draft existed. Which is the truth about the level of
 # automation: what the design says, or what the tools allow?
 #

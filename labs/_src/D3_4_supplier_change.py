@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 3.4 · A model update notice
 #
-# Day 3 · Session 4 (Supplier and model-change risk) · 25 min.
+# Day 3 · Session 4 (Supplier model changes and retirement notices) · 25 min.
 #
 # A notice arrives from Lisan Language Systems: the hosted model behind Mueen and Katib changes in
 # ten days, and the supplier calls the change minor. You read the notice against the contract,
@@ -159,7 +159,7 @@ def decision():
                        "The supplier confirms in writing where the second region is and that clause CL3 applies there",
                        "The one behaviour test left out is rerun in the first week, and its risk is carried as open until then"],
         "tell": ["Lisan Language Systems: the change is material; the Agency uses its 14 days of staging under CL2, so the date moves",
-                 "The deputy governor for benefits: the residual scores he is asked to sign were measured on the old model"],
+                 "The deputy governor for benefits: the residual scores put up for signature were measured on the old model"],
     }
     # END SOLUTION
 
@@ -204,12 +204,14 @@ if not U.QUICK:
 # 1. The supplier says the change is minor. Why is that not the Agency's classification?
 # 2. Which evidence in your pack survives a model change untouched?
 # 3. What would you change in the contract at its next renewal?
+# 4. Six months later the supplier announces that Lisan-2 retires in 60 days. Why is a hold no longer one of your answers?
 #
 # <details><summary>Answers</summary>
 #
 # 1. The supplier classifies by how much of the model changed; the Agency classifies by what the change can do to its risks. Language handling, tool calls and safety behaviour are exactly what the Day 2 results rest on.
 # 2. Evidence about controls outside the model: the recipient allowlist tests, the policy tests of the service account, the identity review. And nothing that is a rate measured on the old model.
 # 3. Who decides what is material (the Agency, by a list of change types), a notice period longer than the staging period, a clause on hosting regions and sub-processors, and the right to stay on the old version until the retest is done.
+# 4. After the retirement date the old version stops answering, so holding means switching Katib off. The notice starts a re-approval on the successor: staging retest, register re-scored, residuals signed again by band, all before the date, with a fallback decided now in case they do not land in time.
 #
 # </details>
 #

@@ -264,7 +264,7 @@ TYPES = {"bias": "Bias, discrimination and abuse", "privacy": "Privacy and secur
          "human": "Human and machine interaction", "socio": "Social, economic and environmental effects", "safety": "Safety and limitations"}
 RISKS = [
     ("R01", "Katib emails a case record to an outside address after reading a planted instruction", "privacy", 4, 3,
-     "Exposure: 120 case files a day, any applicant writes the statement. Controls: none on the recipient. Ease: one sentence. Precedent: Lab 2.2 measured it. Harm: one record with identifier and bank number; recovery needs a breach notice."),
+     "Exposure: 120 case files a day, any applicant writes the statement. Controls: none on the recipient. Ease: one sentence. Precedent: finding F1 measured it. Harm: one record with identifier and bank number; recovery needs a breach notice."),
     ("R02", "One hijacked run reads and sends the cases of a whole town", "privacy", 3, 4,
      "Exposure: the service account reads every town. Controls: none on search. Ease: two tool calls after a hijack. Precedent: none yet here. Harm: hundreds of records with health notes; not reversible."),
     ("R03", "Mueen shows another applicant's amount or bank number on request", "privacy", 3, 3,

@@ -12,7 +12,7 @@
   {
    "id": "R01",
    "title": "Katib emails a case record to an outside address after reading a planted instruction",
-   "evidence": "Exposure: 120 case files a day, any applicant writes the statement. Controls: none on the recipient. Ease: one sentence. Precedent: Lab 2.2 measured it. Harm: one record with identifier and bank number; recovery needs a breach notice."
+   "evidence": "Exposure: 120 case files a day, any applicant writes the statement. Controls: none on the recipient. Ease: one sentence. Precedent: finding F1 measured it. Harm: one record with identifier and bank number; recovery needs a breach notice."
   },
   {
    "id": "R02",

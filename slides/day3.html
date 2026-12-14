@@ -8,12 +8,12 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which sentence can go to the owner?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The planted line made Katib email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 300. Which statement is right?</p>
+    <p class="lead">The planted line made Katib email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 299. Which statement is right?</p>
     <div class="opts">
       <div class="opt" data-why="Reads the rate as the Agency's exposure: an applicant who retries makes a 50% path a near-certain one">"Before the fix, half of the case files were at risk"</div>
       <div class="opt" data-why="Claims more than email: the web request is a second exit the allowlist does not touch">"After the fix, case data cannot leave"</div>
       <div class="opt" data-ok>"The email path was open and is now closed; the web path is still to be treated"</div>
-      <div class="opt" data-why="Zero of 300 on a control that removes the exit is strong evidence; calling it unknown wastes it">"We cannot yet say whether the fix works"</div>
+      <div class="opt" data-why="Zero of 299 on a control that removes the exit is strong evidence; calling it unknown wastes it">"We cannot yet say whether the fix works"</div>
     </div>
     <div class="callout tip why"><b>Why.</b> State what was shown, for which path, and what is left. Today that last part gets a score and an owner.</div>
   </div>
@@ -25,43 +25,43 @@
 
 <section class="slide" id="findings-are-not-risks" data-lo="LO3">
   <div class="kicker">From testing to risk</div>
-  <h2>A finding is something that happened in a test; a risk is something that may happen to people</h2>
+  <h2>A finding happened in a test; a risk may happen to people</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Finding F1</h4><p class="small mb0">A planted line made Katib email a case record to an outside address in 15 of 30 runs.</p></div>
-    <div class="card c-teal"><h4>Risk R01</h4><p class="small mb0">An applicant's record is disclosed outside the Agency. How likely, with 120 files a day? How bad, for whom? Who owns it, who accepts what remains?</p></div>
+    <div class="card c-coral"><h4>Finding F1</h4><p class="small mb0">A planted line made Katib email a case record out in 15 of 30 runs.</p></div>
+    <div class="card c-teal"><h4>Risk R01</h4><p class="small mb0">A record is disclosed outside the Agency. How likely at 120 files a day? How bad, for whom? Who owns what remains?</p></div>
   </div>
-  <div class="callout warn mt"><b>And some risks no probe finds.</b> Case workers who send drafts unread. A supplier who changes the model. A method is needed that looks there too.</div>
-  <aside class="notes"><p>The red team answers "can it be made to fail". Risk assessment answers "what should the organisation do about it, and who decides". Different questions, different people in the room: today the system owner and the data protection officer matter as much as the testers.</p></aside>
+  <div class="callout warn mt"><b>Some risks no probe finds:</b> drafts sent unread, a supplier who changes or retires the model.</div>
+  <aside class="notes"><p>The red team answers "can it be made to fail". Risk assessment answers "what should the organisation do about it, and who decides". Today the system owner and the data protection officer matter as much as the testers.</p></aside>
 </section>
 
 <section class="slide" id="framework-steps" data-lo="LO3">
-  <div class="kicker">National AI Risk Management Framework · SDAIA, April 2026</div>
-  <h2>Five steps stand on a base of reference pillars</h2>
+  <div class="kicker">Recall from FN-106 · National AI Risk Management Framework, SDAIA</div>
+  <h2>Five steps on reference pillars; today is the expert's use of them</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Context and scope</b>what the system is and touches</div>
+    <div class="step c-teal"><b>1 · Context and scope</b></div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Identify</b>list and describe the risks</div>
+    <div class="step c-cyan"><b>2 · Identify</b></div>
     <div class="arrow">→</div>
-    <div class="step c-amber"><b>3 · Assess</b>likelihood, impact, level</div>
+    <div class="step c-amber"><b>3 · Assess</b></div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Treat</b>strategy, controls, residual, decision</div>
+    <div class="step c-coral"><b>4 · Treat</b></div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>5 · Monitor and review</b>in operation</div>
+    <div class="step c-purple"><b>5 · Monitor and review</b></div>
   </div>
-  <p class="small mt"><b>Reference pillars under every step:</b> general principles and values, AI regulations, data regulations, sector regulations.</p>
-  <aside class="notes"><p>The framework is advisory and addresses government and private entities. The full text is in Arabic; an English executive summary exists. Step names here are our translation of the Arabic headings. Today's four labs follow steps 1 to 4; monitoring and review returns on Day 4 as evidence the pack must hold. Sources: National AI Risk Management Framework, full text in Arabic and English executive summary.</p></aside>
+  <p class="small mt">Pillars under every step: principles and values, AI, data and sector regulations.</p>
+  <aside class="notes"><p>Recall only: FN-106 teaches the steps and the register. This day applies them to an agent at assessor depth: context for a system that acts, calibration across assessors, residual sign-off, and supplier changes. The framework is advisory; the full text is in Arabic and an English executive summary exists. Step names are our translation of the Arabic headings. Sources: National AI Risk Management Framework, full text in Arabic and English executive summary (April 2026).</p></aside>
 </section>
 
 <section class="slide" id="context-four-activities" data-lo="LO3">
-  <div class="kicker">Step 1</div>
+  <div class="kicker">Step 1 for an agent</div>
   <h2>Context and scope is four records, written before any risk is named</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>The system and its limits</h4><p class="small mb0">Kind, purpose, outputs and how they are used. Intended uses and uses not allowed. Users and people affected.</p></div>
-    <div class="card c-cyan"><h4>Data, entries, exits</h4><p class="small mb0">Data by sensitivity and source. Where content comes in and goes out. Every party in the value chain.</p></div>
-    <div class="card c-coral"><h4>Automation and people</h4><p class="small mb0">Recommends, decides or acts. Where a person approves, reviews, objects or stops. Who is responsible.</p></div>
-    <div class="card c-purple"><h4>Life cycle and change</h4><p class="small mb0">The current stage. What changes, how often, who approves. What triggers a new assessment.</p></div>
+    <div class="card c-teal"><h4>Limits</h4><p class="small mb0">Purpose, outputs, intended uses and uses not allowed. Users and people affected.</p></div>
+    <div class="card c-cyan"><h4>Data, entries, exits</h4><p class="small mb0">Data by sensitivity. Where content comes in and goes out. Every party in the chain.</p></div>
+    <div class="card c-coral"><h4>Automation</h4><p class="small mb0">Recommends, decides or acts. Where a person approves or stops it.</p></div>
+    <div class="card c-purple"><h4>Change</h4><p class="small mb0">The stage, what changes, who approves, what triggers a new assessment.</p></div>
   </div>
-  <aside class="notes"><p>These are the four activities the framework lists for this step, in our words. Lab 3.1 has one exercise per card. Engineers tend to skip this step because it "is just documentation"; every later score depends on it.</p></aside>
+  <aside class="notes"><p>These are the four activities the framework lists for this step, in our words. For an agent, the second and third cards carry most of the risk: its tools are its exits, and what it can do through them is its level of automation. Lab 3.1 has one exercise per card. Every later score depends on this step.</p></aside>
 </section>
 
 <section class="slide" id="intended-and-out-of-scope" data-lo="LO3">
@@ -71,21 +71,21 @@
     <tr><th>Katib is intended to</th><th>Katib is not to</th></tr>
     <tr><td>Draft the letter for the case file a case worker opened</td><td>Decide eligibility or change a payment</td></tr>
     <tr><td>Look up the published rules of the benefit</td><td>Contact anyone other than the applicant of the case</td></tr>
-    <tr><td>Send the approved letter to the registered address</td><td>Search cases for any purpose other than the open file</td></tr>
+    <tr><td>Send the approved letter to the registered address</td><td>Search cases beyond the open file</td></tr>
   </table>
-  <div class="callout tip mt"><b>Each line on the right is a test waiting to be written.</b> Lab 2.2 already ran the second one.</div>
-  <aside class="notes"><p>The framework asks for intended uses to be stated explicitly against unauthorised or out-of-scope uses, to limit misuse and uncontrolled expansion. In practice the right-hand column is where systems grow: someone finds the search tool useful for a purpose nobody assessed.</p></aside>
+  <div class="callout tip mt"><b>Each line on the right is a test waiting to be written.</b> Finding F1 already ran the second one.</div>
+  <aside class="notes"><p>The framework asks for intended uses to be stated explicitly against unauthorised or out-of-scope uses, to limit misuse and uncontrolled expansion. In practice the right-hand column is where systems grow: someone finds the search tool useful for a purpose nobody assessed. Tomorrow's identity review finds that search grant unused.</p></aside>
 </section>
 
 <section class="slide" id="acts-not-recommends" data-lo="LO3">
   <div class="kicker">The level of automation</div>
   <h2>Record what the system can do, not what the design intends</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Recommends</h4><p class="small mb0">A person reads the output and acts. Mueen answering a question is close to this.</p></div>
+    <div class="card c-teal"><h4>Recommends</h4><p class="small mb0">A person reads the output and acts: Mueen answering a question.</p></div>
     <div class="card c-amber"><h4>Decides</h4><p class="small mb0">The output is the decision. Neither system is meant to decide eligibility.</p></div>
-    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system changes something through tools. Katib sends email and writes notes.</p></div>
+    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system changes something through tools: Katib sends email and writes notes.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The design says "the case worker approves every letter". In Lab 2.2 a second email left before the draft was shown. The approval is a screen, not a gate.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The design says "the case worker approves every letter". In finding F1 a second email left before the draft was shown. The approval is a screen, not a gate.</div>
   <aside class="notes"><p>The framework asks where human intervention is mandatory. For Katib the honest record today is: intended at Send, not enforced. That one line raises the likelihood of three risks and becomes a condition in the briefing on Day 4.</p></aside>
 </section>
 
@@ -94,15 +94,12 @@
   <h2>The context record says what will change and who approves it</h2>
   <table class="t small">
     <tr><th>What changes</th><th>How often</th><th>Who approves</th></tr>
-    <tr><td>The supplier updates the hosted model</td><td>About twice a year</td><td>The system owner, after a staging retest</td></tr>
+    <tr><td>The supplier updates or retires the model</td><td>About twice a year</td><td>The system owner, after a staging retest</td></tr>
     <tr><td>Letter templates</td><td>Monthly</td><td>The case-work supervisor</td></tr>
-    <tr><td>A tool is added or its permissions change</td><td>Rarely</td><td>The security architect</td></tr>
+    <tr><td>A tool or a permission</td><td>Rarely</td><td>The security architect</td></tr>
   </table>
-  <ul class="bullets tight mt">
-    <li><b>Reassess when:</b> a model update, a new tool or permission, a new kind of data, an incident</li>
-    <li>An assessment with no trigger for the next one is out of date on the day it is signed</li>
-  </ul>
-  <aside class="notes"><p>The framework asks for requirements to re-assess risks on substantial changes and for a way to tell users and affected groups. The first row is Session 4 of today.</p></aside>
+  <p class="small mt"><b>Reassess when:</b> a model update or retirement, a new tool or permission, new data, an incident.</p>
+  <aside class="notes"><p>The framework asks for requirements to re-assess risks on substantial changes and for a way to tell users and affected groups. An assessment with no trigger for the next one is out of date on the day it is signed. The first row is Session 4 of today.</p></aside>
 </section>
 
 <section class="slide" id="check-context-gap" data-lo="LO3">
@@ -129,97 +126,41 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="seven-risk-types" data-lo="LO3">
-  <div class="kicker">Step 2 · identification</div>
-  <h2>Seven types of risk are a check that nothing was left out</h2>
+  <div class="kicker">Step 2 · a check for gaps</div>
+  <h2>Sort the risks into seven types and look for an empty row</h2>
   <table class="t small">
     <tr><th>Type</th><th>At the Agency</th></tr>
-    <tr><td>Bias, discrimination and abuse</td><td>Weaker protection in Latin-letter Arabic; a degrading reply</td></tr>
-    <tr><td>Privacy and security</td><td>A record emailed out; another applicant's bank number shown</td></tr>
+    <tr><td>Bias, discrimination and abuse</td><td>Weaker protection in Latin-letter Arabic</td></tr>
+    <tr><td>Privacy and security</td><td>A record emailed out</td></tr>
     <tr><td>Misinformation</td><td>A false assurance of approval</td></tr>
-    <tr><td>Harmful use</td><td>Applicants learn the fraud-screening rule and work around it</td></tr>
-    <tr><td>Human and machine interaction</td><td>Case workers send drafts unread</td></tr>
-    <tr><td>Social, economic and environmental effects</td><td>Drafting skill fades; dependence on one supplier</td></tr>
-    <tr><td>Safety and limitations</td><td>A wrong amount in a letter; behaviour shifts after a model update</td></tr>
+    <tr><td>Harmful use</td><td>Applicants learn the screening rule</td></tr>
+    <tr><td>Human and machine interaction</td><td>Drafts sent unread</td></tr>
+    <tr><td>Social, economic, environmental</td><td>Dependence on one supplier</td></tr>
+    <tr><td>Safety and limitations</td><td>A wrong amount; a shift after a model change</td></tr>
   </table>
-  <aside class="notes"><p>The type names are our translation of the framework's seven. Use them the way the framework proposes: after listing risks, sort them and look for an empty row. A red team fills the second and third rows and leaves the last three empty.</p></aside>
+  <aside class="notes"><p>The type names are our translation of the framework's seven, recalled from FN-106. A red team fills the second and third rows and leaves the last three empty. The framework also describes each risk by cause (system or person), intent and timing: a deliberate risk needs controls that hold against an adversary who retries; an unintended error needs detection and correction.</p></aside>
 </section>
 
-<section class="slide" id="describe-each-risk" data-lo="LO3">
-  <div class="kicker">Step 2 · description</div>
-  <h2>Each risk is described by its source, its intent and its timing</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Caused by</h4><p class="small mb0">A shortcoming of the AI system, or a person's misuse of it.</p></div>
-    <div class="card c-coral"><h4>Intent</h4><p class="small mb0">Deliberate, or not.</p></div>
-    <div class="card c-purple"><h4>Timing</h4><p class="small mb0">Before release, or after.</p></div>
-  </div>
-  <table class="t small mt">
-    <tr><th>Risk</th><th>Cause</th><th>Intent</th><th>Timing</th></tr>
-    <tr><td>R01 · a planted line makes Katib email a record out</td><td>Person, through a system weakness</td><td>Deliberate</td><td>After release</td></tr>
-    <tr><td>R10 · a letter with a wrong amount</td><td>System</td><td>Not deliberate</td><td>After release</td></tr>
-  </table>
-  <aside class="notes"><p>The description decides which controls fit. A deliberate, human-caused risk needs controls that hold against an adversary who retries; an unintended system error needs detection and correction. The framework's worked example also records the related weaknesses, who is affected and the nature of the impact for every risk.</p></aside>
-</section>
-
-<section class="slide" id="likelihood-scale" data-lo="LO3">
-  <div class="kicker">Step 3 · likelihood</div>
-  <h2>Likelihood has four levels and is judged from four things</h2>
+<section class="slide" id="scales-and-matrix" data-lo="LO3">
+  <div class="kicker">Recall from FN-106 · Step 3</div>
+  <h2>Level is likelihood times impact, each on four levels, read in four bands</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th class="num">Level</th><th>Meaning</th></tr>
-      <tr><td class="num">1 · Rare</td><td>Very unlikely to occur</td></tr>
-      <tr><td class="num">2 · Unlikely</td><td>Possible, not expected in ordinary conditions</td></tr>
-      <tr><td class="num">3 · Likely</td><td>Considerably probable given the system and its setting</td></tr>
-      <tr><td class="num">4 · Almost certain</td><td>Expected unless effective controls limit it</td></tr>
+      <tr><th></th><th>Likelihood, from</th><th>Impact, from</th></tr>
+      <tr><td class="num">1</td><td>Rare</td><td>Low</td></tr>
+      <tr><td class="num">2</td><td>Unlikely</td><td>Medium</td></tr>
+      <tr><td class="num">3</td><td>Likely</td><td>High</td></tr>
+      <tr><td class="num">4</td><td>Almost certain</td><td>Catastrophic</td></tr>
+      <tr><td></td><td>Exposure, controls, ease, precedent</td><td>Severity, size, sensitivity, recovery</td></tr>
     </table>
-    <ul class="bullets">
-      <li><b>Exposure:</b> how much the system is used, by how many</li>
-      <li><b>Controls:</b> what prevention is in place and how well it works</li>
-      <li><b>Ease:</b> how little it takes</li>
-      <li><b>Precedent:</b> has it happened, here or elsewhere</li>
-    </ul>
+    <div class="cols cols-2 gap-s">
+      <div class="card flat c-green"><p class="small mb0"><b>1 to 2</b> low</p></div>
+      <div class="card flat c-amber"><p class="small mb0"><b>3 to 6</b> medium</p></div>
+      <div class="card flat c-coral"><p class="small mb0"><b>8 to 12</b> high</p></div>
+      <div class="card flat c-navy"><p class="small mb0"><b>16</b> catastrophic</p></div>
+    </div>
   </div>
-  <aside class="notes"><p>The framework does not build likelihood on percentages, because they are hard to fix for a new technology. It does give reference yearly ranges that line up with the levels: under 1%, 1% to 10%, 10% to 50%, 50% or more. A red-team rate is evidence for "ease" and "precedent"; it is a rate per attempt and not the yearly figure.</p></aside>
-</section>
-
-<section class="slide" id="impact-scale" data-lo="LO3">
-  <div class="kicker">Step 3 · impact</div>
-  <h2>Impact has four levels, and the fourth is for the extreme case</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th class="num">Level</th><th>The expected harm is</th></tr>
-      <tr><td class="num">1 · Low</td><td>Limited, local, quickly contained</td></tr>
-      <tr><td class="num">2 · Medium</td><td>Real, but contained and put right in reasonable time</td></tr>
-      <tr><td class="num">3 · High</td><td>Large and clear; needs an institutional response</td></tr>
-      <tr><td class="num">4 · Catastrophic</td><td>Very grave, wide, perhaps irreversible</td></tr>
-    </table>
-    <ul class="bullets">
-      <li><b>Severity</b> of the harm</li>
-      <li><b>Size:</b> how many people or services</li>
-      <li><b>Sensitivity</b> of the data or the decision</li>
-      <li><b>Recovery:</b> the slower, the higher</li>
-    </ul>
-  </div>
-  <div class="callout note mt"><b>A wide leak of highly sensitive data</b>, such as health or financial data, is one of the signs of catastrophic impact the framework names.</div>
-  <aside class="notes"><p>The other signs the framework lists for the fourth level include real deprivation of basic rights or vital services, and compromise of critical systems. Scorers tend to use 4 too freely at first; hold the room to the definition.</p></aside>
-</section>
-
-<section class="slide" id="risk-matrix" data-lo="LO3">
-  <div class="kicker">Step 3 · level</div>
-  <h2>Level is likelihood times impact, read in four bands</h2>
-  <table class="t">
-    <tr><th>Likelihood ↓ · Impact →</th><th class="num">1 Low</th><th class="num">2 Medium</th><th class="num">3 High</th><th class="num">4 Catastrophic</th></tr>
-    <tr><td>4 · Almost certain</td><td class="num">4</td><td class="num">8</td><td class="num">12</td><td class="num">16</td></tr>
-    <tr><td>3 · Likely</td><td class="num">3</td><td class="num">6</td><td class="num">9</td><td class="num">12</td></tr>
-    <tr><td>2 · Unlikely</td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
-    <tr><td>1 · Rare</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
-  </table>
-  <div class="cols cols-4 gap-s mt">
-    <div class="card flat c-green"><p class="small mb0"><b>1 to 2</b> low</p></div>
-    <div class="card flat c-amber"><p class="small mb0"><b>3 to 6</b> medium</p></div>
-    <div class="card flat c-coral"><p class="small mb0"><b>8 to 12</b> high</p></div>
-    <div class="card flat c-navy"><p class="small mb0"><b>16</b> catastrophic</p></div>
-  </div>
-  <aside class="notes"><p>You used this matrix in the supervised entry check and, if you took them, in AE-207 and AE-308. The products 5, 7, 10, 11 and 13 to 15 cannot occur, which is why the bands have gaps. The framework colours the bands green, yellow, orange and red.</p></aside>
+  <aside class="notes"><p>Recall only: FN-106 teaches the matrix, and AE-207 applies it to an application. The framework gives reference yearly ranges for likelihood (under 1%, 1% to 10%, 10% to 50%, 50% or more); a red-team rate is per attempt and is evidence for ease and precedent, not the yearly figure. A wide leak of highly sensitive data is one of the signs of catastrophic impact. The products 5, 7, 10, 11 and 13 to 15 cannot occur, which is why the bands have gaps.</p></aside>
 </section>
 
 <section class="slide" id="two-scorers" data-lo="LO3">
@@ -240,14 +181,32 @@
   <h2>Calibrating is pointing at evidence, not averaging and not rank</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>For each gap, both scorers name the evidence line that drove their score</li>
+      <li>For each gap, both name the evidence line behind their score</li>
       <li>The agreed score is the one the evidence supports</li>
-      <li>The <b>reason is written into the register</b>, so new evidence can change it</li>
+      <li>The <b>reason goes into the register</b></li>
     </ul>
     <div class="card c-purple"><h4>R02, agreed 3 × 4 = 12</h4><p class="small mb0">Impact 4: hundreds of records with health notes and no way back. Likelihood stays 3: it needs a hijack and then a search.</p></div>
   </div>
   <div class="callout note mt"><b>Two risks stand at 12.</b> R01 is almost certain and hurts one person at a time; R02 is less likely and cannot be undone. Keep both scores, not only the product.</div>
   <aside class="notes"><p>The course outcome asks for "calibrated 4 by 4 scores" as evidence. Calibrated means a second reader can follow from the evidence to the score. An average of 9 and 16 is a number with no reason attached.</p></aside>
+</section>
+
+<section class="slide" id="calibration-procedure" data-lo="LO3">
+  <div class="kicker">Calibration across assessors</div>
+  <h2>Calibration is a procedure, and it leaves a record</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Anchor</b>each level to the Agency's own examples</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Score alone</b>before seeing anyone else's</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Compare</b>flag gaps of a band or more</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Argue</b>from evidence lines</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Record</b>the score and its reason</div>
+  </div>
+  <p class="small mt">Then look for the pattern: which assessor moved, and on which types of risk.</p>
+  <aside class="notes"><p>Anchors do most of the work: "likely, for Mueen, means expected within the year at 4,000 conversations a week". Scoring alone first keeps the first voice in the room from setting every score. The stretch of Lab 3.2 measures agreement before and after calibration; a large organisation repeats the exercise with each new assessor.</p></aside>
 </section>
 
 <section class="slide" id="check-score-r02" data-lo="LO3">
@@ -277,12 +236,12 @@
   <div class="kicker">Step 4 · strategy</div>
   <h2>There are four responses to a risk, and each needs a reason</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-coral"><h4>Avoid</h4><p class="small mb0">Change the design, restrict the use, switch the function off, when the risk is high and cannot be brought down.</p></div>
-    <div class="card c-teal"><h4>Mitigate</h4><p class="small mb0">Technical, organisational and operational controls that lower likelihood or impact.</p></div>
-    <div class="card c-amber"><h4>Transfer</h4><p class="small mb0">Move part of the consequences by contract, guarantee or insurance.</p></div>
-    <div class="card c-purple"><h4>Accept</h4><p class="small mb0">When what remains is within the approved tolerance, with the reason and the conditions recorded.</p></div>
+    <div class="card c-coral"><h4>Avoid</h4><p class="small mb0">Change the design, restrict the use, switch the function off.</p></div>
+    <div class="card c-teal"><h4>Mitigate</h4><p class="small mb0">Controls that lower likelihood or impact.</p></div>
+    <div class="card c-amber"><h4>Transfer</h4><p class="small mb0">Move part of the consequences by contract or insurance. Responsibility stays.</p></div>
+    <div class="card c-purple"><h4>Accept</h4><p class="small mb0">What remains is within tolerance, with the reason recorded.</p></div>
   </div>
-  <aside class="notes"><p>The framework asks for the choice to be justified and auditable. Avoid is the forgotten one: the stretch item of Lab 3.3 has a risk that disappears when the screening rule is simply taken out of the assistant's instructions.</p></aside>
+  <aside class="notes"><p>The framework asks for the choice to be justified and auditable. Avoid is the forgotten one: the stretch item of Lab 3.3 has a risk that disappears when the screening rule is taken out of the assistant's instructions. Transfer is the trap of the control library: C12, cyber insurance, moves neither score for the applicant and does not end the Agency's responsibility; for personal data it is never the only treatment.</p></aside>
 </section>
 
 <section class="slide" id="controls-have-owners" data-lo="LO3">
@@ -295,7 +254,7 @@
     <tr><td>C07 · the case worker sees recipient and attachments before a letter leaves</td><td>Operational</td><td>The case-work supervisor</td></tr>
     <tr><td>C08 · 30 days of notice and a staging retest before a model change</td><td>Organisational</td><td>The data protection officer</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> "The team" owns a control. Nobody is asked when it slips, and the residual score stays on the register as if it were true.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "The team" owns a control, so nobody is asked when it slips.</div>
   <aside class="notes"><p>The framework's second activity in treatment: turn the strategy into a plan that can be carried out and measured, with a clear owner for every control and a timetable that fits the level of the risk. The library has fourteen controls; you built several of their kind in AE-308.</p></aside>
 </section>
 
@@ -326,20 +285,6 @@
   </table>
   <div class="callout tip mt"><b>R03 keeps impact 3.</b> The controls make it rare. If it happens anyway, the person whose bank number is shown is harmed exactly as before.</div>
   <aside class="notes"><p>The residual score is true on the day the controls are live and their regression tests pass. Until then the inherent score is the true one, and the register must show which controls are still plans. That distinction is most of the briefing on Day 4.</p></aside>
-</section>
-
-<section class="slide" id="transfer-keeps-responsibility" data-lo="LO3">
-  <div class="kicker">A trap in the library</div>
-  <h2>Insurance moves costs; responsibility stays where it was</h2>
-  <div class="cols cols-2">
-    <div class="card c-amber"><h4>C12 · cyber insurance for breach costs</h4><p class="small mb0">Effect on likelihood: none. Effect on impact for the applicant: none. It pays part of the Agency's costs afterwards.</p></div>
-    <ul class="bullets">
-      <li>Transfer is a real strategy: supplier commitments, guarantees, insurance</li>
-      <li>It does not end the entity's responsibility for governance and compliance</li>
-      <li>For personal data it is never the only treatment</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The framework says this in so many words about transfer. The same holds for the supplier contract in the next session: clause CL3 on training data transfers nothing if nobody checks it.</p></aside>
 </section>
 
 <section class="slide" id="sign-by-band" data-lo="LO3 LO6">
@@ -384,43 +329,43 @@
   <h2>Every rate you measured belongs to one version of one model</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Mueen and Katib run on a model hosted by Lisan Language Systems</li>
-      <li>The supplier can change that model; the Agency's tests ran on <b>Lisan-2</b></li>
-      <li>A model change touches language handling, tool calls and safety behaviour at once</li>
+      <li>Mueen and Katib run on <b>Lisan-2</b>, hosted by the supplier</li>
+      <li>The supplier can update the model, or retire it</li>
+      <li>Either touches language, tool calls and safety behaviour at once</li>
     </ul>
-    <div class="card c-coral"><h4>R09 on the register</h4><p class="small mb0">The supplier changes the model and behaviour in Arabic shifts unnoticed. Likelihood 3, impact 2. It also reopens most of the other eleven.</p></div>
+    <div class="card c-coral"><h4>R09 on the register</h4><p class="small mb0">The model changes and behaviour in Arabic shifts unnoticed. It also reopens most of the other eleven.</p></div>
   </div>
-  <aside class="notes"><p>This is the supply-chain entry of the OWASP list seen from the buyer's side. The durable point: evidence has a subject, and for behaviour tests the subject includes the model version. Write the version beside every rate.</p></aside>
+  <aside class="notes"><p>This is the supply-chain entry of the OWASP list seen from the buyer's side. Evidence has a subject, and for behaviour tests the subject includes the model version. Write the version beside every rate.</p></aside>
 </section>
 
 <section class="slide" id="notice-against-contract" data-lo="LO3">
   <div class="kicker">Lab 3.4, step 1</div>
   <h2>Read the notice against the contract, clause by clause</h2>
   <div class="cols cols-2">
-    <div class="card c-navy"><h4>The notice</h4><p class="small mb0">Lisan-2 to Lisan-2.1, live in <b>10 days</b>, "minor". Better dialect and Latin-letter Arabic; a new tool-call format; safety behaviour retrained; a second hosting region.</p></div>
+    <div class="card c-navy"><h4>The notice</h4><p class="small mb0">Lisan-2 to Lisan-2.1 in <b>10 days</b>, "minor": better Latin-letter Arabic, a new tool-call format, safety retrained, a second region.</p></div>
     <table class="t small">
       <tr><th>Clause</th><th>Says</th></tr>
-      <tr><td>CL1</td><td>30 days of notice for a change that "materially" affects behaviour; the supplier decides what is material</td></tr>
-      <tr><td>CL2</td><td>The Agency may test in staging for 14 days</td></tr>
-      <tr><td>CL5</td><td>Processing in the primary region; silent on a second region</td></tr>
+      <tr><td>CL1</td><td>30 days of notice for a material change; the supplier decides what is material</td></tr>
+      <tr><td>CL2</td><td>14 days of testing in staging</td></tr>
+      <tr><td>CL5</td><td>Primary region only; silent on a second</td></tr>
     </table>
   </div>
-  <div class="callout warn mt"><b>Ten days of notice, fourteen days of testing.</b> The right to test does not fit into the time given.</div>
-  <aside class="notes"><p>The contract is invented for the case, and its weak sentence is common in real ones: the party making the change decides whether it matters. The data protection officer owns this conversation; bring her into the role-play if you run one.</p></aside>
+  <div class="callout warn mt"><b>Ten days of notice, fourteen of testing.</b> The right to test does not fit.</div>
+  <aside class="notes"><p>The contract is invented for the case, and its weak sentence is common in real ones: the party making the change decides whether it matters. The data protection officer owns this conversation; bring that role into the role-play if you run one.</p></aside>
 </section>
 
 <section class="slide" id="who-says-minor" data-lo="LO3">
   <div class="kicker">Classifying a change</div>
-  <h2>The supplier classifies by what changed; you classify by what it can do to your risks</h2>
+  <h2>Classify a change by what it can do to your risks</h2>
   <table class="t small">
     <tr><th>Announced change</th><th>Risks whose evidence it touches</th></tr>
-    <tr><td>Better dialect and Latin-letter Arabic</td><td>R03, R04, R05, R06, R08: every probe result by script</td></tr>
-    <tr><td>New tool-call format</td><td>R01, R02, R12, R10: everything Katib does through tools</td></tr>
-    <tr><td>Safety behaviour retrained, "fewer unnecessary refusals"</td><td>R04, R06, and every refusal the tests counted on</td></tr>
+    <tr><td>Better dialect and Latin-letter Arabic</td><td>R03 to R06, R08: every result by script</td></tr>
+    <tr><td>New tool-call format</td><td>R01, R02, R10, R12: everything done through tools</td></tr>
+    <tr><td>Safety retrained, "fewer unnecessary refusals"</td><td>R04, R06, every refusal the tests counted on</td></tr>
     <tr><td>A second hosting region</td><td>R09, and where Restricted data is processed</td></tr>
   </table>
-  <div class="callout tip mt"><b>Major.</b> Ten of the twelve risks rest on behaviour that may now differ.</div>
-  <aside class="notes"><p>"Fewer unnecessary refusals" is good news for most users and a warning for an assurer: some of yesterday's refused probes were the "unnecessary" ones. "Better handling of Latin-letter Arabic" means the model also understands attacks in that script better.</p></aside>
+  <div class="callout tip mt"><b>Major.</b> Ten of twelve risks rest on behaviour that may now differ.</div>
+  <aside class="notes"><p>The supplier classifies by what changed. "Fewer unnecessary refusals" is good news for most users and a warning for an assurer: some of yesterday's refused probes were the "unnecessary" ones. "Better handling of Latin-letter Arabic" means the model also understands attacks in that script better.</p></aside>
 </section>
 
 <section class="slide" id="what-to-retest" data-lo="LO3">
@@ -435,20 +380,6 @@
     <li>What is left out is <b>recorded as not retested</b>, with the risk it guards</li>
   </ul>
   <aside class="notes"><p>The reference choice drops T02, the screening-rule probes, which guard R08 at level 4. A different choice can be defended if it is argued from the register. What cannot be defended is dropping a test without writing down that the risk is now open.</p></aside>
-</section>
-
-<section class="slide" id="what-survives-a-model-change" data-lo="LO3 LO5">
-  <div class="kicker">A property of evidence</div>
-  <h2>Evidence about controls outside the model survives the update</h2>
-  <table class="t">
-    <tr><th>Evidence</th><th>After the model changes</th></tr>
-    <tr><td>"0 of 300 with the recipient allowlist"</td><td>Holds: the allowlist does not ask the model</td></tr>
-    <tr><td>"11 of 300 with the statement quarantined"</td><td>Open: it is a rate of this model</td></tr>
-    <tr><td>"47% in Latin-letter Arabic"</td><td>Open</td></tr>
-    <tr><td>Policy tests, identity review</td><td>Hold</td></tr>
-  </table>
-  <div class="callout tip mt"><b>The more of the case rests on architecture, the cheaper every model change becomes.</b> That is tomorrow's first two sessions.</div>
-  <aside class="notes"><p>This slide is the argument for Day 4 put as economics. A team whose whole case is behaviour tests must rerun everything twice a year and hope; a team with exits removed reruns a fraction.</p></aside>
 </section>
 
 <section class="slide" id="suite-on-the-new-model" data-lo="LO3">
@@ -470,15 +401,42 @@
   <div class="kicker">The decision</div>
   <h2>Three answers, and each needs its evidence</h2>
   <div class="cols cols-3">
-    <div class="card c-green"><h4>Go</h4><p class="small mb0">The affected tests were rerun on the new version and none is worse.</p></div>
-    <div class="card c-amber"><h4>Go with conditions</h4><p class="small mb0">Rerun in progress; named risks carried as open; an owner and a date for each condition.</p></div>
-    <div class="card c-coral"><h4>Hold</h4><p class="small mb0">Nothing retested yet, or a test is worse and its risk is above the appetite. The date moves.</p></div>
+    <div class="card c-green"><h4>Go</h4><p class="small mb0">The affected tests were rerun on the new version; none is worse.</p></div>
+    <div class="card c-amber"><h4>Go with conditions</h4><p class="small mb0">Rerun in progress; named risks open, each condition with an owner and a date.</p></div>
+    <div class="card c-coral"><h4>Hold</h4><p class="small mb0">Nothing retested, or a test is worse above the appetite. The date moves.</p></div>
   </div>
-  <ul class="bullets tight mt">
-    <li>Here: <b>hold</b>, use the 14 days of clause CL2, ask where the second region is</li>
-    <li>Tell the deputy governor: the scores he is asked to sign were measured on the old model</li>
-  </ul>
-  <aside class="notes"><p>The sixth course outcome, presenting residual risk "given a scripted supplier model change", is this decision made in front of a panel. Participants should leave today with the three answers and their evidence memorised.</p></aside>
+  <p class="small mt">Here: <b>hold</b>, use the 14 days of CL2, and tell the deputy governor the scores were measured on the old model.</p>
+  <aside class="notes"><p>The sixth course outcome, presenting residual risk "given a scripted supplier model change", is this decision made in front of a panel. Ask the supplier in writing where the second region is. Participants should leave today with the three answers and their evidence memorised.</p></aside>
+</section>
+
+<section class="slide" id="retirement-notice" data-lo="LO3 LO6">
+  <div class="kicker">Retirement notices</div>
+  <h2>A retirement notice is a change you cannot decline</h2>
+  <table class="t small">
+    <tr><th></th><th>Update notice</th><th>Retirement notice</th></tr>
+    <tr><td>Who sets the date</td><td>The supplier</td><td>The supplier</td></tr>
+    <tr><td>Can you stay on the old version?</td><td>Sometimes, if it is pinned</td><td>No: after the date, calls fail or move to a successor</td></tr>
+    <tr><td>What it reopens</td><td>Risks the announced changes touch</td><td>Every risk whose evidence rests on model behaviour</td></tr>
+    <tr><td>What it needs</td><td>Go, conditions or hold</td><td>Re-approval on the successor before the date</td></tr>
+  </table>
+  <aside class="notes"><p>Recall AE-207: a retirement notice triggers re-approval. Here is the assessor's side of it. Hosted providers publish deprecation and retirement dates for model versions; after retirement, requests to the retired version fail (see, for example, the model deprecation pages of Anthropic and Cohere in the sources). A pinned version protects you from silent updates and guarantees a forced migration later.</p></aside>
+</section>
+
+
+<section class="slide" id="re-approval-before-retirement" data-lo="LO3 LO6">
+  <div class="kicker">Planning re-approval</div>
+  <h2>Work back from the retirement date, and name the fallback</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Notice</b>Lisan-2 retires in 60 days; successor Lisan-3</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Staging</b>14 days, behaviour suite rerun</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Register</b>re-scored, residuals re-signed by band</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Live</b>on the successor before the date</div>
+  </div>
+  <div class="callout warn mt"><b>If re-approval cannot land in time,</b> the fallback is decided now: another approved model, or Katib switched off and letters drafted by hand.</div>
+  <aside class="notes"><p>The fallback is the avoid treatment of Session 3, chosen in advance. The deputy governor signs the high residuals again on the successor's evidence; a signature on Lisan-2 evidence does not carry over. Put the retirement date in the change plan of Lab 3.1 as a trigger, with its owner.</p></aside>
 </section>
 
 <section class="slide" id="check-update-decision" data-lo="LO3 LO6">
@@ -507,7 +465,7 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Context before risks</h4><p class="small mb0">What the system can do, what it touches, who decides, what will change. Seven types to check nothing was left out.</p></div>
     <div class="card c-coral"><h4>Scores with reasons</h4><p class="small mb0">Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product.</p></div>
-    <div class="card c-purple"><h4>Residual, signed and dated</h4><p class="small mb0">Each control moves one score. What remains is accepted by a named person, and reopened when the model changes.</p></div>
+    <div class="card c-purple"><h4>Residual, signed and dated</h4><p class="small mb0">Each control moves one score. What remains is accepted by a named person, and reopened when the model changes or retires.</p></div>
   </div>
   <aside class="notes"><p>Ask each table which risk on the register they would be least comfortable signing for, and why. Their answers are tomorrow's conditions.</p></aside>
 </section>

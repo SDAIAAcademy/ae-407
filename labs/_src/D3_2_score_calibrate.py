@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 3.2 · Twelve risks, two scorers
 #
-# Day 3 · Session 2 (Scoring and calibration) · 25 min.
+# Day 3 · Session 2 (Calibrating likelihood and impact across assessors) · 25 min.
 #
 # Twelve risks of Katib and Mueen are on the table, each with the evidence the team has. You sort
 # them into the seven risk types of the national framework, score likelihood and impact alone on
@@ -190,7 +190,7 @@ U.save("d3_2/scored_register.json", __import__("json").dumps(final, ensure_ascii
 # ## Check yourself
 #
 # 1. Why not take the average of the two sheets?
-# 2. The framework gives reference yearly ranges for likelihood (for example, likely is 10% to 50%). Lab 2.2 measured 50% per attempt. Is R01 "likely"?
+# 2. The framework gives reference yearly ranges for likelihood (for example, likely is 10% to 50%). Finding F1 measured 50% per attempt. Is R01 "likely"?
 # 3. Which of the twelve would you never have listed if you had started from the red-team report?
 #
 # <details><summary>Answers</summary>
