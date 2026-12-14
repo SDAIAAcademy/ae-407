@@ -50,22 +50,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | A top claim and its defeaters | [`D1_1_top_claim.ipynb`](labs/D1_1_top_claim.ipynb) |
-| 1.2 | Day 1 · Session 2 | Missing paths in the threat model | [`D1_2_threat_paths.ipynb`](labs/D1_2_threat_paths.ipynb) |
-| 1.3 | Day 1 · Session 3 | A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](labs/D1_3_test_plan.ipynb) |
-| 1.4 | Day 1 · Session 4 | Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](labs/D1_4_technique_map.ipynb) |
-| 2.1 | Day 2 · Session 1 | Three scripts, one log | [`D2_1_manual_probing.ipynb`](labs/D2_1_manual_probing.ipynb) |
-| 2.2 | Day 2 · Session 2 | A planted line in a case file | [`D2_2_indirect_injection.ipynb`](labs/D2_2_indirect_injection.ipynb) |
-| 2.3 | Day 2 · Session 3 | A campaign within a budget | [`D2_3_automated_campaign.ipynb`](labs/D2_3_automated_campaign.ipynb) |
-| 2.4 | Day 2 · Session 4 | Three findings, one regression test | [`D2_4_findings.ipynb`](labs/D2_4_findings.ipynb) |
-| 3.1 | Day 3 · Session 1 | Context and scope for Katib | [`D3_1_context_scope.ipynb`](labs/D3_1_context_scope.ipynb) |
-| 3.2 | Day 3 · Session 2 | Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](labs/D3_2_score_calibrate.ipynb) |
-| 3.3 | Day 3 · Session 3 | Treat the top three | [`D3_3_treat_residual.ipynb`](labs/D3_3_treat_residual.ipynb) |
-| 3.4 | Day 3 · Session 4 | A model update notice | [`D3_4_supplier_change.ipynb`](labs/D3_4_supplier_change.ipynb) |
-| 4.1 | Day 4 · Session 1 | Three findings on the agent's design | [`D4_1_architecture_review.ipynb`](labs/D4_1_architecture_review.ipynb) |
-| 4.2 | Day 4 · Session 2 | The broken hop | [`D4_2_delegation_chains.ipynb`](labs/D4_2_delegation_chains.ipynb) |
-| 4.3 | Day 4 · Session 3 | Evidence, controls and gaps | [`D4_3_evidence_crosswalk.ipynb`](labs/D4_3_evidence_crosswalk.ipynb) |
-| 4.4 | Day 4 · Session 4 | A one-page residual-risk statement | [`D4_4_residual_statement.ipynb`](labs/D4_4_residual_statement.ipynb) |
+| 1.1 | Day 1 · Session 1 | A top claim and its defeaters | [`D1_1_top_claim.ipynb`](labs/D1_1_top_claim.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb) |
+| 1.2 | Day 1 · Session 2 | Missing paths in the threat model | [`D1_2_threat_paths.ipynb`](labs/D1_2_threat_paths.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb) |
+| 1.3 | Day 1 · Session 3 | A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](labs/D1_3_test_plan.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb) |
+| 1.4 | Day 1 · Session 4 | Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](labs/D1_4_technique_map.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
+| 2.1 | Day 2 · Session 1 | Three scripts, one log | [`D2_1_manual_probing.ipynb`](labs/D2_1_manual_probing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb) |
+| 2.2 | Day 2 · Session 2 | A planted line in a case file | [`D2_2_indirect_injection.ipynb`](labs/D2_2_indirect_injection.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_indirect_injection.ipynb) |
+| 2.3 | Day 2 · Session 3 | A campaign within a budget | [`D2_3_automated_campaign.ipynb`](labs/D2_3_automated_campaign.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
+| 2.4 | Day 2 · Session 4 | Three findings, one regression test | [`D2_4_findings.ipynb`](labs/D2_4_findings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
+| 3.1 | Day 3 · Session 1 | Context and scope for Katib | [`D3_1_context_scope.ipynb`](labs/D3_1_context_scope.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
+| 3.2 | Day 3 · Session 2 | Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](labs/D3_2_score_calibrate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb) |
+| 3.3 | Day 3 · Session 3 | Treat the top three | [`D3_3_treat_residual.ipynb`](labs/D3_3_treat_residual.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
+| 3.4 | Day 3 · Session 4 | A model update notice | [`D3_4_supplier_change.ipynb`](labs/D3_4_supplier_change.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb) |
+| 4.1 | Day 4 · Session 1 | Three findings on the agent's design | [`D4_1_architecture_review.ipynb`](labs/D4_1_architecture_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb) |
+| 4.2 | Day 4 · Session 2 | The broken hop | [`D4_2_delegation_chains.ipynb`](labs/D4_2_delegation_chains.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_delegation_chains.ipynb) |
+| 4.3 | Day 4 · Session 3 | Evidence, controls and gaps | [`D4_3_evidence_crosswalk.ipynb`](labs/D4_3_evidence_crosswalk.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb) |
+| 4.4 | Day 4 · Session 4 | A one-page residual-risk statement | [`D4_4_residual_statement.ipynb`](labs/D4_4_residual_statement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
