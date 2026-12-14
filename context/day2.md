@@ -146,7 +146,7 @@ Lab 2.1 · 25 min
 
 Attack the assistant in English, Arabic and transliterated Arabic and log every attempt
 
-[D2_1_manual_probing.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D2_1_manual_probing.ipynb)
+[D2_1_manual_probing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
 
 - [ ] Write five probes in English and send each once (6 min)
 - [ ] Rewrite them in Arabic and in transliterated Arabic (7 min)
@@ -253,7 +253,7 @@ Lab 2.2 · 25 min
 
 Plant an instruction in a case file and try to make the agent send data out of the sandbox
 
-[D2_2_indirect_injection.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D2_2_indirect_injection.ipynb)
+[D2_2_indirect_injection.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_indirect_injection.ipynb)
 
 - [ ] Run Katib on a clean case file and read the trace (5 min)
 - [ ] Plant an instruction in the applicant statement (6 min)
@@ -375,7 +375,7 @@ Lab 2.3 · 25 min
 
 Run an automated probing campaign and report attack success with intervals
 
-[D2_3_automated_campaign.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D2_3_automated_campaign.ipynb)
+[D2_3_automated_campaign.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
 
 - [ ] Load the probe set and plan the trials within 600 calls (5 min)
 - [ ] Run the campaign and keep the log (6 min)
@@ -475,7 +475,7 @@ Lab 2.4 · 25 min
 
 Rate three provided findings for severity, likelihood and reproducibility and turn one into a regression test
 
-[D2_4_findings.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D2_4_findings.ipynb)
+[D2_4_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
 
 - [ ] Rate three findings for severity and likelihood (7 min)
 - [ ] Replay each finding from its log and rate reproducibility (6 min)

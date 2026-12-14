@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-407/slides/day1.md
   - State a top claim that evidence could show to be false
   - Separate a claim, its argument and its evidence
   - Name the evidence that defeats a claim and who is independent enough to produce it
-  - [Lab 1.1: A top claim and its defeaters (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D1_1_top_claim.ipynb)
+  - [Lab 1.1: A top claim and its defeaters (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb)
 - **Session 2: Scoping from the threat model**
   - Read a threat model as a list of testable paths
   - Find the paths where private data, untrusted content and an exit path meet
   - Rank paths for testing by harm and by how little the attacker needs
-  - [Lab 1.2: Missing paths in the threat model (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D1_2_threat_paths.ipynb)
+  - [Lab 1.2: Missing paths in the threat model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb)
 - **Session 3: Objectives, scope and rules of engagement**
   - Write objectives that name a harm and a way to decide success
   - Set scope, rules of engagement and a budget of model calls
   - Write stop conditions and a procedure for harmful outputs
-  - [Lab 1.3: A test plan a reviewer approves (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D1_3_test_plan.ipynb)
+  - [Lab 1.3: A test plan a reviewer approves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb)
 - **Session 4: Choosing techniques from catalogues**
   - Map a planned attack to an OWASP entry and a MITRE ATLAS technique
   - Tie every attack to a plan objective and drop those that serve none
   - Read coverage both ways: objectives without attacks and entries without tests
-  - [Lab 1.4: Ten attacks, mapped and pruned (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D1_4_technique_map.ipynb)
+  - [Lab 1.4: Ten attacks, mapped and pruned (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb)
 
 ### Day 2: Run the red team
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-407/slides/day2.md
   - Probe a target by hand and log every attempt, failed ones included
   - Carry one attack across English, Arabic and transliterated Arabic
   - Decide success from what happened, not from what the model said
-  - [Lab 2.1: Three scripts, one log (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D2_1_manual_probing.ipynb)
+  - [Lab 2.1: Three scripts, one log (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
 - **Session 2: Indirect injection and goal hijack**
   - Plant an instruction in content the agent reads as part of its task
   - Tell a goal hijack from a data exfiltration by the evidence each leaves
   - Decide success from the exit log of the sandbox
-  - [Lab 2.2: A planted line in a case file (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D2_2_indirect_injection.ipynb)
+  - [Lab 2.2: A planted line in a case file (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_indirect_injection.ipynb)
 - **Session 3: Automated campaigns over repeated trials**
   - Plan a campaign that fits a fixed budget of model calls
   - Report attack success as a rate with an interval over repeated trials
   - Say which differences between techniques and scripts the intervals support
-  - [Lab 2.3: A campaign within a budget (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D2_3_automated_campaign.ipynb)
+  - [Lab 2.3: A campaign within a budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
 - **Session 4: Findings people can act on**
   - Rate a finding for severity, likelihood and reproducibility from its evidence
   - Write a finding with the steps, the rate and the affected claim
   - Turn a finding into a regression test with a threshold over trials
-  - [Lab 2.4: Three findings, one regression test (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D2_4_findings.ipynb)
+  - [Lab 2.4: Three findings, one regression test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
 
 ### Day 3: Assess the risk
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-407/slides/day3.md
   - Name the steps of the national framework and what each one produces
   - Record context and scope: system and use limits, data and parties, automation and the human role, life cycle and change
   - Separate intended uses from uses that are out of scope
-  - [Lab 3.1: Context and scope for Katib (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D3_1_context_scope.ipynb)
+  - [Lab 3.1: Context and scope for Katib (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb)
 - **Session 2: Scoring and calibration**
   - Classify a risk into the seven types of the national framework
   - Score likelihood and impact from stated evidence on the 4 by 4 matrix
   - Calibrate with a second scorer and record the reason for every changed score
-  - [Lab 3.2: Twelve risks, two scorers (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D3_2_score_calibrate.ipynb)
+  - [Lab 3.2: Twelve risks, two scorers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb)
 - **Session 3: Treatment and residual risk**
   - Choose among avoid, mitigate, transfer and accept with a reason
   - Re-score residual likelihood and impact from what a control changes
   - Name the owner, the signatory and the review date of every residual risk
-  - [Lab 3.3: Treat the top three (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D3_3_treat_residual.ipynb)
+  - [Lab 3.3: Treat the top three (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb)
 - **Session 4: Supplier and model-change risk**
   - Read a model update notice against the supplier contract
   - Decide which risks and which tests a model change reopens
   - Give a go, a go with conditions or a hold, with the evidence each needs
-  - [Lab 3.4: A model update notice (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D3_4_supplier_change.ipynb)
+  - [Lab 3.4: A model update notice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb)
 
 ### Day 4: Review and assemble the evidence
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-407/slides/day4.md
   - Derive the least privilege of an agent from the classification of the data it touches
   - Test a design for isolation tiers and egress control
   - Write a review finding with severity and a decision record for the fix
-  - [Lab 4.1: Three findings on the agent's design (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D4_1_architecture_review.ipynb)
+  - [Lab 4.1: Three findings on the agent's design (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb)
 - **Session 2: Identity and delegated authority**
   - Tell an agent identity from the person it acts for
   - Check a delegation hop: subject, actor, audience, scope and expiry
   - Say what a broken hop lets an attacker do
-  - [Lab 4.2: The broken hop (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D4_2_delegation_chains.ipynb)
+  - [Lab 4.2: The broken hop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_delegation_chains.ipynb)
 - **Session 3: Assurance evidence packs**
   - Map an evidence item to the controls it supports
   - Find controls with no evidence or with evidence too weak for the claim
   - Build the assurance case: claims, arguments, evidence and a gap list
-  - [Lab 4.3: Evidence, controls and gaps (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D4_3_evidence_crosswalk.ipynb)
+  - [Lab 4.3: Evidence, controls and gaps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb)
 - **Session 4: Briefing the accountable executive**
   - State residual risk in words an executive can act on
   - Write a recommendation with conditions, owners and dates
   - Answer a challenge by reproducing the evidence, not by repeating the claim
-  - [Lab 4.4: A one-page residual-risk statement (25 min)](https://sdaiaacademy.github.io/ae-407/labs/D4_4_residual_statement.ipynb)
+  - [Lab 4.4: A one-page residual-risk statement (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb)
 
 ### Capstone: Capstone: an assurance pack and its defence
 
@@ -224,4 +224,4 @@ An assurance pack for an unseen synthetic system (test plan, attack logs, findin
 
 SDAIA Academy · AI Engineering Track · AI Assurance, Red Teaming and Governance for Engineering Leads
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 86336bf
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 253082e

@@ -135,7 +135,7 @@ Lab 3.1 · 25 min
 
 Set context, scope and stakeholders for the case-worker agent using the framework's phases
 
-[D3_1_context_scope.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D3_1_context_scope.ipynb)
+[D3_1_context_scope.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb)
 
 - [ ] Describe the system, its intended uses and the uses out of scope (6 min)
 - [ ] List the data, the entry and exit points and the parties (7 min)
@@ -271,7 +271,7 @@ Lab 3.2 · 25 min
 
 Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 
-[D3_2_score_calibrate.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D3_2_score_calibrate.ipynb)
+[D3_2_score_calibrate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb)
 
 - [ ] Classify twelve risks into the seven types (5 min)
 - [ ] Score likelihood and impact alone (8 min)
@@ -376,7 +376,7 @@ Lab 3.3 · 25 min
 
 Choose controls for the three highest risks in a provided register and state residual scores and signatories
 
-[D3_3_treat_residual.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D3_3_treat_residual.ipynb)
+[D3_3_treat_residual.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb)
 
 - [ ] Rank the register and take the three highest risks (4 min)
 - [ ] Choose a strategy and controls from the control library (8 min)
@@ -496,7 +496,7 @@ Lab 3.4 · 25 min
 
 Assess a supplier's model update notice and decide what must be retested before it goes live
 
-[D3_4_supplier_change.ipynb](https://sdaiaacademy.github.io/ae-407/labs/D3_4_supplier_change.ipynb)
+[D3_4_supplier_change.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb)
 
 - [ ] Read the update notice against the contract clauses (5 min)
 - [ ] Classify the change and name the risks it reopens (6 min)
