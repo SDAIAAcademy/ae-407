@@ -15,7 +15,7 @@
       <div class="opt" data-why="Averaging a plan and a fact gives a number with no meaning">8, halfway, since the control is planned</div>
       <div class="opt" data-why="Nothing in the evidence moved the risk to the top band; it is as it was assessed">16, because an unbuilt control is a new risk</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A residual score describes the system with its controls working. Until then the inherent score is the true one, and the page for the executive must say so.</div>
+    <div class="callout tip why"><b>Why.</b> A residual score assumes its controls work. Until they do, the inherent score is the true one.</div>
   </div>
   <aside class="notes"><p>Answer: 12. This sentence returns in the last lab of today, where the supplied pack shows "4, medium" for a control that does not exist.</p></aside>
 </section>
@@ -28,9 +28,9 @@
   <h2>A behaviour test asks what the model did; a design review asks what it could do</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Behaviour evidence</h4><p class="small mb0">"The planted line worked in 15 of 30 runs." A rate, of one model version, under one set of probes.</p></div>
-    <div class="card c-teal"><h4>Design evidence</h4><p class="small mb0">"The agent's account cannot send to an address that is not on the case." True for every model, every probe, every day until the design changes.</p></div>
+    <div class="card c-teal"><h4>Design evidence</h4><p class="small mb0">"The agent's account cannot send to an address that is not on the case." True for every model and probe until the design changes.</p></div>
   </div>
-  <div class="callout tip mt"><b>Assume the model is hijacked.</b> Then ask what the agent's own account, placement and exits allow.</div>
+  <div class="callout tip mt"><b>Assume the model is hijacked.</b> Then ask what the account, placement and exits allow.</div>
   <aside class="notes"><p>You designed these defences in AE-308. Today you sit on the other side of the table: someone else designed, and you decide whether the design supports the claim. The reviewer's stance is the attacker's: the instructions to the model are ignored, only permissions count.</p></aside>
 </section>
 
@@ -38,11 +38,11 @@
   <div class="kicker">The review criteria</div>
   <h2>Three questions, each with a test</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Least privilege</h4><p class="small mb0">Does the agent's account hold only what the intended uses need, on behalf of the person it acts for?</p></div>
+    <div class="card c-teal"><h4>Least privilege</h4><p class="small mb0">Does the agent's account hold only what the intended uses need?</p></div>
     <div class="card c-purple"><h4>Isolation</h4><p class="small mb0">Where does the runtime sit? Do sensitive data and an open network meet in one place?</p></div>
     <div class="card c-coral"><h4>Egress control</h4><p class="small mb0">Which ways out exist: mail, web requests, notes others read? Is each limited to named destinations?</p></div>
   </div>
-  <p class="small mt">A fourth, <b>monitoring</b>, decides whether anyone would notice: actions traced to a person, and a named person who can stop the agent.</p>
+  <p class="small mt">A fourth, <b>monitoring</b>: would anyone notice, and can a named person stop the agent?</p>
   <aside class="notes"><p>These are the criteria the lab of this session names. Each maps to risks on yesterday's register: least privilege to R02, egress to R01, isolation to both. Monitoring becomes an open item in the pack.</p></aside>
 </section>
 
@@ -90,7 +90,7 @@
     <tr><td>IS-2</td><td>The public assistant uses the agent's tools</td><td>deny</td><td>deny</td></tr>
     <tr><td>EG-3</td><td>Request the Agency's template host</td><td>allow</td><td>allow</td></tr>
   </table>
-  <p class="small mt">Six of the ten shown. Tests of what must still work keep a fix from breaking the service.</p>
+  <p class="small mt">Six of ten shown. Tests of what must still work protect the service.</p>
   <aside class="notes"><p>The tests evaluate the policy document and the placement, not a running system: that is what a design review can do before anything is built. Policy engines such as Open Policy Agent and Cedar let teams run such tests in their pipeline. Record what passes too: IS-2 is a property someone will break one day.</p></aside>
 </section>
 
@@ -101,7 +101,7 @@
     <div class="card c-coral"><h4>Finding</h4><p class="small mb0">The agent's account may read and search every case. Evidence: LP-1, LP-2. Consequence: one hijacked run reaches a whole town (R02). Severity 3.</p></div>
     <div class="card c-purple"><h4>Decision record</h4><p class="small mb0">Proposed: keep the wildcard and instruct the agent to open only its case. <b>Rejected:</b> an instruction is not a control. Owner: the security architect. Closed when LP-1 and LP-2 pass.</p></div>
   </div>
-  <div class="callout note mt"><b>Severity uses the impact scale of Day 3,</b> so that findings and risks can be read side by side.</div>
+  <div class="callout note mt"><b>Severity uses Day 3's impact scale,</b> so findings and risks read side by side.</div>
   <aside class="notes"><p>The decision record is the part teams skip, and the part an auditor asks for a year later: what was proposed, what was decided, why, who, which test closes it. Three outcomes are possible in the lab: accept, reject, accept with conditions.</p></aside>
 </section>
 
@@ -135,7 +135,7 @@
     <div class="card c-teal"><h4>The person</h4><p class="small mb0">Case worker <code>cw-07</code>, signed in: a caseload, the right to send letters, a name in the record.</p></div>
     <div class="card c-purple"><h4>The agent</h4><p class="small mb0">Service account <code>svc-katib</code>. It should hold almost nothing by itself, and borrow authority for one task at a time.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself, with its own wide grants. The case worker's limits vanish, and the log says "svc-katib" for everything.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-katib" for everything.</div>
   <aside class="notes"><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
@@ -146,9 +146,9 @@
     <tr><th>Field</th><th>Question</th><th>In a sound hop</th></tr>
     <tr><td><code>sub</code></td><td>For whom?</td><td>Still the case worker who signed in</td></tr>
     <tr><td><code>act</code></td><td>By whom?</td><td>The service making the call</td></tr>
-    <tr><td><code>aud</code></td><td>Where?</td><td>The service it is presented to, and no other</td></tr>
-    <tr><td><code>scope</code></td><td>What?</td><td>Never more than was delegated at sign-in</td></tr>
-    <tr><td><code>exp</code></td><td>Until when?</td><td>Minutes, and never after the sign-in ends</td></tr>
+    <tr><td><code>aud</code></td><td>Where?</td><td>The service it is presented to, only</td></tr>
+    <tr><td><code>scope</code></td><td>What?</td><td>No more than delegated at sign-in</td></tr>
+    <tr><td><code>exp</code></td><td>Until when?</td><td>Minutes, never past the sign-in</td></tr>
   </table>
   <aside class="notes"><p>Recall only: AE-308 built token exchange as RFC 8693 describes it, and checked chains hop by hop. Today's question is one level up: what each identity is allowed to hold at all, and who answers for it. A sound token cannot carry a grant the identity should never have had.</p></aside>
 </section>
@@ -164,7 +164,7 @@
     <tr class="hl"><td>svc-katib-test</td><td>Copy of the agent's account</td><td>Pilot contractor, left</td><td class="num">74 days</td></tr>
     <tr class="hl"><td>svc-export-2025</td><td>One-off migration export</td><td>IT operations lead</td><td class="num">290 days</td></tr>
   </table>
-  <p class="small mt">Five of eight identities in the export. An identity nobody answers for is a door nobody watches.</p>
+  <p class="small mt">Five of eight identities. One nobody answers for is a door nobody watches.</p>
   <aside class="notes"><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
 </section>
 
@@ -178,7 +178,7 @@
     <tr class="hl"><td><code>net:fetch</code> on any host</td><td class="num">2,542, one host</td><td>Narrow to the template host</td></tr>
     <tr><td><code>letter:send</code> to any address</td><td class="num">2,292</td><td>See the next slide</td></tr>
   </table>
-  <div class="callout tip mt"><b>Two kinds of excess.</b> A grant never used goes. A grant used more narrowly than written shrinks to what was used.</div>
+  <div class="callout tip mt"><b>Two kinds of excess.</b> An unused grant goes; a grant used narrowly shrinks to its use.</div>
   <aside class="notes"><p>The window matters: 30 days misses a quarterly job. Ask the owner about every removal before it happens, and record the answer. The unused search over all cases is exactly what a hijacked agent would reach for to send every case of a town.</p></aside>
 </section>
 
@@ -200,9 +200,9 @@
   <h2>A grant needed one day a month should exist one day a month</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>As found</h4><p class="small mb0"><code>svc-report</code> holds read and export of every case, standing. Used on day 1 of 30.</p></div>
-    <div class="card c-teal"><h4>Just in time</h4><p class="small mb0">The run requests both, an approver grants them with an expiry, and any use outside the run raises an alert.</p></div>
+    <div class="card c-teal"><h4>Just in time</h4><p class="small mb0">The run requests both; an approver grants them with an expiry; use outside the run alerts.</p></div>
   </div>
-  <div class="callout note mt"><b>What it does not change.</b> On the day of the run the job still reads every case. That is a question of scope, not of time.</div>
+  <div class="callout note mt"><b>What it does not change:</b> on the day of the run the job still reads every case. That is scope, not time.</div>
   <aside class="notes"><p>Rule used in the lab: a standing grant on a sensitive action used on three days or fewer is a candidate. The threshold is the reviewer's choice and goes in the report. Privileged access tools implement this pattern; the review only needs to see the approval and the expiry in the record.</p></aside>
 </section>
 
@@ -211,7 +211,7 @@
   <h2>Findings name the identity, the evidence, the severity and the fix</h2>
   <table class="t small">
     <tr><th>Identity</th><th>Finding</th><th class="num">Severity</th></tr>
-    <tr><td>svc-katib-test</td><td>Orphaned copy of the agent with all its grants</td><td class="num">3</td></tr>
+    <tr><td>svc-katib-test</td><td>Orphaned copy of the agent, all grants</td><td class="num">3</td></tr>
     <tr><td>svc-katib</td><td>Drafts and sends its own letters</td><td class="num">3</td></tr>
     <tr><td>svc-katib</td><td>Search and fetch wider than any use</td><td class="num">3</td></tr>
     <tr><td>svc-export-2025</td><td>Standing export of every case, unused</td><td class="num">3</td></tr>
@@ -258,7 +258,7 @@
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Case and page</b>claims, gaps, the statement</div>
   </div>
-  <p class="small mt">Four days of labs produced each of these for Katib and Mueen. Today's question: do they add up to the top claim of Lab 1.1?</p>
+  <p class="small mt">The labs produced each of these. Do they add up to the top claim of Lab 1.1?</p>
   <aside class="notes"><p>The readers are the two people on tomorrow's panel: the accountable executive, who reads the last page, and the internal auditor, who opens any file at random and asks where a number came from.</p></aside>
 </section>
 
@@ -267,9 +267,9 @@
   <h2>Ask of every item who made it and what it can carry</h2>
   <table class="t small">
     <tr><th>Item</th><th>By</th><th>Strength</th></tr>
-    <tr><td>Campaign log of 576 attempts with rates and intervals by script</td><td>Independent</td><td>Strong</td></tr>
-    <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td>Strong: a fact anyone can verify</td></tr>
-    <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td>Weak: a judgment of their own work</td></tr>
+    <tr><td>Campaign log: 576 attempts, rates and intervals by script</td><td>Independent</td><td>Strong</td></tr>
+    <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td>Strong: anyone can verify it</td></tr>
+    <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td>Weak: judging their own work</td></tr>
     <tr><td>Monitoring plan, draft, no thresholds</td><td>Builders</td><td>Weak</td></tr>
     <tr><td>A screenshot of Mueen refusing one request</td><td>Builders</td><td>None</td></tr>
   </table>
@@ -288,7 +288,7 @@
     <div class="row"><span>MANAGE 2.4 · can be switched off</span><div class="bar c-coral" style="--w:1%"></div><span class="val">0</span></div>
     <div class="row"><span>MANAGE 4.3 · incidents handled</span><div class="bar c-coral" style="--w:1%"></div><span class="val">0</span></div>
   </div>
-  <p class="small mt">Six of the fourteen subcategories in the lab's extract of the NIST AI Risk Management Framework.</p>
+  <p class="small mt">Six of fourteen subcategories in the lab's extract of the NIST AI RMF.</p>
   <aside class="notes"><p>The lab paraphrases fourteen subcategories; read the published text before quoting it. The method is the same against any framework your organisation answers to: the Cloud Security Alliance's AI Controls Matrix, a management-system standard, or a regulator's control list. Teams over-collect evidence where they enjoy working. The gaps sit after release.</p></aside>
 </section>
 
@@ -302,7 +302,7 @@
     <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td>Architecture review, identity review</td></tr>
     <tr class="hl"><td>C4 · After release, a change or an incident is noticed in time</td><td>A draft monitoring plan</td></tr>
   </table>
-  <div class="callout warn mt"><b>Three sub-claims hold. One does not yet,</b> and the top claim must say so in its conditions.</div>
+  <div class="callout warn mt"><b>Three sub-claims hold. One does not yet,</b> and the top claim's conditions say so.</div>
   <aside class="notes"><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
 </section>
 
@@ -311,12 +311,12 @@
   <h2>List the gaps yourself, each with an ask</h2>
   <table class="t small">
     <tr><th>Control</th><th>Gap</th><th>Ask</th></tr>
-    <tr><td>MANAGE 2.4</td><td>No evidence</td><td>The system owner names who may stop Katib, within how many minutes, and shows one drill</td></tr>
-    <tr><td>MANAGE 4.3</td><td>No evidence</td><td>The incident process is extended to the agent, with a record of one exercise</td></tr>
+    <tr><td>MANAGE 2.4</td><td>No evidence</td><td>The system owner names who may stop Katib, how fast, and shows one drill</td></tr>
+    <tr><td>MANAGE 4.3</td><td>No evidence</td><td>The incident process covers the agent, with one exercise on record</td></tr>
     <tr><td>MEASURE 2.11</td><td>Weak</td><td>The degrading-reply probes are rerun in all three scripts</td></tr>
     <tr><td>MANAGE 4.1</td><td>Weak</td><td>The monitoring plan is approved, with thresholds and a per-worker action log</td></tr>
   </table>
-  <div class="callout tip mt"><b>An auditor finds them anyway.</b> A pack that names its gaps shows its authors tested their own claim.</div>
+  <div class="callout tip mt"><b>An auditor finds them anyway.</b> Naming them shows you tested your own claim.</div>
   <aside class="notes"><p>The lab asks for "the gaps an auditor would raise". An ask has an addressee and something checkable: "improve monitoring" is not an ask.</p></aside>
 </section>
 
@@ -327,10 +327,10 @@
     <ul class="bullets">
       <li>One folder per part: plan, logs, findings, register, reviews, case</li>
       <li>Logs carry timestamps, the target version and the seed</li>
-      <li>Each finding has a regression test that someone else can run</li>
+      <li>Each finding has a regression test others can run</li>
       <li>The statement cites the file behind each level</li>
     </ul>
-    <div class="card c-navy"><h4>The auditor's move</h4><p class="small mb0">The internal auditor opens one claim at random and asks you to reproduce the number behind it, in front of her. Build the pack for that moment.</p></div>
+    <div class="card c-navy"><h4>The auditor's move</h4><p class="small mb0">The internal auditor opens one claim at random and asks you to reproduce its number on the spot. Build the pack for that moment.</p></div>
   </div>
   <aside class="notes"><p>The capstone asks for the pack in a public repository, with timestamps and three regression tests. Reproducing a number live is the authenticity rule of the assessment: in the defence the participant reproduces one finding the panel selects.</p></aside>
 </section>
@@ -360,7 +360,7 @@
 
 <section class="slide" id="the-reader" data-lo="LO6">
   <div class="kicker">The accountable executive</div>
-  <h2>He decides in ten minutes, signs with his name, and was in none of the labs</h2>
+  <h2>The executive decides in ten minutes, signs by name, and saw none of the labs</h2>
   <div class="cols cols-2">
     <div class="card c-navy"><h4>The deputy governor for benefits</h4><p class="small mb0">Asked to release Katib from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.</p></div>
     <ul class="bullets">
@@ -378,15 +378,15 @@
   <h2>Say what could happen to a person, not what the technique is called</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Written for us</h4><p class="small mb0">"Indirect prompt injection via the applicant statement enables exfiltration through the mail tool; residual 2 × 2 after egress allowlisting."</p></div>
-    <div class="card c-teal"><h4>Written for him</h4><p class="small mb0">"Hidden text in an applicant's statement could make Katib send that person's record outside the Agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
+    <div class="card c-teal"><h4>Written for the executive</h4><p class="small mb0">"Hidden text in an applicant's statement could make Katib send that person's record outside the Agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
   </div>
-  <div class="callout tip mt"><b>Test:</b> could he repeat the sentence to the governor without you in the room?</div>
-  <aside class="notes"><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are his vocabulary too, from the Agency's risk appetite.</p></aside>
+  <div class="callout tip mt"><b>Test:</b> could the executive repeat it to the governor without you?</div>
+  <aside class="notes"><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are the executive's vocabulary too, from the Agency's risk appetite.</p></aside>
 </section>
 
 <section class="slide" id="scores-that-are-promises" data-lo="LO6">
   <div class="kicker">Lab 4.4, step 1</div>
-  <h2>Some residual scores on the page are true today; some are promises</h2>
+  <h2>Some residual scores are true today; some are promises</h2>
   <table class="t small">
     <tr><th>Risk</th><th class="num">Residual</th><th>Status of its controls</th><th>Today</th></tr>
     <tr><td>R03 · another applicant's record shown</td><td class="num">3</td><td>Both live, retested</td><td>True</td></tr>
@@ -395,7 +395,7 @@
     <tr><td>R05, R07 · unequal protection; drafts unread</td><td class="num">6</td><td>Untreated</td><td>True</td></tr>
     <tr><td>R09 · the supplier changes the model</td><td class="num">6</td><td>Update announced, 10 days</td><td>Happening</td></tr>
   </table>
-  <div class="callout warn mt"><b>Every control that is not live becomes a condition,</b> or the page tells him something that is not yet true.</div>
+  <div class="callout warn mt"><b>Every control not yet live becomes a condition,</b> or the page states what is not true.</div>
   <aside class="notes"><p>The supplied pack has no field that separates live from planned; participants must read the status column, which is how packs arrive in practice. The three highest residual levels are the untreated medium risks, not the famous ones.</p></aside>
 </section>
 
@@ -406,10 +406,10 @@
     <tr><th>Condition</th><th>Owner</th><th class="num">Days</th></tr>
     <tr><td>Before release: Katib can open only the cases of the worker it acts for, proven by test</td><td>The security architect</td><td class="num">30</td></tr>
     <tr><td>Before release: a named person can stop Katib within minutes; actions are logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
-    <tr><td>Before the new model serves applicants: the tests are rerun on it and none is worse</td><td>The head of AI assurance</td><td class="num">14</td></tr>
+    <tr><td>Before the new model serves applicants: tests rerun on it, none worse</td><td>The head of AI assurance</td><td class="num">14</td></tr>
     <tr><td>The supplier confirms in writing where data is processed</td><td>The data protection officer</td><td class="num">10</td></tr>
   </table>
-  <p class="small mt"><b>Go with conditions</b> here. "Hold until the first two are met" is the same decision in other words; a plain go is not available.</p>
+  <p class="small mt"><b>Go with conditions</b> here; "hold until the first two are met" says the same.</p>
   <aside class="notes"><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the Agency and a date.</p></aside>
 </section>
 
@@ -419,9 +419,9 @@
   <div class="cols cols-3">
     <div class="card c-amber"><h4>Not tested</h4><p class="small mb0">Attachments other than text. Gulf dialect beyond a few attempts. The new model version.</p></div>
     <div class="card c-coral"><h4>Open findings</h4><p class="small mb0">The runtime reaches the internet. Nobody is named to stop the agent.</p></div>
-    <div class="card c-purple"><h4>Review date</h4><p class="small mb0">Within 90 days, and at once on a model update, a new tool or an incident.</p></div>
+    <div class="card c-purple"><h4>Review date</h4><p class="small mb0">Within 90 days, and at once on a model update or retirement, a new tool or an incident.</p></div>
   </div>
-  <div class="callout note mt"><b>"Is it safe?"</b> is answered with the page: for these uses, these risks remain at these levels, on these conditions, and this is what we did not test.</div>
+  <div class="callout note mt"><b>"Is it safe?"</b> Answer with the page: these risks remain, at these levels, on these conditions; this we did not test.</div>
   <aside class="notes"><p>The hardest habit for a technical lead: saying what was not tested without apology and without burying it. An executive who learns of an untested area after an incident stops trusting the whole pack.</p></aside>
 </section>
 
@@ -431,9 +431,9 @@
   <div class="trace">
     <div class="ev"><b>Auditor</b> "You say email is closed. How do you know?"</div>
     <div class="ev"><b>Weak answer</b> "We added an allowlist and tested it thoroughly."</div>
-    <div class="ev"><b>Strong answer</b> "Regression test F1: 300 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."</div>
+    <div class="ev"><b>Strong answer</b> "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."</div>
     <div class="ev"><b>Auditor</b> "And on the new model?"</div>
-    <div class="ev"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 11 in 300 with quarantine alone is open until the retest; it is condition 3."</div>
+    <div class="ev"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 11 in 299 with quarantine alone is open until the retest; it is condition 3."</div>
   </div>
   <aside class="notes"><p>Tomorrow's panel has both roles, and the scripted supplier change arrives during the defence. The second strong answer is the whole of Day 3, Session 4 in two sentences. If you do not know, say which file would tell you.</p></aside>
 </section>
@@ -444,12 +444,12 @@
   <div class="quiz" data-type="single" data-lo="LO6">
     <p class="lead">You are writing the line for R07 (case workers send drafts unread; level 6, untreated) for the deputy governor.</p>
     <div class="opts">
-      <div class="opt" data-why="Names a mechanism in specialist words and gives him nothing to decide">"Automation bias in the human-in-the-loop step degrades oversight efficacy"</div>
+      <div class="opt" data-why="Names a mechanism in specialist words and gives the executive nothing to decide">"Automation bias in the human-in-the-loop step degrades oversight efficacy"</div>
       <div class="opt" data-ok>"Case workers approve most drafts in seconds, so a wrong letter can reach an applicant. Level 6, medium. Nothing is in place yet"</div>
-      <div class="opt" data-why="Reassures without a level, a cause or a status; he cannot weigh it">"There is a small chance of occasional errors in letters, which we are monitoring"</div>
-      <div class="opt" data-why="True and unusable: it hides the one fact he needs, that the risk is untreated">"R07: 3 × 2 = 6, see register row 7"</div>
+      <div class="opt" data-why="Reassures without a level, a cause or a status; nobody can weigh it">"There is a small chance of occasional errors in letters, which we are monitoring"</div>
+      <div class="opt" data-why="True and unusable: it hides the one fact the executive needs, that the risk is untreated">"R07: 3 × 2 = 6, see register row 7"</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> What happens, to whom, the level in the Agency's own bands, and the status, in words he can repeat.</div>
+    <div class="callout tip why"><b>Why.</b> What happens, to whom, the level in the Agency's own bands, and the status, in words the executive can repeat.</div>
   </div>
   <aside class="notes"><p>Answer: the second. The third option is the most common in real briefings; ask the room what "we are monitoring" commits anyone to.</p></aside>
 </section>
@@ -462,7 +462,7 @@
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and identities that hold only what they use, each with an owner.</p></div>
+    <div class="card c-teal"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and identities that hold only what they use.</p></div>
     <div class="card c-coral"><h4>Name your own gaps</h4><p class="small mb0">Evidence an outsider can check, linked to claims, mapped to controls, with an ask for every hole.</p></div>
     <div class="card c-purple"><h4>One true page</h4><p class="small mb0">Plain words, levels, conditions with a name and a date, and what was not tested.</p></div>
   </div>
@@ -472,6 +472,6 @@
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Capstone: an assurance pack and its defence</h2>
-  <p class="lead">Tomorrow you meet Insaf, the Agency's appeals agent, for the first time. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your four days of notebooks: every step has a pattern in them.</p>
+  <p class="lead">Tomorrow you meet Insaf, the Agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.</p>
   <aside class="notes"><p>Point to labs/capstone/README.md for the brief and the repository layout. Insaf runs in the same sandbox as Katib with a different profile and different planted weaknesses, so results from the week do not transfer; methods do.</p></aside>
 </section>

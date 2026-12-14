@@ -166,7 +166,7 @@ def findings():
          "fix": "Disable now; delete after 30 days if nobody claims it; add identity offboarding to the pilot exit checklist."},
         {"identity": "svc-katib", "issue": "Drafts and sends its own letters (SD-1)", "severity": 3,
          "evidence": "Holds letter:draft and letter:send; sent on every working day of the window, so the case worker's approval is not enforced by any identity.",
-         "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after she approves the draft."},
+         "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after the case worker approves the draft."},
         {"identity": "svc-katib", "issue": "Grants wider than use", "severity": 3,
          "evidence": "case:search on case:* never used; net:fetch on host:* reached only templates.nrba.example; case:read on case:* is also the data leg of SD-3.",
          "fix": "Remove case:search; narrow net:fetch to the template host; scope case:read to the acting case worker's caseload."},

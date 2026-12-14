@@ -11,7 +11,7 @@
   "issue": "Drafts and sends its own letters (SD-1)",
   "severity": 3,
   "evidence": "Holds letter:draft and letter:send; sent on every working day of the window, so the case worker's approval is not enforced by any identity.",
-  "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after she approves the draft."
+  "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after the case worker approves the draft."
  },
  {
   "identity": "svc-katib",

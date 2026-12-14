@@ -4,9 +4,9 @@
 # Day 4 · Session 4 (Briefing the accountable executive) · 25 min.
 #
 # The deputy governor for benefits is asked to release Katib from the pilot to all twelve
-# case workers. He has ten minutes and will read one page. You write that page from the summary
-# of the assurance pack: the risks that remain in words he can act on, a recommendation, and
-# conditions with owners and dates. A checklist plays the part of his chief of staff.
+# case workers. The executive has ten minutes and will read one page. You write that page from
+# the summary of the assurance pack: the risks that remain in words the executive can act on, a
+# recommendation, and conditions with owners and dates. A checklist plays the chief of staff.
 #
 # **Tasks**
 # - [ ] Read the summary of the assurance pack (5 min)
@@ -147,8 +147,8 @@ print("\n".join(lines))
 U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 
 # %% [markdown]
-# **Look at** · Read your page as someone who was in none of the labs. Is there one sentence he
-# could not repeat to the governor? The checklist counts words and catches jargon; it cannot tell
+# **Look at** · Read your page as someone who was in none of the labs. Is there one sentence the
+# executive could not repeat to the governor? The checklist counts words and catches jargon; it cannot tell
 # whether the page is true. That is what the panel on the capstone day is for: every line must
 # lead back to a file in the pack.
 #
@@ -167,7 +167,7 @@ U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 #
 # <details><summary>Answers</summary>
 #
-# 1. Because the signature covers the whole system and the evidence does not. The executive must know where the tested ground ends, or he signs for more than anyone checked.
+# 1. Because the signature covers the whole system and the evidence does not. The executive must know where the tested ground ends, or the signature covers more than anyone checked.
 # 2. Nobody can be asked on the due date. A condition has one named person; the checklist accepts only people of the Agency.
 # 3. Not with yes or no. "For the stated uses, these are the risks that remain and their levels; on these conditions I recommend release; this is what we did not test." Then the page.
 #
