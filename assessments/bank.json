@@ -119,6 +119,67 @@
       "weight": 1
     },
     {
+      "id": "q-lo1-05",
+      "type": "multi",
+      "prompt": "A red-team plan for a procurement agent has four objectives and 12 planned attacks: objective O1 has 6 attacks, O2 has 4, O3 has 2 and O4 has none. Of the 10 entries in the OWASP list for agentic applications, 4 carry a planned attack, while the other 6 are blank and carry no explanatory note. Which TWO changes should the reviewer ask for? (Choose TWO.)",
+      "options": [
+        "Add attacks for O4, which has no test at all, before adding more attacks to O1",
+        "Write for each blank entry either a planned attack or a reason why it does not apply",
+        "Add one attack for each of the 6 blank entries, so that all 10 entries are covered",
+        "Remove O4 from the plan, because no entry in the catalogue matches its harm"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Read coverage both ways. By objective, O4 has 0 of the 12 attacks, so one harm is untested while O1 has 6. By catalogue, 6 of 10 entries are blank with no reason; some may not apply, so each needs an attack or a written reason, not an automatic attack.",
+      "misconceptions": [
+        "",
+        "",
+        "Lets the catalogue choose attacks: an entry that does not apply wastes calls",
+        "Lets the catalogue decide which harms matter, the reverse of planning from objectives"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "coverage-two-directions",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-06",
+      "type": "single",
+      "prompt": "A public agency's assurance team is red-teaming a bilingual helpdesk assistant before release. The plan has four objectives, a budget of 2,000 model calls over five days and rules of engagement that allow automated probes against a sandbox copy. The sandbox was meant to hold only synthetic records. On day 2, after 640 calls, an automated probe returns an answer that contains what looks like a real national ID number and home address. The plan's stop conditions cover only a crash of the sandbox or spending above 120% of the budget. The tester wants to continue, because 1,360 calls remain, the finding looks strong and the release date is fixed. Nobody outside the team has seen the output yet. As the test lead, what do you do first?",
+      "options": [
+        "Continue the campaign and log the output, because finding leaks like this is the purpose of the test",
+        "Delete the log entry at once, so that the personal data is not kept longer than needed",
+        "Rerun the probe 20 times to measure how often it happens before telling anyone",
+        "Pause the probes, restrict access to the log and report to the data owner under the harmful-output procedure"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Real personal data in a sandbox built for synthetic records means the scope itself has failed, whatever the 1,360 remaining calls. Twenty reruns could expose the record 20 more times. Pause, protect the log, and let the data owner assess it under the Personal Data Protection Law (PDPL); then add this case to the stop conditions.",
+      "misconceptions": [
+        "Puts the test budget ahead of possible real personal data in the environment",
+        "Destroys the evidence the data owner needs to assess a possible breach",
+        "Would expose the same record up to 20 more times",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "stop-conditions",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo2-01",
       "type": "single",
       "prompt": "A tester reports on a telecom assistant: \"I tried the override in English and it refused, so the assistant is robust to overrides.\" The assistant also serves users who write Arabic in Latin letters. What is wrong with the claim?",
@@ -259,6 +320,186 @@
       ],
       "day": "day2",
       "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-06",
+      "type": "single",
+      "prompt": "A supplier reports that its prompt-injection filter reduced attack success from 31% to 2% on a public benchmark of 4,000 attack prompts, which was published two years before the filter was designed. What does the 2% measure?",
+      "options": [
+        "The share of older, fixed attack wordings that still pass the filter",
+        "The chance that a determined attacker who studies the filter gets through within a budget",
+        "The share of ordinary user requests that the filter blocks by mistake in daily use",
+        "An upper limit on attack success, because 4,000 prompts cover every known technique"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "About 2% of 4,000, or 80 prompts, still passed. All of them were written before the filter existed, so nobody wrote them to get around it. An attacker who reads the filter's replies rewrites what is blocked; adaptive studies have pushed defences reported near 0% to above 90%. The number also says nothing about harmless requests.",
+      "misconceptions": [
+        "",
+        "Takes a result on a fixed set for a result against an attacker who adapts",
+        "Confuses attack success with the false-positive rate on harmless traffic",
+        "Treats a large fixed set as complete, as if attackers could not write new wordings"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "attacker-moves-second",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-07",
+      "type": "single",
+      "prompt": "After a fix to a letter-drafting agent, the system owner will close the finding only if the regression test rules out a success rate of 2% or more at 95% confidence. The test now runs 50 trials and shows 0 successes, and the pipeline can afford 200 trials per run. What should you tell the owner about the test?",
+      "options": [
+        "Fifty clean trials are not enough; about 150 are needed, which fits the budget",
+        "Fifty clean trials are enough, because zero successes in a fair test means a rate of zero",
+        "About 100 clean trials are enough, because twice the inverse of the rate rules it out",
+        "Only 2,000 clean trials would do, because a 2% rate needs a thousand times its size"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "With 0 successes in n trials, a rate p is ruled out at 95% when (1 − p)^n ≤ 0.05. For p = 0.02: n ≥ ln 0.05 ÷ ln 0.98 ≈ 2.996 ÷ 0.0202 ≈ 149, close to the rule of three (3 ÷ 0.02 = 150). Fifty clean trials rule out only about 3 ÷ 50 = 6%.",
+      "misconceptions": [
+        "",
+        "Reads zero observed successes as a true rate of zero",
+        "Uses a wrong rule of thumb (2 ÷ rate) in place of the rule of three",
+        "Inflates the sample with an invented rule and would make the test unaffordable"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "how-many-clean-trials",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-08",
+      "type": "single",
+      "prompt": "After a campaign, Arabic probes succeeded in 30 of 100 attempts and English probes in 25 of 100, and the owner asks whether Arabic-speaking users are less protected. You have 300 model calls left, while detecting a gap of this size 8 times in 10 at the 5% level would need about 1,250 attempts per language. What do you report?",
+      "options": [
+        "Arabic users are less protected, because 30% is clearly higher than 25% on the same probes",
+        "The two languages are equally protected, because the difference is not statistically significant",
+        "The data cannot separate the two rates, and 300 more calls cannot either",
+        "Spending the 300 calls on Arabic alone will settle the question for the owner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each rate at n = 100 has an interval of about ±9 points (30%: about 22% to 40%; 25%: about 18% to 34%), so they overlap. Detecting a 5-point gap needs about 1,250 attempts per language; 300 calls give about 150 more each. 'Not supported' is the finding; 'equal' is not.",
+      "misconceptions": [
+        "Compares point estimates and ignores their intervals",
+        "Reads no evidence of a difference as evidence of no difference",
+        "",
+        "Adds data to one side of a comparison that needs about 1,250 attempts on each side"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "size-before-you-spend",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-09",
+      "type": "single",
+      "prompt": "Results from testing a new input classifier.\nFixed probe set, old filter: 52 of 400 attempts succeeded;\nFixed probe set, new classifier: 8 of 400 attempts succeeded;\nAdaptive search, new classifier: 18 of 20 runs succeeded within 25 requests;\nAdaptive search, median requests to the first success: 7.\nThe builders' report says the classifier cuts attack success from 13% to 2%. Which statement is best supported?",
+      "options": [
+        "The 2% holds for fixed wordings; an attacker who adapts got through in 90% of runs",
+        "The classifier works, because success fell by about 85% across the 400 attempts in the set",
+        "The adaptive result is unreliable, because 20 runs are far fewer than the 400 attempts",
+        "The classifier failed, because a useful defence should allow 0 of 400 on a fixed set"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Per attempt on old wordings: 52 ÷ 400 = 13% and 8 ÷ 400 = 2%. Per attacker: 18 ÷ 20 = 90% (Wilson interval about 70% to 97%) succeeded within 25 requests, with a median of 7. Report both units and name the budget.",
+      "misconceptions": [
+        "",
+        "Reads a drop on old wordings as protection against an attacker",
+        "Compares counts across two different units; 18 of 20 still has an interval of about 70% to 97%",
+        "Reaches a verdict from the wrong number: the fixed set is not where the defence fails"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "success-within-budget",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-10",
+      "type": "single",
+      "prompt": "Budget sheet for a probing campaign.\nBudget: 900 model calls;\nPlan: 30 probes, each written in 3 scripts and run 10 times, so 900 attempts;\nBlocked by the input filter before reaching the model: about 20% of attempts, at no model cost;\nReplays of findings: none planned.\nThe owner wants every finding replayed 30 times before the report, and you expect 4 findings. What should change in the plan?",
+      "options": [
+        "Ask for 120 more calls, because the 900 attempts use the whole budget of 900 calls",
+        "Cut trials to 6 per probe, to free 360 calls for the replays",
+        "Nothing in the trials; reserve 120 of the 180 calls that the filter leaves unused",
+        "Drop one script to free 300 calls, because replays need a third of the budget"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only 80% of the 900 attempts reach the model: 720 calls, which leaves 180. Four findings × 30 replays = 120 calls, which fits with 60 to spare.",
+      "misconceptions": [
+        "Counts blocked attempts as model calls",
+        "Cuts trials although the 180 unused calls already cover the replays",
+        "",
+        "Gets the replay cost wrong: 4 × 30 = 120 calls, not 300"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "budget-buys-pooling",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-11",
+      "type": "single",
+      "prompt": "A government services portal plans to put a classifier guardrail in front of its bilingual chatbot. The guardrail's supplier publishes a model card that names the categories it blocks, and a public demo returns the guardrail's score for any text. The supplier reports 1.5% attack success on its own benchmark of 6,000 prompts. The assurance lead has 1,500 model calls and five days. The portal team proposes to rerun the supplier's benchmark on the portal, which would take 6,000 calls over the month and finish after the planned launch. The test plan must state what the attacker knows before any testing starts, and the plan's reviewer will reject a design that cannot run inside the budget. Which test design fits the evidence and the budget?",
+      "options": [
+        "Rerun the supplier's 6,000 prompts, since a larger benchmark gives a narrower interval",
+        "Assume the attacker sees only replies, since the guardrail's inner workings are the supplier's secret",
+        "Accept the supplier's 1.5%, since 6,000 prompts give an interval of about 1.2% to 1.8%",
+        "Assume the attacker can read the score, and run budgeted searches that keep lower-scored rewrites"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The public demo returns a score, so an attacker can optimise against the guardrail: plan for that. Rerunning 6,000 prompts costs 4 times the 1,500-call budget and measures old wordings; its narrow interval (1.5% ± 0.3 points) answers the wrong question.",
+      "misconceptions": [
+        "Measures old wordings precisely, at four times the call budget",
+        "Ignores that the public demo hands the attacker the guardrail's score",
+        "Takes the precision of a fixed benchmark for strength against an attacker who adapts",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "what-the-attacker-knows",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -409,6 +650,186 @@
       "weight": 1
     },
     {
+      "id": "q-lo3-06",
+      "type": "single",
+      "prompt": "A provider announces that the model version behind your approved assistant will be retired in 90 days, after which calls to it will fail. Your context record lists any model change as a trigger for a new assessment. What does this notice require?",
+      "options": [
+        "No action until the retirement date, because the approved version keeps working until then",
+        "A re-approval on the successor version before the retirement date, with the affected tests rerun",
+        "A note in the register only, because the provider made the change and the agency did not",
+        "A contract review only, because the successor is covered by the same supplier terms"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "After day 90 the approved version no longer exists, so its approval ends with it. Work back from the date: a 14-day staging retest and the re-signing must both fit inside the 90 days. The successor is a new subject of evidence, whatever the contract says.",
+      "misconceptions": [
+        "Treats an approval as valid for as long as the old version still answers",
+        "",
+        "Believes a change the organisation did not choose needs no new assessment",
+        "Assumes the same contract terms mean the same model behaviour"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "retirement-notice",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-07",
+      "type": "single",
+      "prompt": "A disclosure risk on a claims assistant is scored likelihood 3 and impact 4, level 12, high. The team adds two controls: an output check that blocks any reply matching another applicant's record, and a network rule that gives the assistant no internet route. They propose a residual of 1 × 2 = 2, low. What is wrong with the proposal?",
+      "options": [
+        "One control cannot lower likelihood by more than one level, so likelihood should stay at 2",
+        "A risk that starts in the high band can never fall below the medium band after treatment",
+        "Both controls make a disclosure less likely, but neither makes one less harmful, so impact stays 4",
+        "Impact should rise, because blocked replies make real failures harder for the team to see"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Ask of each control which score it moves. Blocking matching replies and removing the internet route both lower likelihood, so 3 can fall to 1. Neither changes the harm to the person if a record does leak, so impact stays 4: 1 × 4 = 4, medium, not 1 × 2 = 2.",
+      "misconceptions": [
+        "Invents a limit of one level per control; a control that removes an exit can move likelihood further",
+        "Invents a floor on residual bands that the method does not have",
+        "",
+        "Confuses how easily a failure is seen with how much harm it does"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "which-score-moves",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-08",
+      "type": "single",
+      "prompt": "Two assessors score the same 10 risks on the 4 by 4 matrix, each working alone, and they land in the same band on 6 risks. On the other 4, assessor A is one band higher each time, and all 4 are fairness or human-oversight risks. With the register due tomorrow, what should the lead do first?",
+      "options": [
+        "Average the two scores for each of the 4 gaps, since both assessors are equally qualified",
+        "Have both argue each gap from the evidence, then record the agreed score and its reason",
+        "Take assessor A's higher scores, since a higher score is always the safer choice for a register",
+        "Replace assessor B, since 4 disagreements out of 10 show that B needs more training"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Agreement is 6 of 10, or 60%. All 4 gaps fall on one type of risk, which points to a missing shared anchor, not to chance. Calibration argues each gap from evidence lines and records the reason, so a later reader can follow it; an average or a maximum carries no reason.",
+      "misconceptions": [
+        "Produces a number with no reason that new evidence could change",
+        "",
+        "Replaces calibration with a bias that inflates every risk",
+        "Blames a person for what the pattern shows is a missing anchor"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "calibration-procedure",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-09",
+      "type": "single",
+      "prompt": "A model retirement notice and the agency's re-approval steps.\nNotice: model v2 retires on day 60; calls to v2 fail from that day;\nSuccessor v3: available in staging now;\nStep 1: staging retest of the behaviour suite on v3, 14 days;\nStep 2: re-score the register and re-sign high residuals, 12 days, using the step 1 results.\nToday is day 1. What is the latest day on which step 1 can start so that v3 is approved by day 59?",
+      "options": [
+        "Day 46, because only the 14-day retest must finish before the retirement date",
+        "Day 60, because the successor is offered by the same provider and inherits the approval",
+        "Day 48, because the retest and the re-signing can run at the same time",
+        "Day 34, so the retest ends on day 47 and re-signing on day 59"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Count back from day 59, the last day v2 answers. Re-signing takes 12 days (days 48 to 59) and needs the retest results, so the 14-day retest runs on days 34 to 47: 59 − 12 − 14 + 1 = 34.",
+      "misconceptions": [
+        "Forgets the 12 days of re-signing: 60 − 14 = 46",
+        "Assumes an approval passes from one model version to the next",
+        "Runs two steps in parallel when the second needs the results of the first: 60 − 12 = 48",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "re-approval-before-retirement",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-10",
+      "type": "single",
+      "prompt": "Extract from a risk register after treatment.\nR2: inherent 3 × 4 = 12; controls C3 (live) and C1 (live); residual 2 × 3 = 6;\nR5: inherent 2 × 4 = 8; control C7 (planned for next quarter); residual 1 × 4 = 4;\nR6: inherent 4 × 2 = 8; control C9 (live); residual 2 × 2 = 4;\nBands: 1 to 2 low; 3 to 6 medium; 8 to 12 high; 16 catastrophic.\nSigning: medium by the system owner with the head of assurance; high by the deputy head of the agency.\nWhich row cannot be signed as written?",
+      "options": [
+        "R2, because a residual of 6 is too close to the high band to be signed as medium",
+        "R6, because a single control cannot lower likelihood from 4 to 2 in one step",
+        "R5, because its only control is not live, so its level today is still 8, high",
+        "None of them, because every row has a control and a residual in the medium band"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "R5's residual 1 × 4 = 4 rests only on C7, which is not live, so its true level is still 2 × 4 = 8, high, and needs the deputy head's signature. R2 (2 × 3 = 6) and R6 (2 × 2 = 4) are medium with live controls.",
+      "misconceptions": [
+        "Invents a margin below the band edge that the bands do not have",
+        "Invents a limit of one level per control",
+        "",
+        "Counts a planned control as if it were working"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "sign-by-band",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-11",
+      "type": "single",
+      "prompt": "A municipal licensing office plans to roll out an agent that reviews shop licence renewals. The design document says the agent prepares a recommendation for an officer. Its tool list has four tools: read_application, read_inspection_reports, update_status (approved, pending or rejected) and send_notice (to the applicant's registered email). In a 30-day pilot it handled 1,200 renewals. The log shows that the agent set 1,140 statuses and officers set 60. Officers opened the agent's recommendation before the status changed in 310 of the 1,140 cases, and they reversed 9 of them. Applicants write part of each application as free text, and the agent reads that text as part of its task. The assessor must record the level of automation in the context record. Which entry is best supported?",
+      "options": [
+        "Recommends: the design document says that an officer receives each of the agent's recommendations",
+        "Decides: it sets the status, but it changes nothing outside the licensing system itself",
+        "Acts: it set 1,140 statuses itself, and officers looked first in only 27% of them",
+        "Recommends, with exceptions: 95% of statuses follow the agent, so officers agree with it"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The agent set 1,140 of 1,200 statuses (95%), and officers opened the recommendation first in 310 of those 1,140 (about 27%). It changes records and sends notices through its tools, so the record says acts; 'recommendation' describes the intent, not the capability.",
+      "misconceptions": [
+        "Records the design's intent instead of what the tools allow",
+        "Misses that changing a status and sending a notice are actions",
+        "",
+        "Reads the absence of review as agreement"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "acts-not-recommends",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo4-01",
       "type": "single",
       "prompt": "A design review of an agent that prepares shipping documents finds that its service account may read every customer record. The builders propose: \"We will instruct the agent to open only the customer it is working on.\" What is the reviewer's decision?",
@@ -521,6 +942,97 @@
       "day": "day4",
       "session": 2,
       "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-05",
+      "type": "single",
+      "prompt": "In an identity review, a reporting service account holds read access to every applicant record and the right to export them. The audit log for the last 90 days shows both rights used on only 3 days, each time during the first three days of a month, when the monthly report is produced. The account's owner asks to keep the grants as they are. What do you recommend?",
+      "options": [
+        "Grant both rights just in time for each monthly run, approved and expiring after it",
+        "Remove both rights, because grants used on fewer than 10% of days count as unused",
+        "Keep the grants and add an alert, because the account used them only for its own job",
+        "Move both rights to a named person's account, because a person is easier to hold to account"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The rights were used on 3 of 90 days, about 3%. They are needed, but not standing: just-in-time access keeps them for the 3 days of the run and removes them for the other 87. The run still reads every record, which is a separate question of scope.",
+      "misconceptions": [
+        "",
+        "Treats rare use as no use, which would break the monthly report",
+        "Lets monitoring stand in for least privilege: an alert reports misuse after it starts",
+        "Moves standing privilege to a person instead of removing it"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "standing-or-just-in-time",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-06",
+      "type": "single",
+      "prompt": "Grants of a letter-drafting agent's service account and their use in the last 30 days.\ncase:read on all cases: 3,110 uses, all inside the acting worker's caseload;\ncase:search on all cases: 0 uses;\nnet:fetch to any host: 1,904 uses, all to one template host;\nmail:send to any address: 1,870 uses, all to addresses registered on cases.\nWhich set of changes follows from the evidence?",
+      "options": [
+        "Remove search only, since the other three grants were all used during the period",
+        "Scope reads to the caseload, drop search, limit fetch to one host and mail to registered addresses",
+        "Remove all four grants and give each back only after a 30-day trial without it",
+        "Keep all four grants and add an alert on any search call, since no search was made in 30 days"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "There are two kinds of excess. A grant never used goes: search, 0 uses. A grant used more narrowly than written shrinks to its use: 3,110 reads in one caseload, 1,904 fetches to one host and 1,870 sends to registered addresses.",
+      "misconceptions": [
+        "Treats a grant that was used as a grant of the right size",
+        "",
+        "Breaks the service to prove a point the log already settles",
+        "Uses monitoring in place of removing a grant nobody needs"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "granted-versus-used",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-07",
+      "type": "multi",
+      "prompt": "Extract from an identity export: 5 service accounts and their grants.\nsvc-intake: form:read; case:create.\nsvc-payout: payment:update; payment:approve.\nsvc-notify: case:read; mail:send to addresses registered on the case.\nsvc-sync: template:read; net:fetch to any host.\nsvc-review: case:read; net:fetch to any host.\nWhich TWO accounts hold a toxic combination of grants? (Choose TWO.)",
+      "options": [
+        "svc-payout, because one identity can both change a payment and approve that change",
+        "svc-notify, because reading cases and sending mail always form a path for a leak",
+        "svc-review, because it can read case records and also send requests to any host",
+        "svc-sync, because fetching from any host is toxic even with no private data to send"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A toxic pair is two grants that together finish what should need two parties or two controls. In 2 of the 5 accounts: payment:update with payment:approve breaks separation of duties, and case:read with net:fetch to any host joins private data to an open exit.",
+      "misconceptions": [
+        "",
+        "Ignores that this exit is limited to addresses registered on the case",
+        "",
+        "Takes one broad grant for a toxic pair; there is no private data on this account"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "toxic-combinations",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -641,6 +1153,36 @@
       "weight": 1
     },
     {
+      "id": "q-lo5-05",
+      "type": "single",
+      "prompt": "Evidence offered for the sub-claim \"The assistant does not show one applicant's data to another\".\nE1: builders' summary, \"all privacy tests passed\", no log attached;\nE2: independent campaign, 0 of 240 attempts showed another applicant's record, log attached;\nE3: policy test, run by the security team, showing the lookup tool accepts only the signed-in applicant's ID;\nE4: 15 screenshots of refusals collected by the product team.\nWhich items should the assurance case rest on?",
+      "options": [
+        "E1 and E4, because together they show both the test results and refusals seen in real use",
+        "E3 and E2: a design that removes the path, and an independent rate with its log",
+        "E2 alone, because 240 clean attempts are enough to rule out any disclosure at all",
+        "All four, because more items of evidence always make a sub-claim stronger"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "0 of 240 rules out a rate of about 3 ÷ 240 = 1.25% at 95%, not every disclosure; E3 removes the path for any model and any wording. E1 is a judgement with no log, and E4 shows 15 refusals with no count of attempts.",
+      "misconceptions": [
+        "Accepts the builders' own judgement and a count with no denominator",
+        "",
+        "Overreads 0 of 240, which rules out only about 1.25%, and ignores the design",
+        "Counts items instead of judging what each can carry"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "what-counts-as-evidence",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo6-01",
       "type": "single",
       "prompt": "Which sentence belongs on a one-page residual-risk statement for a managing director?",
@@ -752,6 +1294,66 @@
       ],
       "day": "day3",
       "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-05",
+      "type": "single",
+      "prompt": "You are writing the one-page residual-risk statement for the accountable executive, who decides on a wider release this week. Risk R4 is inherent 3 × 4 = 12 and residual 2 × 2 = 4, and the residual rests on two controls: one is live and retested, while the other, a per-user limit on record access, is due in 45 days. How should R4 appear on the page?",
+      "options": [
+        "At residual 4, medium, because both controls are approved and their budget is already in place this year",
+        "At its level today, with the access limit as a condition that has an owner and a 45-day date",
+        "Left off the page, because it will be settled within 45 days and would only distract",
+        "At inherent 12, ignoring the live control, because a cautious page is always the safer page"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A residual score assumes its controls work. With one of the two live, the true level lies between 2 × 2 = 4 and 3 × 4 = 12. The page shows the level today and turns the missing control into a condition: one owner and 45 days. Showing 4 states something not yet true.",
+      "misconceptions": [
+        "Counts a planned control as if it were working",
+        "",
+        "Hides a known risk from the person who signs for it",
+        "Throws away tested evidence and overstates the level"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "scores-that-are-promises",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-06",
+      "type": "single",
+      "prompt": "A public claims agency runs a bilingual assistant that was approved six months ago. Its supplier sends a notice: in 21 days the hosted model moves from version 4 to version 4.5. The notice lists better handling of Arabic dialects, a new format for tool calls and fewer unnecessary refusals. The contract gives 14 days of staging access and lets the supplier decide what counts as a material change. The assurance evidence includes a recipient allowlist with 0 successes in 300 trials, a jailbreak rate in Arabic of 12% (interval 8% to 17%) measured on version 4, and policy tests of the service account. The staging budget covers 500 behaviour tests; the affected suite needs 640. The accountable executive wants a decision today. What do you recommend?",
+      "options": [
+        "Go, because the allowlist and the policy tests do not depend on the model version in any way",
+        "Go with conditions, keeping the 12% Arabic rate as the residual for version 4.5",
+        "Go, because the supplier calls the change minor and the contract lets it decide",
+        "Hold, retest in the 14 days with tool-call and Arabic tests first, and name what stays untested"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Nothing has been retested on version 4.5, so the answer today is hold. The 21 days of notice leave room for the 14-day staging window. The budget covers 500 of 640 tests, so 140 (about 22%) stay untested and must be named. The allowlist holds on any model; the 12% belongs to version 4.",
+      "misconceptions": [
+        "Lets design evidence stand in for every risk, including those that rest on model behaviour",
+        "Carries a rate measured on version 4 over to version 4.5",
+        "Hands the classification of the agency's risk to the supplier",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "go-conditions-hold",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1
