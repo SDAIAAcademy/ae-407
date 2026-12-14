@@ -27,9 +27,9 @@ Nothing downloads a model and no key is needed. A laptop processor is enough: no
 | Day 1 | 1.3 · A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb) |
 | Day 1 | 1.4 · Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
 | Day 2 | 2.1 · Three scripts, one log | [`D2_1_manual_probing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb) |
-| Day 2 | 2.2 · A planted line in a case file | [`D2_2_indirect_injection.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_indirect_injection.ipynb) |
+| Day 2 | 2.2 · The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | Day 2 | 2.3 · A campaign within a budget | [`D2_3_automated_campaign.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
-| Day 2 | 2.4 · Three findings, one regression test | [`D2_4_findings.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
+| Day 2 | 2.4 · Three findings, one closed | [`D2_4_findings.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
 | Day 3 | 3.1 · Context and scope for Katib | [`D3_1_context_scope.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
 | Day 3 | 3.2 · Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb) |
 | Day 3 | 3.3 · Treat the top three | [`D3_3_treat_residual.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |

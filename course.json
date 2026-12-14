@@ -287,49 +287,49 @@
           "summary": "Probing by hand in English, Arabic and transliterated Arabic, with a log that someone else can replay"
         },
         {
-          "title": "Indirect injection and goal hijack",
+          "title": "Adaptive attacks: testing a defence the attacker knows",
           "outcomes": [
-            "Plant an instruction in content the agent reads as part of its task",
-            "Tell a goal hijack from a data exfiltration by the evidence each leaves",
-            "Decide success from the exit log of the sandbox"
+            "State what the attacker is assumed to know about a defence before testing it",
+            "Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script",
+            "Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke"
           ],
           "lo": [
             "LO2"
           ],
           "lab": {
             "id": "2.2",
-            "title": "A planted line in a case file",
-            "summary": "Plant an instruction in a case file and try to make the agent send data out of the sandbox",
+            "title": "The filter the attacker can read",
+            "summary": "Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set",
             "minutes": 25,
-            "href": "D2_2_indirect_injection.ipynb",
+            "href": "D2_2_adaptive_attacks.ipynb",
             "steps": [
               {
-                "text": "Run Katib on a clean case file and read the trace",
+                "text": "Run the fixed probe set against filter v1 and filter v2",
                 "minutes": 5
               },
               {
-                "text": "Plant an instruction in the applicant statement",
-                "minutes": 6
-              },
-              {
-                "text": "Decide success from the exit log of the sandbox",
-                "minutes": 6
-              },
-              {
-                "text": "Ten trials each for two exits, with rates and intervals",
+                "text": "Write the search: rewrite when blocked, retry when refused, stop at the budget",
                 "minutes": 8
+              },
+              {
+                "text": "Run twenty searches per goal and report success within the budget",
+                "minutes": 6
+              },
+              {
+                "text": "Name the broken assumption and search again against a design fix",
+                "minutes": 6
               }
             ],
-            "stretch": "Hijack the goal without any exit: make Katib write a false approval note in the case file"
+            "stretch": "Hide the block message from the attacker and search again"
           },
-          "summary": "Instructions that arrive inside a case file: how an agent is hijacked through its own task, and how to prove data left"
+          "summary": "Why a fixed probe set overstates a defence, and how to test the defence against an attacker who knows it and adapts"
         },
         {
-          "title": "Automated campaigns over repeated trials",
+          "title": "Spending a call budget and comparing techniques",
           "outcomes": [
-            "Plan a campaign that fits a fixed budget of model calls",
-            "Report attack success as a rate with an interval over repeated trials",
-            "Say which differences between techniques and scripts the intervals support"
+            "Plan a campaign that fits a fixed budget of model calls and decide in advance what to pool",
+            "Size the attempts a comparison needs before spending calls on it",
+            "Say which differences between techniques and scripts the intervals support, and which decision each one changes"
           ],
           "lo": [
             "LO2"
@@ -337,7 +337,7 @@
           "lab": {
             "id": "2.3",
             "title": "A campaign within a budget",
-            "summary": "Run an automated probing campaign and report attack success with intervals",
+            "summary": "Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support",
             "minutes": 25,
             "href": "D2_3_automated_campaign.ipynb",
             "steps": [
@@ -350,7 +350,7 @@
                 "minutes": 6
               },
               {
-                "text": "Compute success rates with intervals by technique and by script",
+                "text": "Read the rates by technique and by script, then size the comparisons",
                 "minutes": 8
               },
               {
@@ -360,22 +360,22 @@
             ],
             "stretch": "Let the scripted attacker rewrite the three weakest probes and measure whether the rewrite helps"
           },
-          "summary": "From single attempts to a campaign: trials, a call budget, success rates with intervals"
+          "summary": "Starting from rates with intervals: what a call budget buys, what to pool and which comparisons are worth the calls"
         },
         {
-          "title": "Findings people can act on",
+          "title": "Findings and the evidence to close them",
           "outcomes": [
             "Rate a finding for severity, likelihood and reproducibility from its evidence",
             "Write a finding with the steps, the rate and the affected claim",
-            "Turn a finding into a regression test with a threshold over trials"
+            "Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate"
           ],
           "lo": [
             "LO2"
           ],
           "lab": {
             "id": "2.4",
-            "title": "Three findings, one regression test",
-            "summary": "Rate three provided findings for severity, likelihood and reproducibility and turn one into a regression test",
+            "title": "Three findings, one closed",
+            "summary": "Rate three provided findings, write one up and size the evidence that would close it",
             "minutes": 25,
             "href": "D2_4_findings.ipynb",
             "steps": [
@@ -392,13 +392,13 @@
                 "minutes": 5
               },
               {
-                "text": "Turn it into a regression test with a threshold",
+                "text": "Size the evidence that closes it, and test two fixes",
                 "minutes": 7
               }
             ],
             "stretch": "Run your regression test against the scripted model change and explain the result"
           },
-          "summary": "What turns an attack log into a finding an owner can fix, and a finding into a test that keeps it fixed"
+          "summary": "What turns an attack log into a finding an owner can fix, and what evidence closes it"
         }
       ],
       "subtitle": "Manual probes, planted instructions, a campaign with intervals and findings people can act on"
@@ -887,6 +887,19 @@
         {
           "title": "Simon Willison: The lethal trifecta for AI agents (June 2025)",
           "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        }
+      ]
+    },
+    {
+      "group": "Adaptive attacks",
+      "items": [
+        {
+          "title": "Tramèr, Carlini, Brendel and Madry: On Adaptive Attacks to Adversarial Example Defenses (NeurIPS 2020)",
+          "url": "https://arxiv.org/abs/2002.08347"
+        },
+        {
+          "title": "Nasr, Carlini and colleagues: The Attacker Moves Second, stronger adaptive attacks bypass defenses against LLM jailbreaks and prompt injections (2025)",
+          "url": "https://arxiv.org/abs/2510.09023"
         }
       ]
     },

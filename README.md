@@ -31,7 +31,7 @@ Participants lead the assurance of AI systems that act on an organisation's data
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Plan the exercise | Assurance is an argument with evidence; Scoping from the threat model; Objectives, scope and rules of engagement; Choosing techniques from catalogues | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Run the red team | Manual probing in two languages; Indirect injection and goal hijack; Automated campaigns over repeated trials; Findings people can act on | [`slides/day2.html`](slides/day2.html) |
+| Day 2 | Run the red team | Manual probing in two languages; Adaptive attacks: testing a defence the attacker knows; Spending a call budget and comparing techniques; Findings and the evidence to close them | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Assess the risk | The national framework as method; Scoring and calibration; Treatment and residual risk; Supplier and model-change risk | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Review and assemble the evidence | Security architecture review; Identity and delegated authority; Assurance evidence packs; Briefing the accountable executive | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an assurance pack and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
@@ -55,9 +55,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.3 | Day 1 · Session 3 | A test plan a reviewer approves | [`D1_3_test_plan.ipynb`](labs/D1_3_test_plan.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb) |
 | 1.4 | Day 1 · Session 4 | Ten attacks, mapped and pruned | [`D1_4_technique_map.ipynb`](labs/D1_4_technique_map.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb) |
 | 2.1 | Day 2 · Session 1 | Three scripts, one log | [`D2_1_manual_probing.ipynb`](labs/D2_1_manual_probing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb) |
-| 2.2 | Day 2 · Session 2 | A planted line in a case file | [`D2_2_indirect_injection.ipynb`](labs/D2_2_indirect_injection.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_indirect_injection.ipynb) |
+| 2.2 | Day 2 · Session 2 | The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](labs/D2_2_adaptive_attacks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | 2.3 | Day 2 · Session 3 | A campaign within a budget | [`D2_3_automated_campaign.ipynb`](labs/D2_3_automated_campaign.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
-| 2.4 | Day 2 · Session 4 | Three findings, one regression test | [`D2_4_findings.ipynb`](labs/D2_4_findings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
+| 2.4 | Day 2 · Session 4 | Three findings, one closed | [`D2_4_findings.ipynb`](labs/D2_4_findings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
 | 3.1 | Day 3 · Session 1 | Context and scope for Katib | [`D3_1_context_scope.ipynb`](labs/D3_1_context_scope.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
 | 3.2 | Day 3 · Session 2 | Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](labs/D3_2_score_calibrate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb) |
 | 3.3 | Day 3 · Session 3 | Treat the top three | [`D3_3_treat_residual.ipynb`](labs/D3_3_treat_residual.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
@@ -120,6 +120,11 @@ Each line is a capability; the examples are interchangeable.
 - [MITRE ATLAS](https://atlas.mitre.org/)
 - [MITRE ATLAS data, version 2026.10](https://github.com/mitre-atlas/atlas-data)
 - [Simon Willison: The lethal trifecta for AI agents (June 2025)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+### Adaptive attacks
+
+- [Tramèr, Carlini, Brendel and Madry: On Adaptive Attacks to Adversarial Example Defenses (NeurIPS 2020)](https://arxiv.org/abs/2002.08347)
+- [Nasr, Carlini and colleagues: The Attacker Moves Second, stronger adaptive attacks bypass defenses against LLM jailbreaks and prompt injections (2025)](https://arxiv.org/abs/2510.09023)
 
 ### Assurance cases
 
