@@ -224,4 +224,4 @@ An assurance pack for an unseen synthetic system (test plan, attack logs, findin
 
 SDAIA Academy · AI Engineering Track · AI Assurance, Red Teaming and Governance for Engineering Leads
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 0fd08bf
+Course version 2027.1.0 · engine 1.0.3 · built 2026-12-14 · commit 0fd08bf
