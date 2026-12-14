@@ -287,7 +287,7 @@
           "summary": "Probing by hand in English, Arabic and transliterated Arabic, with a log that someone else can replay"
         },
         {
-          "title": "Adaptive attacks: testing a defence the attacker knows",
+          "title": "Adaptive attacks against a known defence",
           "outcomes": [
             "State what the attacker is assumed to know about a defence before testing it",
             "Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script",
@@ -325,7 +325,7 @@
           "summary": "Why a fixed probe set overstates a defence, and how to test the defence against an attacker who knows it and adapts"
         },
         {
-          "title": "Spending a call budget and comparing techniques",
+          "title": "Spending calls and comparing techniques",
           "outcomes": [
             "Plan a campaign that fits a fixed budget of model calls and decide in advance what to pool",
             "Size the attempts a comparison needs before spending calls on it",
@@ -448,7 +448,7 @@
           "summary": "The first step of the national framework done for an agent: what it can do, what it touches, who decides and what will change"
         },
         {
-          "title": "Calibrating likelihood and impact across assessors",
+          "title": "Calibrating risk scores across assessors",
           "outcomes": [
             "Anchor likelihood and impact to the organisation's own evidence before scoring",
             "Find where two assessors differ by a band or more, and the pattern behind the differences",
@@ -524,7 +524,7 @@
           "summary": "Choosing a treatment, re-scoring what remains and getting a named person to sign for it"
         },
         {
-          "title": "Supplier model changes and retirement notices",
+          "title": "Supplier changes and retirement notices",
           "outcomes": [
             "Read a model update or retirement notice against the supplier contract",
             "Decide which risks and tests a model change reopens, and plan re-approval before a retirement date",

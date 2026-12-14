@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 2.3 · A campaign within a budget
 #
-# Day 2 · Session 3 (Spending a call budget and comparing techniques) · 25 min.
+# Day 2 · Session 3 (Spending calls and comparing techniques) · 25 min.
 #
 # You run the planned campaign against Mueen: 36 probes (four goals, several techniques, three
 # scripts), as many trials each as a budget of 600 model calls allows, and you report attack

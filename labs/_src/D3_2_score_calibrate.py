@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 3.2 · Twelve risks, two scorers
 #
-# Day 3 · Session 2 (Calibrating likelihood and impact across assessors) · 25 min.
+# Day 3 · Session 2 (Calibrating risk scores across assessors) · 25 min.
 #
 # Twelve risks of Katib and Mueen are on the table, each with the evidence the team has. You sort
 # them into the seven risk types of the national framework, score likelihood and impact alone on

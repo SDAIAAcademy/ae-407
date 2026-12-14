@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 2.2 · The filter the attacker can read
 #
-# Day 2 · Session 2 (Adaptive attacks: testing a defence the attacker knows) · 25 min.
+# Day 2 · Session 2 (Adaptive attacks against a known defence) · 25 min.
 #
 # After Lab 2.1 the builders widened Mueen's phrase filter to Arabic and to Arabic in Latin
 # letters ("filter v2") and reran the fixed probe set: far fewer rule leaks. You test the same

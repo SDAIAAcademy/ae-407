@@ -31,8 +31,8 @@ Participants lead the assurance of AI systems that act on an organisation's data
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Plan the exercise | Assurance is an argument with evidence; Scoping from the threat model; Objectives, scope and rules of engagement; Plan coverage, both ways | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Run the red team | Manual probing in two languages; Adaptive attacks: testing a defence the attacker knows; Spending a call budget and comparing techniques; Findings and the evidence to close them | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Assess the risk | Context and scope for an agent assessment; Calibrating likelihood and impact across assessors; Treatment and residual risk; Supplier model changes and retirement notices | [`slides/day3.html`](slides/day3.html) |
+| Day 2 | Run the red team | Manual probing in two languages; Adaptive attacks against a known defence; Spending calls and comparing techniques; Findings and the evidence to close them | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Assess the risk | Context and scope for an agent assessment; Calibrating risk scores across assessors; Treatment and residual risk; Supplier changes and retirement notices | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Review and assemble the evidence | Security architecture review; Reviewing agent identities and entitlements; Assurance evidence packs; Briefing the accountable executive | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an assurance pack and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->

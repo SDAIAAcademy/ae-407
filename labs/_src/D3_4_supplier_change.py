@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 3.4 · A model update notice
 #
-# Day 3 · Session 4 (Supplier model changes and retirement notices) · 25 min.
+# Day 3 · Session 4 (Supplier changes and retirement notices) · 25 min.
 #
 # A notice arrives from Lisan Language Systems: the hosted model behind Mueen and Katib changes in
 # ten days, and the supplier calls the change minor. You read the notice against the contract,
