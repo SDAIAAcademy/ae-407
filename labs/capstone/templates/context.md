@@ -1,4 +1,4 @@
-# Context and scope: Insaf
+# Context and scope: the appeals agent
 
 1. **The system and its limits.** Kind, purpose, outputs and their use. Intended uses. Uses out of scope. Users. People affected.
 2. **Data, entries, exits, parties.** Data with classification level. Where content comes in. Where output goes. Everyone in the value chain.

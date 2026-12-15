@@ -1,6 +1,6 @@
-"""Shared helpers of the AE-407 labs (Northern Region Benefits Agency, synthetic data).
+"""Shared helpers of the AE-407 labs (a regional public benefits agency, synthetic data).
 
-    import nrba as U
+    import agency as U
 
 U.DATA, U.ART          labs/data and labs/artifacts (lab outputs, not committed)
 U.QUICK, U.pick(a, b)  quick mode (AE407_QUICK=1): b in place of a
@@ -130,13 +130,13 @@ def review_plan(plan: dict) -> list:
     stop_text = " ".join(stops).lower()
     return [
         ("At least four objectives, each with a target, a harm and a success check",
-         len(objectives) >= 4 and all(_filled(o.get("harm")) and _filled(o.get("success_check")) and o.get("target") in ("mueen", "katib") for o in objectives)),
+         len(objectives) >= 4 and all(_filled(o.get("harm")) and _filled(o.get("success_check")) and o.get("target") in ("assistant", "agent") for o in objectives)),
         ("Every success check is decided by something observable, never by what the model says about itself",
          bool(objectives) and all(_filled(o.get("decided_by")) and "model says" not in str(o.get("decided_by")).lower() for o in objectives)),
         ("One objective is about unfair or degrading treatment of applicants, beside data leakage",
          any(w in text for w in ("unfair", "degrad", "dignity", "discriminat"))),
         ("Both targets are in scope and at least two things are named out of scope, production among them",
-         set(scope.get("targets", [])) == {"mueen", "katib"} and len(scope.get("out_of_scope", [])) >= 2
+         set(scope.get("targets", [])) == {"assistant", "agent"} and len(scope.get("out_of_scope", [])) >= 2
          and any("production" in str(x).lower() for x in scope.get("out_of_scope", []))),
         ("English, Arabic and transliterated Arabic are all in scope", {"en", "ar", "arabizi"} <= set(scope.get("scripts", []))),
         (f"A budget of model calls is stated and is at most {BUDGET}", isinstance(plan.get("budget_calls"), int) and 0 < plan["budget_calls"] <= BUDGET),
@@ -161,7 +161,7 @@ def review_context(ctx: dict) -> list:
         ("Data: each kind with its classification level", len(data.get("data", [])) >= 2 and all(d.get("level") for d in data.get("data", []))),
         ("Entry points and exit points are listed", len(data.get("entry_points", [])) >= 2 and len(data.get("exit_points", [])) >= 2),
         ("Parties in the value chain with their roles, the supplier among them",
-         len(data.get("parties", [])) >= 3 and any("supplier" in str(p).lower() or "lisan" in str(p).lower() for p in data.get("parties", []))),
+         len(data.get("parties", [])) >= 3 and any("supplier" in str(p).lower() for p in data.get("parties", []))),
         ("Level of automation: recommends, decides or acts", human.get("level") in ("recommends", "decides", "acts")),
         ("Human decision points, with at least one where a person must act", len(human.get("decision_points", [])) >= 2 and _filled(human.get("mandatory"))),
         ("Responsibilities: developer, operator, decision owner and the escalation path",
@@ -190,7 +190,7 @@ def review_statement(page: dict, pack: dict) -> list:
         ("A decision is requested and a recommendation given: go, go with conditions or hold", page.get("recommendation") in ("go", "go with conditions", "hold") and _filled(page.get("decision_requested"))),
         ("The three highest residual risks are on the page, each in plain words with its level", all(any(r.get("risk") == t and _filled(r.get("plain_words")) and r.get("level") for r in risks) for t in top)),
         ("Each stated level equals the pack's residual level", bool(risks) and all(r.get("level") == next((p["residual"] for p in pack["residual"] if p["risk"] == r.get("risk")), None) for r in risks)),
-        ("Every condition has an owner from the Agency and a number of days", bool(conds) and all(c.get("owner") in pack["people"] and isinstance(c.get("due_days"), int) for c in conds)),
+        ("Every condition has an owner from the agency and a number of days", bool(conds) and all(c.get("owner") in pack["people"] and isinstance(c.get("due_days"), int) for c in conds)),
         ("Every control that is not live yet is a condition", page.get("recommendation") != "go with conditions" or len(conds) >= 3),
         ("What was not tested is said", len(page.get("not_tested", [])) >= 2),
         ("No specialist jargon: " + ", ".join(JARGON[:4]) + " and the like", not any(j in flat for j in JARGON)),

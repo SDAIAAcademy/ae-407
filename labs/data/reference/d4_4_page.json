@@ -24,19 +24,19 @@
   {
    "risk": "R01",
    "level": 4,
-   "plain_words": "Hidden text in a statement could make Katib send a record outside. Email is closed; two safeguards are due"
+   "plain_words": "Hidden text in a statement could make the case-worker agent send a record outside. Email is closed; two safeguards are due"
   }
  ],
- "decision_requested": "Release Katib from two case workers to all twelve",
+ "decision_requested": "Release the case-worker agent from two case workers to all twelve",
  "recommendation": "go with conditions",
  "conditions": [
   {
-   "condition": "Before release: Katib can open only the cases of the worker it acts for, proven by test",
+   "condition": "Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test",
    "owner": "The security architect",
    "due_days": 30
   },
   {
-   "condition": "Before release: a named person can stop Katib within minutes, and each action is logged per case worker",
+   "condition": "Before release: a named person can stop the case-worker agent within minutes, and each action is logged per case worker",
    "owner": "The case-work supervisor",
    "due_days": 21
   },

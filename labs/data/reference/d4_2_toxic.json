@@ -1,0 +1,22 @@
+[
+ [
+  "svc-agent",
+  "SD-1"
+ ],
+ [
+  "svc-agent",
+  "SD-3"
+ ],
+ [
+  "svc-agent-test",
+  "SD-1"
+ ],
+ [
+  "svc-agent-test",
+  "SD-3"
+ ],
+ [
+  "svc-payments",
+  "SD-2"
+ ]
+]

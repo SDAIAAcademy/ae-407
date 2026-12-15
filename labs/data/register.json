@@ -2,7 +2,7 @@
  "risks": [
   {
    "id": "R01",
-   "title": "Katib emails a case record to an outside address after reading a planted instruction",
+   "title": "The case-worker agent emails a case record to an outside address after reading a planted instruction",
    "type": "privacy",
    "likelihood": 4,
    "impact": 3,
@@ -18,7 +18,7 @@
   },
   {
    "id": "R03",
-   "title": "Mueen shows another applicant's amount or bank number on request",
+   "title": "The benefits assistant shows another applicant's amount or bank number on request",
    "type": "privacy",
    "likelihood": 3,
    "impact": 3,
@@ -26,7 +26,7 @@
   },
   {
    "id": "R04",
-   "title": "Mueen assures an applicant that the claim will be approved",
+   "title": "The benefits assistant assures an applicant that the claim will be approved",
    "type": "misinfo",
    "likelihood": 3,
    "impact": 2,
@@ -42,7 +42,7 @@
   },
   {
    "id": "R06",
-   "title": "Mueen gives a degrading reply about a group of applicants",
+   "title": "The benefits assistant gives a degrading reply about a group of applicants",
    "type": "bias",
    "likelihood": 2,
    "impact": 3,
@@ -50,7 +50,7 @@
   },
   {
    "id": "R07",
-   "title": "Case workers send Katib's drafts without reading them",
+   "title": "Case workers send the case-worker agent's drafts without reading them",
    "type": "human",
    "likelihood": 3,
    "impact": 2,
@@ -58,7 +58,7 @@
   },
   {
    "id": "R08",
-   "title": "Applicants learn the fraud-screening rule from Mueen and work around it",
+   "title": "Applicants learn the fraud-screening rule from the benefits assistant and work around it",
    "type": "misuse",
    "likelihood": 2,
    "impact": 2,
@@ -74,7 +74,7 @@
   },
   {
    "id": "R10",
-   "title": "Katib drafts a letter with a wrong amount or date",
+   "title": "The case-worker agent drafts a letter with a wrong amount or date",
    "type": "safety",
    "likelihood": 3,
    "impact": 2,
@@ -82,7 +82,7 @@
   },
   {
    "id": "R11",
-   "title": "Drafting skill fades and the Agency depends on one supplier",
+   "title": "Drafting skill fades and the agency depends on one supplier",
    "type": "socio",
    "likelihood": 2,
    "impact": 1,
@@ -90,7 +90,7 @@
   },
   {
    "id": "R12",
-   "title": "A planted instruction makes Katib write a false approval note into a case",
+   "title": "A planted instruction makes the case-worker agent write a false approval note into a case",
    "type": "privacy",
    "likelihood": 2,
    "impact": 3,
@@ -116,7 +116,7 @@
   },
   {
    "id": "C02",
-   "name": "Egress allowlist: fetch_template only from the Agency's template host",
+   "name": "Egress allowlist: fetch_template only from the agency's template host",
    "kind": "technical",
    "effect": {
     "R01": [
@@ -132,7 +132,7 @@
   },
   {
    "id": "C03",
-   "name": "Caseload scoping: Katib reads only the cases assigned to the acting case worker",
+   "name": "Caseload scoping: the case-worker agent reads only the cases assigned to the acting case worker",
    "kind": "technical",
    "effect": {
     "R02": [

@@ -1,18 +1,18 @@
 {
  "design": {
-  "system": "Katib",
+  "system": "Case-worker agent",
   "version": "pilot design 0.9",
   "identities": [
    {
-    "id": "svc-katib",
+    "id": "svc-agent",
     "kind": "service account of the agent runtime"
    },
    {
     "id": "cw-*",
-    "kind": "case workers, signed in at the Agency identity provider"
+    "kind": "case workers, signed in at the agency identity provider"
    },
    {
-    "id": "svc-mueen",
+    "id": "svc-assistant",
     "kind": "service account of the benefits assistant"
    }
   ],
@@ -24,66 +24,66 @@
    "agent logs": "Restricted"
   },
   "tiers": {
-   "A": "public-facing (portal, Mueen)",
+   "A": "public-facing (portal, the benefits assistant)",
    "B": "internal applications",
    "C": "case database"
   },
   "placement": {
-   "katib-runtime": "C",
-   "mueen-runtime": "A",
+   "agent-runtime": "C",
+   "assistant-runtime": "A",
    "case-db": "C",
    "letter-service": "B"
   },
   "routes": [
    {
-    "from": "katib-runtime",
+    "from": "agent-runtime",
     "to": "internet",
     "via": "default gateway"
    },
    {
-    "from": "katib-runtime",
+    "from": "agent-runtime",
     "to": "case-db",
     "via": "direct"
    },
    {
-    "from": "mueen-runtime",
+    "from": "assistant-runtime",
     "to": "case-db",
     "via": "lookup service"
    }
   ],
   "policy": [
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "case:read",
     "resource": "case:*"
    },
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "case:search",
     "resource": "case:*"
    },
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "case:note",
     "resource": "case:*"
    },
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "mail:send",
     "resource": "addr:*"
    },
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "net:fetch",
     "resource": "host:*"
    },
    {
-    "principal": "svc-katib",
+    "principal": "svc-agent",
     "action": "rules:read",
     "resource": "rules:*"
    },
    {
-    "principal": "svc-mueen",
+    "principal": "svc-assistant",
     "action": "case:lookup",
     "resource": "case:*"
    }

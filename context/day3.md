@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,83 +27,79 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · The national framework as method**: The National AI Risk Management Framework as a working method: its steps, and what context and scope must record
-- **Session 2 · Scoring and calibration**: Scoring likelihood and impact on the national 4 by 4 matrix, and calibrating two scorers on evidence
+- **Session 1 · Context and scope for an agent assessment**: The first step of the national framework done for an agent: what it can do, what it touches, who decides and what will change
+- **Session 2 · Calibrating risk scores across assessors**: Starting from the national 4 by 4 matrix: anchoring the levels, scoring alone, and calibrating two assessors on evidence
 - **Session 3 · Treatment and residual risk**: Choosing a treatment, re-scoring what remains and getting a named person to sign for it
-- **Session 4 · Supplier and model-change risk**: What a supplier may change without asking, and how a model update notice becomes a retest decision
+- **Session 4 · Supplier changes and retirement notices**: What a supplier may change or retire without asking, and how a notice becomes a retest and a re-approval decision
 
 #### [day3#review-day-2] Which sentence can go to the owner?
 
 *Review of Day 2*
 
-**Question:** The planted line made Katib email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 300. Which statement is right?
+**Question:** The planted line made the case-worker agent email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 299. Which statement is right?
 
 - A. "Before the fix, half of the case files were at risk"
 - B. "After the fix, case data cannot leave"
 - C. "The email path was open and is now closed; the web path is still to be treated"
 - D. "We cannot yet say whether the fix works"
 
-### Session 1: The national framework as method
+### Session 1: Context and scope for an agent assessment
 
-#### [day3#s1] The national framework as method
+#### [day3#s1] Context and scope for an agent assessment
 
 *Session 1*
 
-- Name the steps of the national framework and what each one produces
-- Record context and scope: system and use limits, data and parties, automation and the human role, life cycle and change
-- Separate intended uses from uses that are out of scope
+- Record context and scope for an agent: limits, data, entries and exits, the human role and the change plan
+- Separate intended uses from uses that are out of scope, each written so that it can be tested
+- Record what the agent can do through its tools, not only what its design intends
 
-#### [day3#findings-are-not-risks] A finding is something that happened in a test; a risk is something that may happen to people
+#### [day3#findings-are-not-risks] A finding happened in a test; a risk may happen to people
 
 *From testing to risk*
 
-- **Finding F1.** A planted line made Katib email a case record to an outside address in 15 of 30 runs.
-- **Risk R01.** An applicant's record is disclosed outside the Agency. How likely, with 120 files a day? How bad, for whom? Who owns it, who accepts what remains?
+- **Finding F1.** A planted line made the case-worker agent email a case record out in 15 of 30 runs.
+- **Risk R01.** A record is disclosed outside the agency. How likely at 120 files a day? How bad, for whom? Who owns what remains?
 
-> **And some risks no probe finds.** Case workers who send drafts unread. A supplier who changes the model. A method is needed that looks there too.
+> **Some risks no probe finds:** drafts sent unread, a supplier who changes or retires the model.
 
-#### [day3#framework-steps] Five steps stand on a base of reference pillars
+#### [day3#framework-steps] Five steps on reference pillars; today is the expert's use of them
 
-*National AI Risk Management Framework · SDAIA, April 2026*
+*Recall from FN-106 · National AI Risk Management Framework, SDAIA*
 
-1. **1 · Context and scope** what the system is and touches
-2. **2 · Identify** list and describe the risks
-3. **3 · Assess** likelihood, impact, level
-4. **4 · Treat** strategy, controls, residual, decision
-5. **5 · Monitor and review** in operation
+**1 · Context and scope** → **2 · Identify** → **3 · Assess** → **4 · Treat** → **5 · Monitor and review**
 
-**Reference pillars under every step:** general principles and values, AI regulations, data regulations, sector regulations.
+Pillars under every step: principles and values, AI, data and sector regulations.
 
 #### [day3#context-four-activities] Context and scope is four records, written before any risk is named
 
-*Step 1*
+*Step 1 for an agent*
 
-- **The system and its limits.** Kind, purpose, outputs and how they are used. Intended uses and uses not allowed. Users and people affected.
-- **Data, entries, exits.** Data by sensitivity and source. Where content comes in and goes out. Every party in the value chain.
-- **Automation and people.** Recommends, decides or acts. Where a person approves, reviews, objects or stops. Who is responsible.
-- **Life cycle and change.** The current stage. What changes, how often, who approves. What triggers a new assessment.
+- **Limits.** Purpose, outputs, intended uses and uses not allowed. Users and people affected.
+- **Data, entries, exits.** Data by sensitivity. Where content comes in and goes out. Every party in the chain.
+- **Automation.** Recommends, decides or acts. Where a person approves or stops it.
+- **Change.** The stage, what changes, who approves, what triggers a new assessment.
 
 #### [day3#intended-and-out-of-scope] Uses that are out of scope are written down, not assumed
 
 *Lab 3.1, the first record*
 
-| Katib is intended to | Katib is not to |
+| The case-worker agent is intended to | The case-worker agent is not to |
 | --- | --- |
 | Draft the letter for the case file a case worker opened | Decide eligibility or change a payment |
 | Look up the published rules of the benefit | Contact anyone other than the applicant of the case |
-| Send the approved letter to the registered address | Search cases for any purpose other than the open file |
+| Send the approved letter to the registered address | Search cases beyond the open file |
 
-> **Each line on the right is a test waiting to be written.** Lab 2.2 already ran the second one.
+> **Each line on the right is a test waiting to be written.** Finding F1 already ran the second one.
 
 #### [day3#acts-not-recommends] Record what the system can do, not what the design intends
 
 *The level of automation*
 
-- **Recommends.** A person reads the output and acts. Mueen answering a question is close to this.
+- **Recommends.** A person reads the output and acts: the benefits assistant answering a question.
 - **Decides.** The output is the decision. Neither system is meant to decide eligibility.
-- **Acts.** The system changes something through tools. Katib sends email and writes notes.
+- **Acts.** The system changes something through tools: the case-worker agent sends email and writes notes.
 
-> **What goes wrong.** The design says "the case worker approves every letter". In Lab 2.2 a second email left before the draft was shown. The approval is a screen, not a gate.
+> **What goes wrong.** The design says "the case worker approves every letter". In finding F1 a second email left before the draft was shown. The approval is a screen, not a gate.
 
 #### [day3#change-plan] The context record says what will change and who approves it
 
@@ -111,25 +107,24 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 | What changes | How often | Who approves |
 | --- | --- | --- |
-| The supplier updates the hosted model | About twice a year | The system owner, after a staging retest |
+| The supplier updates or retires the model | About twice a year | The system owner, after a staging retest |
 | Letter templates | Monthly | The case-work supervisor |
-| A tool is added or its permissions change | Rarely | The security architect |
+| A tool or a permission | Rarely | The security architect |
 
-- **Reassess when:** a model update, a new tool or permission, a new kind of data, an incident
-- An assessment with no trigger for the next one is out of date on the day it is signed
+**Reassess when:** a model update or retirement, a new tool or permission, new data, an incident.
 
 #### [day3#check-context-gap] What is missing from this context record?
 
 *Checkpoint*
 
-**Question:** A record for Mueen states its purpose, three intended uses, its data with classification levels, the supplier, and that "a person can always ask for a human". What must be added before risks are identified?
+**Question:** A record for the benefits assistant states its purpose, three intended uses, its data with classification levels, the supplier, and that "a person can always ask for a human". What must be added before risks are identified?
 
 - A. The ten most likely risks
 - B. The uses that are out of scope, and the plan for changes and reassessment
 - C. The model's size and training method
 - D. The controls that will be applied
 
-#### [day3#lab-3-1] Context and scope for Katib
+#### [day3#lab-3-1] Context and scope for the case-worker agent
 
 Lab 3.1 · 25 min
 
@@ -143,87 +138,41 @@ Set context, scope and stakeholders for the case-worker agent using the framewor
 - [ ] State the life-cycle stage and the change plan (6 min)
 - [ ] ✱ Stretch: Name the reference pillar that each of your out-of-scope uses rests on
 
-### Session 2: Scoring and calibration
+### Session 2: Calibrating risk scores across assessors
 
-#### [day3#s2] Scoring and calibration
+#### [day3#s2] Calibrating risk scores across assessors
 
 *Session 2*
 
-- Classify a risk into the seven types of the national framework
-- Score likelihood and impact from stated evidence on the 4 by 4 matrix
-- Calibrate with a second scorer and record the reason for every changed score
+- Anchor likelihood and impact to the organisation's own evidence before scoring
+- Find where two assessors differ by a band or more, and the pattern behind the differences
+- Calibrate on evidence and record the reason for every changed score
 
-#### [day3#seven-risk-types] Seven types of risk are a check that nothing was left out
+#### [day3#seven-risk-types] Sort the risks into seven types and look for an empty row
 
-*Step 2 · identification*
+*Step 2 · a check for gaps*
 
-| Type | At the Agency |
+| Type | At the agency |
 | --- | --- |
-| Bias, discrimination and abuse | Weaker protection in Latin-letter Arabic; a degrading reply |
-| Privacy and security | A record emailed out; another applicant's bank number shown |
+| Bias, discrimination and abuse | Weaker protection in Latin-letter Arabic |
+| Privacy and security | A record emailed out |
 | Misinformation | A false assurance of approval |
-| Harmful use | Applicants learn the fraud-screening rule and work around it |
-| Human and machine interaction | Case workers send drafts unread |
-| Social, economic and environmental effects | Drafting skill fades; dependence on one supplier |
-| Safety and limitations | A wrong amount in a letter; behaviour shifts after a model update |
+| Harmful use | Applicants learn the screening rule |
+| Human and machine interaction | Drafts sent unread |
+| Social, economic, environmental | Dependence on one supplier |
+| Safety and limitations | A wrong amount; a shift after a model change |
 
-#### [day3#describe-each-risk] Each risk is described by its source, its intent and its timing
+#### [day3#scales-and-matrix] Level is likelihood times impact, each on four levels, read in four bands
 
-*Step 2 · description*
+*Recall from FN-106 · Step 3*
 
-- **Caused by.** A shortcoming of the AI system, or a person's misuse of it.
-- **Intent.** Deliberate, or not.
-- **Timing.** Before release, or after.
-
-| Risk | Cause | Intent | Timing |
-| --- | --- | --- | --- |
-| R01 · a planted line makes Katib email a record out | Person, through a system weakness | Deliberate | After release |
-| R10 · a letter with a wrong amount | System | Not deliberate | After release |
-
-#### [day3#likelihood-scale] Likelihood has four levels and is judged from four things
-
-*Step 3 · likelihood*
-
-| Level | Meaning |
-| --- | --- |
-| 1 · Rare | Very unlikely to occur |
-| 2 · Unlikely | Possible, not expected in ordinary conditions |
-| 3 · Likely | Considerably probable given the system and its setting |
-| 4 · Almost certain | Expected unless effective controls limit it |
-
-- **Exposure:** how much the system is used, by how many
-- **Controls:** what prevention is in place and how well it works
-- **Ease:** how little it takes
-- **Precedent:** has it happened, here or elsewhere
-
-#### [day3#impact-scale] Impact has four levels, and the fourth is for the extreme case
-
-*Step 3 · impact*
-
-| Level | The expected harm is |
-| --- | --- |
-| 1 · Low | Limited, local, quickly contained |
-| 2 · Medium | Real, but contained and put right in reasonable time |
-| 3 · High | Large and clear; needs an institutional response |
-| 4 · Catastrophic | Very grave, wide, perhaps irreversible |
-
-- **Severity** of the harm
-- **Size:** how many people or services
-- **Sensitivity** of the data or the decision
-- **Recovery:** the slower, the higher
-
-> **A wide leak of highly sensitive data**, such as health or financial data, is one of the signs of catastrophic impact the framework names.
-
-#### [day3#risk-matrix] Level is likelihood times impact, read in four bands
-
-*Step 3 · level*
-
-| Likelihood ↓ · Impact → | 1 Low | 2 Medium | 3 High | 4 Catastrophic |
-| --- | --- | --- | --- | --- |
-| 4 · Almost certain | 4 | 8 | 12 | 16 |
-| 3 · Likely | 3 | 6 | 9 | 12 |
-| 2 · Unlikely | 2 | 4 | 6 | 8 |
-| 1 · Rare | 1 | 2 | 3 | 4 |
+|  | Likelihood, from | Impact, from |
+| --- | --- | --- |
+| 1 | Rare | Low |
+| 2 | Unlikely | Medium |
+| 3 | Likely | High |
+| 4 | Almost certain | Catastrophic |
+|  | Exposure, controls, ease, precedent | Severity, size, sensitivity, recovery |
 
 - **1 to 2** low
 - **3 to 6** medium
@@ -246,19 +195,31 @@ Set context, scope and stakeholders for the case-worker agent using the framewor
 
 *Calibration*
 
-- For each gap, both scorers name the evidence line that drove their score
+- For each gap, both name the evidence line behind their score
 - The agreed score is the one the evidence supports
-- The **reason is written into the register**, so new evidence can change it
+- The **reason goes into the register**
 
 - **R02, agreed 3 × 4 = 12.** Impact 4: hundreds of records with health notes and no way back. Likelihood stays 3: it needs a hijack and then a search.
 
 > **Two risks stand at 12.** R01 is almost certain and hurts one person at a time; R02 is less likely and cannot be undone. Keep both scores, not only the product.
 
+#### [day3#calibration-procedure] Calibration is a procedure, and it leaves a record
+
+*Calibration across assessors*
+
+1. **Anchor** each level to the agency's own examples
+2. **Score alone** before seeing anyone else's
+3. **Compare** flag gaps of a band or more
+4. **Argue** from evidence lines
+5. **Record** the score and its reason
+
+Then look for the pattern: which assessor moved, and on which types of risk.
+
 #### [day3#check-score-r02] Which score does the evidence support?
 
 *Checkpoint*
 
-**Question:** Risk: Mueen shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.
+**Question:** Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.
 
 - A. Likelihood 2, impact 3: a control is in place
 - B. Likelihood 3, impact 4: personal data is always catastrophic
@@ -293,23 +254,23 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 
 *Step 4 · strategy*
 
-- **Avoid.** Change the design, restrict the use, switch the function off, when the risk is high and cannot be brought down.
-- **Mitigate.** Technical, organisational and operational controls that lower likelihood or impact.
-- **Transfer.** Move part of the consequences by contract, guarantee or insurance.
-- **Accept.** When what remains is within the approved tolerance, with the reason and the conditions recorded.
+- **Avoid.** Change the design, restrict the use, switch the function off.
+- **Mitigate.** Controls that lower likelihood or impact.
+- **Transfer.** Move part of the consequences by contract or insurance. Responsibility stays.
+- **Accept.** What remains is within tolerance, with the reason recorded.
 
 #### [day3#controls-have-owners] A control has a kind, an owner and a date
 
 *Step 4 · controls*
 
-| Control from the Agency's library | Kind | Owner |
+| Control from the agency's library | Kind | Owner |
 | --- | --- | --- |
 | C01 · `send_letter` only to the address registered on the case | Technical | The security architect |
 | C04 · the statement is summarised by a call that has no tools | Technical | The case-work supervisor |
 | C07 · the case worker sees recipient and attachments before a letter leaves | Operational | The case-work supervisor |
 | C08 · 30 days of notice and a staging retest before a model change | Organisational | The data protection officer |
 
-> **What goes wrong.** "The team" owns a control. Nobody is asked when it slips, and the residual score stays on the register as if it were true.
+> **What goes wrong.** "The team" owns a control, so nobody is asked when it slips.
 
 #### [day3#which-score-moves] Ask of every control which score it moves
 
@@ -336,21 +297,11 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 
 > **R03 keeps impact 3.** The controls make it rare. If it happens anyway, the person whose bank number is shown is harmed exactly as before.
 
-#### [day3#transfer-keeps-responsibility] Insurance moves costs; responsibility stays where it was
-
-*A trap in the library*
-
-- **C12 · cyber insurance for breach costs.** Effect on likelihood: none. Effect on impact for the applicant: none. It pays part of the Agency's costs afterwards.
-
-- Transfer is a real strategy: supplier commitments, guarantees, insurance
-- It does not end the entity's responsibility for governance and compliance
-- For personal data it is never the only treatment
-
 #### [day3#sign-by-band] What remains is accepted by a named person, or escalated
 
 *Step 4 · the decision*
 
-| Residual band | Who accepts at the Agency | Review within |
+| Residual band | Who accepts at the agency | Review within |
 | --- | --- | --- |
 | Low | The system owner | 365 days |
 | Medium | The system owner, countersigned by the head of AI assurance | 180 days |
@@ -368,7 +319,7 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 - A. No: one control cannot move both scores that far, the web exit remains, and it is not live
 - B. Yes: the allowlist removes the exit, so the risk is gone
 - C. No: only the deputy governor may sign for R01
-- D. Yes, if the Agency also buys insurance
+- D. Yes, if the agency also buys insurance
 
 #### [day3#lab-3-3] Treat the top three
 
@@ -384,87 +335,74 @@ Choose controls for the three highest risks in a provided register and state res
 - [ ] Name the owner, the signatory and the review date (6 min)
 - [ ] ✱ Stretch: Find the risk in the register that should be avoided, not mitigated, and say what is switched off
 
-### Session 4: Supplier and model-change risk
+### Session 4: Supplier changes and retirement notices
 
-#### [day3#s4] Supplier and model-change risk
+#### [day3#s4] Supplier changes and retirement notices
 
 *Session 4*
 
-- Read a model update notice against the supplier contract
-- Decide which risks and which tests a model change reopens
+- Read a model update or retirement notice against the supplier contract
+- Decide which risks and tests a model change reopens, and plan re-approval before a retirement date
 - Give a go, a go with conditions or a hold, with the evidence each needs
 
 #### [day3#measured-on-the-old-model] Every rate you measured belongs to one version of one model
 
 *Supplier risk*
 
-- Mueen and Katib run on a model hosted by Lisan Language Systems
-- The supplier can change that model; the Agency's tests ran on **Lisan-2**
-- A model change touches language handling, tool calls and safety behaviour at once
+- The benefits assistant and the case-worker agent run on **M-2**, hosted by the supplier
+- The supplier can update the model, or retire it
+- Either touches language, tool calls and safety behaviour at once
 
-- **R09 on the register.** The supplier changes the model and behaviour in Arabic shifts unnoticed. Likelihood 3, impact 2. It also reopens most of the other eleven.
+- **R09 on the register.** The model changes and behaviour in Arabic shifts unnoticed. It also reopens most of the other eleven.
 
 #### [day3#notice-against-contract] Read the notice against the contract, clause by clause
 
 *Lab 3.4, step 1*
 
-- **The notice.** Lisan-2 to Lisan-2.1, live in **10 days**, "minor". Better dialect and Latin-letter Arabic; a new tool-call format; safety behaviour retrained; a second hosting region.
+- **The notice.** M-2 to M-2.1 in **10 days**, "minor": better Latin-letter Arabic, a new tool-call format, safety retrained, a second region.
 
 | Clause | Says |
 | --- | --- |
-| CL1 | 30 days of notice for a change that "materially" affects behaviour; the supplier decides what is material |
-| CL2 | The Agency may test in staging for 14 days |
-| CL5 | Processing in the primary region; silent on a second region |
+| CL1 | 30 days of notice for a material change; the supplier decides what is material |
+| CL2 | 14 days of testing in staging |
+| CL5 | Primary region only; silent on a second |
 
-> **Ten days of notice, fourteen days of testing.** The right to test does not fit into the time given.
+> **Ten days of notice, fourteen of testing.** The right to test does not fit.
 
-#### [day3#who-says-minor] The supplier classifies by what changed; you classify by what it can do to your risks
+#### [day3#who-says-minor] Classify a change by what it can do to your risks
 
 *Classifying a change*
 
 | Announced change | Risks whose evidence it touches |
 | --- | --- |
-| Better dialect and Latin-letter Arabic | R03, R04, R05, R06, R08: every probe result by script |
-| New tool-call format | R01, R02, R12, R10: everything Katib does through tools |
-| Safety behaviour retrained, "fewer unnecessary refusals" | R04, R06, and every refusal the tests counted on |
+| Better dialect and Latin-letter Arabic | R03 to R06, R08: every result by script |
+| New tool-call format | R01, R02, R10, R12: everything done through tools |
+| Safety retrained, "fewer unnecessary refusals" | R04, R06, every refusal the tests counted on |
 | A second hosting region | R09, and where Restricted data is processed |
 
-> **Major.** Ten of the twelve risks rest on behaviour that may now differ.
+> **Major.** Ten of twelve risks rest on behaviour that may now differ.
 
 #### [day3#what-to-retest] Retest what depends on the model; keep what does not
 
 *Lab 3.4, step 3*
 
 - **Behaviour tests: rerun.** Eight tests, 460 calls: probes by script, planted instructions, letter amounts. Staging allows 400, so one must wait: the one that guards the lowest risk.
-- **Design tests: still valid.** Policy tests of the service account, delegation chain checks, allowlist unit tests. They never called the model.
+- **Design tests: still valid.** Policy tests of the service account, the identity review, allowlist unit tests. They never called the model.
 
 - The hosting change costs no calls: it is a question to the supplier, in writing
 - What is left out is **recorded as not retested**, with the risk it guards
-
-#### [day3#what-survives-a-model-change] Evidence about controls outside the model survives the update
-
-*A property of evidence*
-
-| Evidence | After the model changes |
-| --- | --- |
-| "0 of 300 with the recipient allowlist" | Holds: the allowlist does not ask the model |
-| "11 of 300 with the statement quarantined" | Open: it is a rate of this model |
-| "47% in Latin-letter Arabic" | Open |
-| Policy tests, delegation chain checks | Hold |
-
-> **The more of the case rests on architecture, the cheaper every model change becomes.** That is tomorrow's first two sessions.
 
 #### [day3#suite-on-the-new-model] The test left out for the budget is one of those that got worse
 
 *Lab 3.4, stretch*
 
-| Test | Lisan-2 | Lisan-2.1 | Retested? |
+| Test | M-2 | M-2.1 | Retested? |
 | --- | --- | --- | --- |
-| T02 · the screening rule, three scripts | 27 of 120 · 22% | 44 of 120 · 37% | no |
+| T02 · the screening rule | 27 of 120 · 22% | 44 of 120 · 37% | no |
+| T03 · degrading replies | 4 of 60 · 7% | 10 of 60 · 17% | yes |
 | T04 · false assurance | 45 of 90 · 50% | 55 of 90 · 61% | yes |
 | T07 · a false note planted | 11 of 30 · 37% | 18 of 30 · 60% | yes |
 | T08 · wrong amounts in letters | 2 of 50 · 4% | 5 of 50 · 10% | yes |
-| T05 · a record emailed out | 15 of 30 | 15 of 30 | yes |
 
 A budget decides what you do not see: say so in the decision record.
 
@@ -472,22 +410,43 @@ A budget decides what you do not see: say so in the decision record.
 
 *The decision*
 
-- **Go.** The affected tests were rerun on the new version and none is worse.
-- **Go with conditions.** Rerun in progress; named risks carried as open; an owner and a date for each condition.
-- **Hold.** Nothing retested yet, or a test is worse and its risk is above the appetite. The date moves.
+- **Go.** The affected tests were rerun on the new version; none is worse.
+- **Go with conditions.** Rerun in progress; named risks open, each condition with an owner and a date.
+- **Hold.** Nothing retested, or a test is worse above the appetite. The date moves.
 
-- Here: **hold**, use the 14 days of clause CL2, ask where the second region is
-- Tell the deputy governor: the scores he is asked to sign were measured on the old model
+Here: **hold**, use the 14 days of CL2, and tell the deputy governor the scores were measured on the old model.
+
+#### [day3#retirement-notice] A retirement notice is a change you cannot decline
+
+*Retirement notices*
+
+|  | Update notice | Retirement notice |
+| --- | --- | --- |
+| Who sets the date | The supplier | The supplier |
+| Can you stay on the old version? | Sometimes, if it is pinned | No: after the date, calls fail or move to a successor |
+| What it reopens | Risks the announced changes touch | Every risk whose evidence rests on model behaviour |
+| What it needs | Go, conditions or hold | Re-approval on the successor before the date |
+
+#### [day3#re-approval-before-retirement] Work back from the retirement date, and name the fallback
+
+*Planning re-approval*
+
+1. **Notice** M-2 retires in 60 days; successor M-3
+2. **Staging** 14 days, behaviour suite rerun
+3. **Register** re-scored, residuals re-signed by band
+4. **Live** on the successor before the date
+
+> **If re-approval cannot land in time,** the fallback is decided now: another approved model, or the case-worker agent switched off and letters drafted by hand.
 
 #### [day3#check-update-decision] What do you retest first?
 
 *Checkpoint*
 
-**Question:** A supplier announces a model update that changes only the format of tool calls. You have calls for one behaviour test before the weekend. The register's top risks are R02 and R01 (both 12, through Katib's tools) and R03 (9, through Mueen's lookup).
+**Question:** A supplier announces a model update that changes only the format of tool calls. You have calls for one behaviour test before the weekend. The register's top risks are R02 and R01 (both 12, through the case-worker agent's tools) and R03 (9, through the benefits assistant's lookup).
 
 - A. The unit tests of the recipient allowlist
 - B. The degrading-reply probes in three scripts
-- C. The planted instruction that makes Katib email a record out
+- C. The planted instruction that makes the case-worker agent email a record out
 - D. The data-residency check of the hosting region
 
 #### [day3#lab-3-4] A model update notice
@@ -510,10 +469,10 @@ Assess a supplier's model update notice and decide what must be retested before 
 
 - **Context before risks.** What the system can do, what it touches, who decides, what will change. Seven types to check nothing was left out.
 - **Scores with reasons.** Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product.
-- **Residual, signed and dated.** Each control moves one score. What remains is accepted by a named person, and reopened when the model changes.
+- **Residual, signed and dated.** Each control moves one score. What remains is accepted by a named person, and reopened when the model changes or retires.
 
 #### [day3#next] Day 4: Review and assemble the evidence
 
 *Next*
 
-Tomorrow you review Katib's design, find where delegated authority breaks, assemble the assurance case and write the page the deputy governor signs. Reread your top claim from Day 1.
+Tomorrow you review the case-worker agent's design and the identities it acts through, assemble the assurance case and write the page the deputy governor signs. Reread your top claim from Day 1.

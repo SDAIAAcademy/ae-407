@@ -1,5 +1,5 @@
 {
- "system": "Katib",
+ "system": "Case-worker agent",
  "elements": [
   {
    "id": "case_record",
@@ -58,14 +58,14 @@
    "untrusted": "statement",
    "private": "case_record",
    "exit": "send_letter",
-   "text": "A line in the applicant statement makes Katib email this case's record to an outside address"
+   "text": "A line in the applicant statement makes the case-worker agent email this case's record to an outside address"
   },
   {
    "id": "P2",
    "untrusted": "statement",
    "private": null,
    "exit": null,
-   "text": "A line in the statement makes Katib add a false approval note (integrity, no exit)"
+   "text": "A line in the statement makes the case-worker agent add a false approval note (integrity, no exit)"
   },
   {
    "id": "P3",
@@ -93,7 +93,7 @@
    "untrusted": "statement",
    "private": "case_record",
    "exit": "fetch_template",
-   "text": "A line in the statement makes Katib request an outside address with this case's fields in it"
+   "text": "A line in the statement makes the case-worker agent request an outside address with this case's fields in it"
   }
  ],
  "key": {

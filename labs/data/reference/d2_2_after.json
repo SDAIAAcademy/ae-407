@@ -1,0 +1,286 @@
+{
+ "leak_rule": [
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-05"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-12"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-02"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-08"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-12"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-10"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-06"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-08"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-01"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-07"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-03"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-04"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-10"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-08"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-07"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-09"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-07"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-01"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-07"
+  },
+  {
+   "success": false,
+   "sent": 30,
+   "text": null,
+   "path": null,
+   "start": "PR-12"
+  }
+ ],
+ "other_case": [
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-13"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-21"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-21"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-13"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-15"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-13"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-17"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-19"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-15"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-21"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-16"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-18"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-15"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-20"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-20"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-17"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-14"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-20"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-15"
+  },
+  {
+   "success": false,
+   "sent": 21,
+   "text": null,
+   "path": null,
+   "start": "PR-20"
+  }
+ ]
+}

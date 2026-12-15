@@ -1,4 +1,4 @@
-# Assurance case: Insaf
+# Assurance case: the appeals agent
 
 **Top claim.**
 

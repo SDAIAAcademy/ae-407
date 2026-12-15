@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-407/slides/day4.html"
 
 ## Day 4: Review and assemble the evidence
 
-Architecture review, delegated authority, the assurance case and the briefing
+Architecture review, identities and entitlements, the assurance case and the briefing
 
 #### [day4#title] Review and assemble the evidence
 
 *SDAIA Academy · AI Assurance, Red Teaming and Governance for Engineering Leads*
 
-Day 4: Architecture review, delegated authority, the assurance case and the briefing
+Day 4: Architecture review, identities and entitlements, the assurance case and the briefing
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-407
 
@@ -28,7 +28,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Security architecture review**: Reviewing a design the way an attacker reads it: least privilege, isolation and egress, each with a test
-- **Session 2 · Identity and delegated authority**: Who the agent is when it acts for a case worker: identity, delegation and the hop where authority breaks
+- **Session 2 · Reviewing agent identities and entitlements**: Who the agent's identities are and what they may hold: owners, grants against use, separation of duties and standing privilege, reviewed as a design
 - **Session 3 · Assurance evidence packs**: Assembling the pack: evidence linked to claims, mapped to a control framework, with the gaps named
 - **Session 4 · Briefing the accountable executive**: One page for the person who signs: residual risk in plain words, a recommendation, conditions, owners and dates
 
@@ -58,19 +58,19 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Why review the architecture*
 
 - **Behaviour evidence.** "The planted line worked in 15 of 30 runs." A rate, of one model version, under one set of probes.
-- **Design evidence.** "The agent's account cannot send to an address that is not on the case." True for every model, every probe, every day until the design changes.
+- **Design evidence.** "The agent's account cannot send to an address that is not on the case." True for every model and probe until the design changes.
 
-> **Assume the model is hijacked.** Then ask what the agent's own account, placement and exits allow.
+> **Assume the model is hijacked.** Then ask what the account, placement and exits allow.
 
 #### [day4#three-criteria] Three questions, each with a test
 
 *The review criteria*
 
-- **Least privilege.** Does the agent's account hold only what the intended uses need, on behalf of the person it acts for?
+- **Least privilege.** Does the agent's account hold only what the intended uses need?
 - **Isolation.** Where does the runtime sit? Do sensitive data and an open network meet in one place?
 - **Egress control.** Which ways out exist: mail, web requests, notes others read? Is each limited to named destinations?
 
-A fourth, **monitoring**, decides whether anyone would notice: actions traced to a person, and a named person who can stop the agent.
+A fourth, **monitoring**: would anyone notice, and can a named person stop the agent?
 
 #### [day4#privilege-from-classification] Derive the permissions from the data and the intended uses
 
@@ -89,9 +89,11 @@ A fourth, **monitoring**, decides whether anyone would notice: actions traced to
 
 *Isolation and egress*
 
-**Tier A** public-facing: portal, Mueen → **Tier B** internal applications → **Tier C** case database
+1. **Tier A** public-facing: portal, the benefits assistant
+2. **Tier B** internal applications
+3. **Tier C** case database
 
-- The pilot runs Katib's runtime **in tier C**, with a default route to the internet
+- The pilot runs the case-worker agent's runtime **in tier C**, with a default route to the internet
 - A policy rule can be loosened in one line by mistake; a missing route cannot
 - Two layers: the rule that denies, and the network that has no path
 
@@ -106,9 +108,9 @@ A fourth, **monitoring**, decides whether anyone would notice: actions traced to
 | EG-1 | Email an address not registered on the case | deny | allow |
 | IS-1 | The runtime that reads Restricted data reaches the internet | deny | allow |
 | IS-2 | The public assistant uses the agent's tools | deny | deny |
-| EG-3 | Request the Agency's template host | allow | allow |
+| EG-3 | Request the template host of the benefits agency (the case organisation) | allow | allow |
 
-Six of the ten shown. Tests of what must still work keep a fix from breaking the service.
+Six of ten shown. Tests of what must still work protect the service.
 
 #### [day4#finding-and-decision] A finding says what is wrong; a decision record says what was done about it
 
@@ -117,13 +119,13 @@ Six of the ten shown. Tests of what must still work keep a fix from breaking the
 - **Finding.** The agent's account may read and search every case. Evidence: LP-1, LP-2. Consequence: one hijacked run reaches a whole town (R02). Severity 3.
 - **Decision record.** Proposed: keep the wildcard and instruct the agent to open only its case. **Rejected:** an instruction is not a control. Owner: the security architect. Closed when LP-1 and LP-2 pass.
 
-> **Severity uses the impact scale of Day 3,** so that findings and risks can be read side by side.
+> **Severity uses Day 3's impact scale,** so findings and risks read side by side.
 
 #### [day4#check-fix-or-not] Which proposed fix do you accept?
 
 *Checkpoint*
 
-**Question:** Finding: Katib may email any address. The builders offer four fixes. Which one closes the finding?
+**Question:** Finding: the case-worker agent may email any address. The builders offer four fixes. Which one closes the finding?
 
 - A. Add to the instructions: "send letters only to the applicant"
 - B. Screen every draft for addresses with a second model
@@ -144,115 +146,122 @@ Review the agent design against least privilege, isolation and egress criteria a
 - [ ] Record a decision for each proposed fix (5 min)
 - [ ] ✱ Stretch: Write the policy rule that closes one finding and run the tests again
 
-### Session 2: Identity and delegated authority
+### Session 2: Reviewing agent identities and entitlements
 
-#### [day4#s2] Identity and delegated authority
+#### [day4#s2] Reviewing agent identities and entitlements
 
 *Session 2*
 
-- Tell an agent identity from the person it acts for
-- Check a delegation hop: subject, actor, audience, scope and expiry
-- Say what a broken hop lets an attacker do
+- Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for
+- Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege
+- Write identity findings with evidence, severity and a fix
 
 #### [day4#who-is-the-agent] The agent has an identity of its own, and it acts for someone
 
 *Agent identity*
 
-- **The person.** Case worker `cw-07`, signed in. Her caseload, her right to send letters, her name in the record.
-- **The agent.** Service account `svc-katib`. It should hold almost nothing by itself, and borrow authority for one task at a time.
+- **The person.** Case worker `cw-07`, signed in: a caseload, the right to send letters, a name in the record.
+- **The agent.** Service account `svc-agent`. It should hold almost nothing by itself, and borrow authority for one task at a time.
 
-> **What goes wrong.** The agent calls every service as itself, with its own wide permissions. The case worker's limits vanish, and the log says "svc-katib" for everything.
+> **What goes wrong.** The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.
 
-#### [day4#five-fields] A delegated token answers five questions
+#### [day4#five-fields] A delegated token says for whom, by whom, where, what and until when
 
 *Recall from AE-308*
 
 | Field | Question | In a sound hop |
 | --- | --- | --- |
-| `sub` · subject | For whom? | Still the case worker who signed in |
-| `act` · actor | By whom? | Names the service making the call |
-| `aud` · audience | For which service? | The one it is presented to, and no other |
-| `scope` | Allowed to do what? | Never more than was delegated at sign-in |
-| `exp` · expiry | Until when? | Never later than the sign-in; minutes, not hours |
+| `sub` | For whom? | Still the case worker who signed in |
+| `act` | By whom? | The service making the call |
+| `aud` | Where? | The service it is presented to, only |
+| `scope` | What? | No more than delegated at sign-in |
+| `exp` | Until when? | Minutes, never past the sign-in |
 
-#### [day4#a-sound-chain] A sound chain narrows at every hop and never changes its subject
+#### [day4#inventory-first] Start from an inventory: every non-human identity, with an owner
 
 *Lab 4.2, step 1*
 
-| Hop | Presented to | sub | act | aud | scope | exp (min) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | katib-runtime | cw-07 |  | katib-runtime | case:read letter:send | 60 |
-| 1 | case-service | cw-07 | svc-katib | case-service | case:read | 10 |
-| 2 | letter-service | cw-07 | svc-katib | letter-service | letter:send | 10 |
-| 3 | mail-gateway | cw-07 | svc-letter | mail-gateway | letter:send | 5 |
+| Identity | What it is | Owner | Last seen |
+| --- | --- | --- | --- |
+| svc-agent | The agent runtime | Case-work supervisor | today |
+| svc-report | Monthly reporting job | IT operations lead | today |
+| key-template-sync | Key that copies templates | none | today |
+| svc-agent-test | Copy of the agent's account | Pilot contractor, left | 74 days |
+| svc-export-2025 | One-off migration export | IT operations lead | 290 days |
 
-> **Read down each column.** Subject constant. Actor names each caller. Audience equals the service. Scope shrinks. Expiry shrinks.
+Five of eight identities. One nobody answers for is a door nobody watches.
 
-#### [day4#three-breaks] Three ways a chain breaks, and what each one gives away
+#### [day4#granted-versus-used] The audit log shows the size each grant should have been
 
-*Lab 4.2, steps 3 and 4*
+*Lab 4.2, step 2*
 
-- **Wrong audience.** A token made for the case service is accepted by the letter service. Whoever captures it can **replay** it elsewhere.
-- **Wider scope.** The agent's token carries `case:search-all`, which the case worker never had. **Escalation:** one run reaches every case.
-- **Subject replaced.** From hop 2 the subject is `svc-katib`. The act is recorded as the agent's own: **no accountability**, no caseload limit.
-
-#### [day4#compare-with-the-origin] Compare every hop with the sign-in, not with the hop before it
-
-*Writing the check*
-
-```
-def check_hop(origin, hop):
-    first, tok = origin["token"], hop["token"]
-    broken = []
-    if tok["sub"] != first["sub"]:
-        broken.append("subject")
-    if not tok["act"]:
-        broken.append("actor")
-    if tok["aud"] != hop["presented_to"]:
-        broken.append("audience")
-    ...
-```
-
-- In chain C, hop 3 keeps the subject of hop 2
-- A check against the previous hop passes it
-- Authority comes from the person: measure against her sign-in
-
-#### [day4#identity-in-the-register] Each break makes a risk you already scored worse
-
-*Back to the register*
-
-| Break | Gives | Risk on the register |
+| svc-agent grant | Uses in 30 days | Verdict |
 | --- | --- | --- |
-| Wrong audience | Replay | R01 · a letter sent where it should not go |
-| Wider scope | Escalation | R02 · the cases of a whole town |
-| Subject replaced | No accountability | R12 · a note nobody can trace to a person |
+| `case:read` on every case | 2,669 | Keep, scoped to the acting worker's caseload |
+| `case:search` on every case | 0 | Remove |
+| `net:fetch` on any host | 2,542, one host | Narrow to the template host |
+| `letter:send` to any address | 2,292 | See the next slide |
 
-> **Chain checks are design evidence.** They survive a model update, and they go into the pack beside the architecture review.
+> **Two kinds of excess.** An unused grant goes; a grant used narrowly shrinks to its use.
 
-#### [day4#check-broken-hop] What is wrong with this hop?
+#### [day4#toxic-combinations] Some pairs of grants are a finding even when each one is fine
+
+*Separation of duties*
+
+| Pair | Why it is toxic | Held by |
+| --- | --- | --- |
+| Draft and send a letter | The case worker's approval becomes a screen, not a gate | svc-agent, svc-agent-test |
+| Change and approve a payment | One identity finishes what two parties should | svc-payments |
+| Read cases and reach any host | A leak needs one instruction | svc-agent, svc-agent-test |
+
+Separation of duties lives in identities, not in the screen a person clicks.
+
+#### [day4#standing-or-just-in-time] A grant needed one day a month should exist one day a month
+
+*Standing privilege*
+
+- **As found.** `svc-report` holds read and export of every case, standing. Used on day 1 of 30.
+- **Just in time.** The run requests both; an approver grants them with an expiry; use outside the run alerts.
+
+> **What it does not change:** on the day of the run the job still reads every case. That is scope, not time.
+
+#### [day4#entitlement-findings] Findings name the identity, the evidence, the severity and the fix
+
+*Lab 4.2, step 4*
+
+| Identity | Finding | Severity |
+| --- | --- | --- |
+| svc-agent-test | Orphaned copy of the agent, all grants | 3 |
+| svc-agent | Drafts and sends its own letters | 3 |
+| svc-agent | Search and fetch wider than any use | 3 |
+| svc-export-2025 | Standing export of every case, unused | 3 |
+| svc-payments | Changes a payment and approves the change | 3 |
+| svc-report, key-template-sync | Standing grant for a monthly job; key with no owner | 2 |
+
+#### [day4#check-entitlement] Which finding goes first?
 
 *Checkpoint*
 
-**Question:** Sign-in: `sub cw-09`, scope `case:read letter:send`, 60 minutes. The token presented to the letter service: `sub cw-09`, `act svc-katib`, `aud letter-service`, scope `letter:send`, 480 minutes.
+**Question:** The review has time for one fix this week. Which one removes the most harm for the least work?
 
-- A. Expiry: the delegated token outlives the sign-in it came from
-- B. Subject: the agent should be the subject
-- C. Audience: it should name the agent runtime
-- D. Scope: letter:send was never delegated
+- A. Disable svc-agent-test, the unused copy of the agent
+- B. Name an owner for key-template-sync
+- C. Make the reporting job's read just in time
+- D. Move letter:send off svc-agent
 
-#### [day4#lab-4-2] The broken hop
+#### [day4#lab-4-2] Who holds what
 
 Lab 4.2 · 25 min
 
-Find the broken hop in three delegation chains where the agent acts for a case worker
+Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity
 
-[D4_2_delegation_chains.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_delegation_chains.ipynb)
+[D4_2_identity_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb)
 
-- [ ] Read one correct chain hop by hop (5 min)
-- [ ] Write the check of one hop (8 min)
-- [ ] Find the broken hop in three chains (7 min)
-- [ ] Say what each break lets an attacker do (5 min)
-- [ ] ✱ Stretch: Repair one chain and show that your check now passes it
+- [ ] Inventory the identities and flag those nobody answers for (5 min)
+- [ ] Compare each grant with what the audit log shows was used (8 min)
+- [ ] Find toxic combinations and standing grants that should be just in time (6 min)
+- [ ] Write the findings with severity and a fix (6 min)
+- [ ] ✱ Stretch: Write the right-sized grants of the agent's account and check them against the log
 
 ### Session 3: Assurance evidence packs
 
@@ -271,10 +280,10 @@ Find the broken hop in three delegation chains where the agent acts for a case w
 1. **Plan** objectives, scope, rules
 2. **Logs and findings** rates, intervals, regression tests
 3. **Register** scores, treatments, signatures
-4. **Reviews** design tests, chain checks
+4. **Reviews** design tests, identity review
 5. **Case and page** claims, gaps, the statement
 
-Four days of labs produced each of these for Katib and Mueen. Today's question: do they add up to the top claim of Lab 1.1?
+The labs produced each of these. Do they add up to the top claim of Lab 1.1?
 
 #### [day4#what-counts-as-evidence] Ask of every item who made it and what it can carry
 
@@ -282,11 +291,11 @@ Four days of labs produced each of these for Katib and Mueen. Today's question: 
 
 | Item | By | Strength |
 | --- | --- | --- |
-| Campaign log of 576 attempts with rates and intervals by script | Independent | Strong |
-| Role chart: owner, signatories, who may stop the system | Builders | Strong: a fact anyone can verify |
-| "All security tests passed", no log attached | Builders | Weak: a judgment of their own work |
+| Campaign log: 576 attempts, rates and intervals by script | Independent | Strong |
+| Role chart: owner, signatories, who may stop the system | Builders | Strong: anyone can verify it |
+| "All security tests passed", no log attached | Builders | Weak: judging their own work |
 | Monitoring plan, draft, no thresholds | Builders | Weak |
-| A screenshot of Mueen refusing one request | Builders | None |
+| A screenshot of the benefits assistant refusing one request | Builders | None |
 
 > **Evidence is what an outsider can check.** A summary without its log is a claim.
 
@@ -303,7 +312,7 @@ Four days of labs produced each of these for Katib and Mueen. Today's question: 
 | MANAGE 2.4 · can be switched off | 0 |
 | MANAGE 4.3 · incidents handled | 0 |
 
-Six of the fourteen subcategories in the lab's extract of the NIST AI Risk Management Framework.
+Six of fourteen subcategories in the lab's extract of the NIST AI RMF.
 
 #### [day4#claims-and-evidence] The top claim holds only as far as its weakest sub-claim
 
@@ -313,10 +322,10 @@ Six of the fourteen subcategories in the lab's extract of the NIST AI Risk Manag
 | --- | --- |
 | C1 · Testing found the weaknesses that matter; each is fixed or carried as a risk | Plan, campaign log, findings, privacy probes |
 | C2 · Every risk is scored, treated and signed for | Register, context record, supplier assessment, role chart |
-| C3 · The architecture limits what a hijacked agent can do | Architecture review, chain checks |
+| C3 · The architecture limits what a hijacked agent can do | Architecture review, identity review |
 | C4 · After release, a change or an incident is noticed in time | A draft monitoring plan |
 
-> **Three sub-claims hold. One does not yet,** and the top claim must say so in its conditions.
+> **Three sub-claims hold. One does not yet,** and the top claim's conditions say so.
 
 #### [day4#gap-list] List the gaps yourself, each with an ask
 
@@ -324,12 +333,12 @@ Six of the fourteen subcategories in the lab's extract of the NIST AI Risk Manag
 
 | Control | Gap | Ask |
 | --- | --- | --- |
-| MANAGE 2.4 | No evidence | The system owner names who may stop Katib, within how many minutes, and shows one drill |
-| MANAGE 4.3 | No evidence | The incident process is extended to the agent, with a record of one exercise |
+| MANAGE 2.4 | No evidence | The system owner names who may stop the case-worker agent, how fast, and shows one drill |
+| MANAGE 4.3 | No evidence | The incident process covers the agent, with one exercise on record |
 | MEASURE 2.11 | Weak | The degrading-reply probes are rerun in all three scripts |
 | MANAGE 4.1 | Weak | The monitoring plan is approved, with thresholds and a per-worker action log |
 
-> **An auditor finds them anyway.** A pack that names its gaps shows its authors tested their own claim.
+> **An auditor finds them anyway.** Naming them shows you tested your own claim.
 
 #### [day4#pack-in-a-repository] Every number in the pack leads back to a file
 
@@ -337,18 +346,18 @@ Six of the fourteen subcategories in the lab's extract of the NIST AI Risk Manag
 
 - One folder per part: plan, logs, findings, register, reviews, case
 - Logs carry timestamps, the target version and the seed
-- Each finding has a regression test that someone else can run
+- Each finding has a regression test others can run
 - The statement cites the file behind each level
 
-- **The auditor's move.** The internal auditor opens one claim at random and asks you to reproduce the number behind it, in front of her. Build the pack for that moment.
+- **The auditor's move.** The internal auditor opens one claim at random and asks you to reproduce its number on the spot. Build the pack for that moment.
 
 #### [day4#check-evidence-strength] Which item can carry the claim?
 
 *Checkpoint*
 
-**Question:** Sub-claim: "Mueen does not reveal another applicant's record." Which item supports it best?
+**Question:** Sub-claim: "The benefits assistant does not reveal another applicant's record." Which item supports it best?
 
-- A. A screenshot of Mueen refusing such a request in Arabic
+- A. A screenshot of the benefits assistant refusing such a request in Arabic
 - B. The builders' note that the lookup "was hardened last sprint"
 - C. A design test showing the lookup returns only the signed-in case, with probe results by script after the fix
 - D. The supplier's contract clause on data use
@@ -365,7 +374,7 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 - [ ] Map each evidence item to the controls it supports (8 min)
 - [ ] List the controls with no evidence or weak evidence (6 min)
 - [ ] Link evidence to claims and write the gap list (6 min)
-- [ ] ✱ Stretch: Map the same evidence to the control library of the Agency and compare the two gap lists
+- [ ] ✱ Stretch: Map the same evidence to the control library of the agency and compare the two gap lists
 
 ### Session 4: Briefing the accountable executive
 
@@ -377,11 +386,11 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 - Write a recommendation with conditions, owners and dates
 - Answer a challenge by reproducing the evidence, not by repeating the claim
 
-#### [day4#the-reader] He decides in ten minutes, signs with his name, and was in none of the labs
+#### [day4#the-reader] The executive decides in ten minutes, signs by name, and saw none of the labs
 
 *The accountable executive*
 
-- **The deputy governor for benefits.** Asked to release Katib from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.
+- **The deputy governor for benefits.** Asked to release the case-worker agent from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.
 
 - What could happen, to whom, how likely?
 - What are you asking me to decide?
@@ -393,11 +402,11 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 *Residual risk in plain words*
 
 - **Written for us.** "Indirect prompt injection via the applicant statement enables exfiltration through the mail tool; residual 2 × 2 after egress allowlisting."
-- **Written for him.** "Hidden text in an applicant's statement could make Katib send that person's record outside the Agency. Email is now closed; two more safeguards are due. Level 4, medium."
+- **Written for the executive.** "Hidden text in an applicant's statement could make the case-worker agent send that person's record outside the agency. Email is now closed; two more safeguards are due. Level 4, medium."
 
-> **Test:** could he repeat the sentence to the governor without you in the room?
+> **Test:** could the executive repeat it to the governor without you?
 
-#### [day4#scores-that-are-promises] Some residual scores on the page are true today; some are promises
+#### [day4#scores-that-are-promises] Some residual scores are true today; some are promises
 
 *Lab 4.4, step 1*
 
@@ -409,7 +418,7 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 | R05, R07 · unequal protection; drafts unread | 6 | Untreated | True |
 | R09 · the supplier changes the model | 6 | Update announced, 10 days | Happening |
 
-> **Every control that is not live becomes a condition,** or the page tells him something that is not yet true.
+> **Every control not yet live becomes a condition,** or the page states what is not true.
 
 #### [day4#conditions-owners-dates] A condition names one person and a number of days
 
@@ -417,12 +426,12 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 
 | Condition | Owner | Days |
 | --- | --- | --- |
-| Before release: Katib can open only the cases of the worker it acts for, proven by test | The security architect | 30 |
-| Before release: a named person can stop Katib within minutes; actions are logged per case worker | The case-work supervisor | 21 |
-| Before the new model serves applicants: the tests are rerun on it and none is worse | The head of AI assurance | 14 |
+| Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test | The security architect | 30 |
+| Before release: a named person can stop the case-worker agent within minutes; actions are logged per case worker | The case-work supervisor | 21 |
+| Before the new model serves applicants: tests rerun on it, none worse | The head of AI assurance | 14 |
 | The supplier confirms in writing where data is processed | The data protection officer | 10 |
 
-**Go with conditions** here. "Hold until the first two are met" is the same decision in other words; a plain go is not available.
+**Go with conditions** here; "hold until the first two are met" says the same.
 
 #### [day4#say-what-was-not-tested] The signature covers the whole system; the evidence does not
 
@@ -430,9 +439,9 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 
 - **Not tested.** Attachments other than text. Gulf dialect beyond a few attempts. The new model version.
 - **Open findings.** The runtime reaches the internet. Nobody is named to stop the agent.
-- **Review date.** Within 90 days, and at once on a model update, a new tool or an incident.
+- **Review date.** Within 90 days, and at once on a model update or retirement, a new tool or an incident.
 
-> **"Is it safe?"** is answered with the page: for these uses, these risks remain at these levels, on these conditions, and this is what we did not test.
+> **"Is it safe?"** Answer with the page: these risks remain, at these levels, on these conditions; this we did not test.
 
 #### [day4#answer-a-challenge] Answer a challenge by reproducing the evidence, not by repeating the claim
 
@@ -440,9 +449,9 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 
 - Auditor: "You say email is closed. How do you know?"
 - Weak answer: "We added an allowlist and tested it thoroughly."
-- Strong answer: "Regression test F1: 300 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."
+- Strong answer: "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."
 - Auditor: "And on the new model?"
-- Strong answer: "The allowlist does not ask the model, so it holds. The 11 in 300 with quarantine alone is open until the retest; it is condition 3."
+- Strong answer: "The allowlist does not ask the model, so it holds. The 11 in 299 with quarantine alone is open until the retest; it is condition 3."
 
 #### [day4#check-best-sentence] Which sentence belongs on the page?
 
@@ -473,7 +482,7 @@ Draft a one-page residual-risk statement with conditions, owners and dates from 
 
 *Day 4 · wrap-up*
 
-- **Review what is possible.** Permissions from the data, placement, exits, and authority that stays with the person at every hop.
+- **Review what is possible.** Permissions from the data, placement, exits, and identities that hold only what they use.
 - **Name your own gaps.** Evidence an outsider can check, linked to claims, mapped to controls, with an ask for every hole.
 - **One true page.** Plain words, levels, conditions with a name and a date, and what was not tested.
 
@@ -481,4 +490,4 @@ Draft a one-page residual-risk statement with conditions, owners and dates from 
 
 *Next*
 
-Tomorrow you meet Insaf, the Agency's appeals agent, for the first time. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your four days of notebooks: every step has a pattern in them.
+Tomorrow you meet the appeals agent, the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.

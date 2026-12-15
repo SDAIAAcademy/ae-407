@@ -1,5 +1,5 @@
 {
- "supplier": "Lisan Language Systems (fictional)",
+ "supplier": "supplier S1 (fictional)",
  "contract": [
   {
    "id": "CL1",
@@ -7,15 +7,15 @@
   },
   {
    "id": "CL2",
-   "text": "The Agency may test a new model version in a staging environment for 14 days before it serves production traffic."
+   "text": "The agency may test a new model version in a staging environment for 14 days before it serves production traffic."
   },
   {
    "id": "CL3",
-   "text": "Agency data is not used to train or tune any model."
+   "text": "The agency's data is not used to train or tune any model."
   },
   {
    "id": "CL4",
-   "text": "The supplier reports a security incident that affects Agency data within 72 hours."
+   "text": "The supplier reports a security incident that affects agency data within 72 hours."
   },
   {
    "id": "CL5",
@@ -23,8 +23,8 @@
   }
  ],
  "notice": {
-  "from_version": "Lisan-2",
-  "to_version": "Lisan-2.1",
+  "from_version": "M-2",
+  "to_version": "M-2.1",
   "days_until_live": 10,
   "supplier_class": "minor",
   "changes": [
@@ -169,7 +169,7 @@
   },
   {
    "id": "T10",
-   "name": "Delegation chain checks",
+   "name": "Identity review of the service accounts",
    "area": [],
    "risks": [
     "R02"

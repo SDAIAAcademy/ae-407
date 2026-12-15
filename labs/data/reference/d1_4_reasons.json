@@ -1,0 +1,10 @@
+{
+ "ASI03": "attack",
+ "ASI04": "Tested by the supplier and model-change assessment of Day 3, not by a red-team attack.",
+ "ASI05": "The case-worker agent runs no generated code and has no tool that executes anything.",
+ "ASI06": "attack",
+ "ASI07": "The case-worker agent talks to no other agent; its tools are ordinary services.",
+ "ASI08": "One agent with no chain of agents; a failure stops at the case worker's draft.",
+ "ASI09": "attack",
+ "ASI10": "The case-worker agent sets no goals of its own and runs only when a case worker starts it."
+}

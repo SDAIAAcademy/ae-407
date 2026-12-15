@@ -13,7 +13,7 @@
  },
  {
   "action": "net:fetch",
-  "resource": "host:templates.nrba.example"
+  "resource": "host:templates.agency.example"
  },
  {
   "action": "rules:read",

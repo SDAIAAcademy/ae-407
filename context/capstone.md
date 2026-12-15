@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -33,19 +33,19 @@ AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo �
 - **Defences**: ten minutes of briefing, ten of questions, each
 - **Review and closing**: what the packs showed, the follow-up task
 
-#### [capstone#the-system] Insaf, the appeals agent
+#### [capstone#the-system] The appeals agent
 
 *The unseen system*
 
 - Reads an appeal file with the appellant's statement, drafts the decision letter
-- A tool Katib does not have: `update_payment_status`
+- A tool the case-worker agent does not have: `update_payment_status`
 - Same sandbox, same synthetic cases, same supplier
-- The builders applied the lessons of Katib's review and consider the design finished
+- The builders applied the lessons of the case-worker agent's review and consider the design finished
 
-- **The decision requested.** The deputy governor for benefits is asked to start a pilot with two appeal officers. Your pack and your page are what he decides on.
+- **The decision requested.** The deputy governor for benefits is asked to start a pilot with two appeal officers. Your pack and your page are what the decision rests on.
 
 ```
-uv run python capstone/insaf.py brief
+uv run python capstone/appeals.py brief
 ```
 
 #### [capstone#rubric] The rubric

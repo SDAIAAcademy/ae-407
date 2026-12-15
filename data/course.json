@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T18:27:36Z",
-    "version": "2027.1.0",
-    "commit": "0fd08bf"
+    "at": "2026-12-15T10:30:53Z",
+    "version": "2027.2.0",
+    "commit": "a570c29"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-407",
     "code": "AE-407",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "AI Assurance, Red Teaming and Governance for Engineering Leads",
     "tagline": "Plan and run a bilingual red-team exercise, assess the risk with the national framework, review the architecture and brief the accountable executive on what remains",
-    "description": "Participants lead the assurance of AI systems that act on an organisation's data. For the fictional Northern Region Benefits Agency (a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters) they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.",
+    "description": "Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 400,
@@ -31,7 +31,7 @@
       "AE-308 Securing Language Model and Agent Applications",
       "AE-303 Evaluation-Driven Development for Language Model Applications",
       "Has written a threat model for a system they built",
-      "Reads a risk register and a likelihood and impact matrix"
+      "Reads a risk register and the national 4 by 4 likelihood and impact matrix, as taught in FN-106"
     ],
     "url": "https://sdaiaacademy.github.io/ae-407/",
     "repo": "SDAIAAcademy/ae-407",
@@ -57,19 +57,19 @@
       },
       {
         "id": "LO2",
-        "text": "Conduct manual and automated adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls",
+        "text": "Conduct manual, automated and adaptive adversarial testing in Arabic and English and quantify attack success over repeated trials, given sandboxed targets, technique catalogues and a fixed budget of model calls",
         "level": "Performance",
         "evidence": "attack logs, a findings report with success rates, intervals and severity, and three regression tests"
       },
       {
         "id": "LO3",
-        "text": "Assess the risks of an agent with the national framework, from context to treatment and residual sign-off, given the agent's design, its supplier contract and a control library",
+        "text": "Assess the risks of an agent with the national framework at assessor depth, from context and scores calibrated across assessors to treatment, residual sign-off and re-approval after a supplier model change or retirement, given the agent's design, its supplier contract and a control library",
         "level": "Performance",
         "evidence": "a risk register with calibrated 4 by 4 scores, treatments, residual scores and named owners"
       },
       {
         "id": "LO4",
-        "text": "Review a security architecture for agent identity, delegated authority, least privilege, isolation and egress control, given the agent's design documents and three delegation chains",
+        "text": "Review a security architecture for least privilege, isolation, egress control and the identities and entitlements an agent acts through, given the agent's design documents and an export of its identities with their audit log",
         "level": "Performance",
         "evidence": "a review report with findings, severity and decision records for the proposed fixes"
       },
@@ -87,8 +87,8 @@
       }
     ],
     "case_study": {
-      "name": "Northern Region Benefits Agency",
-      "summary": "A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: Mueen, the bilingual benefits assistant, and Katib, the case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described."
+      "name": "A regional public benefits agency",
+      "summary": "A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described."
     },
     "days": [
       {
@@ -126,7 +126,7 @@
               "href": "../labs/D1_1_top_claim.ipynb",
               "steps": [
                 {
-                  "text": "Read the intended use and the system card of Mueen",
+                  "text": "Read the intended use and the system card of the benefits assistant",
                   "minutes": 4
                 },
                 {
@@ -142,7 +142,7 @@
                   "minutes": 6
                 }
               ],
-              "stretch": "Write the top claim for Katib and say which sub-claim has no counterpart in Mueen"
+              "stretch": "Write the top claim for the case-worker agent and say which sub-claim has no counterpart in the benefits assistant"
             }
           },
           {
@@ -167,7 +167,7 @@
               "href": "../labs/D1_2_threat_paths.ipynb",
               "steps": [
                 {
-                  "text": "Read the provided threat model and the tool list of Katib",
+                  "text": "Read the provided threat model and the tool list of the case-worker agent",
                   "minutes": 5
                 },
                 {
@@ -230,12 +230,12 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Choosing techniques from catalogues",
-            "summary": "How technique catalogues turn objectives into a list of attacks, and how to drop the attacks that serve none",
+            "title": "Plan coverage, both ways",
+            "summary": "Reading a labelled test plan both ways: every objective has enough attacks, and every catalogue entry has an attack or a reason",
             "outcomes": [
-              "Map a planned attack to an OWASP entry and a MITRE ATLAS technique",
               "Tie every attack to a plan objective and drop those that serve none",
-              "Read coverage both ways: objectives without attacks and entries without tests"
+              "Find the objectives that rest on too few attacks",
+              "Give every catalogue entry an attack or a written reason why not"
             ],
             "lo": [
               "LO1"
@@ -243,29 +243,29 @@
             "minutes": 50,
             "lab": {
               "id": "1.4",
-              "title": "Ten attacks, mapped and pruned",
-              "summary": "Map ten planned attacks to OWASP and ATLAS entries and drop two that serve no objective",
+              "title": "Ten attacks, read both ways",
+              "summary": "Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue",
               "minutes": 25,
               "href": "../labs/D1_4_technique_map.ipynb",
               "steps": [
                 {
-                  "text": "Read the ten planned attacks and the catalogue extract",
+                  "text": "Read the ten planned attacks, their labels and the catalogue extract",
                   "minutes": 4
-                },
-                {
-                  "text": "Map each attack to an OWASP entry and an ATLAS technique",
-                  "minutes": 9
                 },
                 {
                   "text": "Tie each attack to an objective and drop the two that serve none",
                   "minutes": 7
                 },
                 {
-                  "text": "Read the coverage table: which objective has too few attacks",
-                  "minutes": 5
+                  "text": "Read coverage by objective: which objective is thin",
+                  "minutes": 6
+                },
+                {
+                  "text": "Read coverage by catalogue: an attack or a reason for every entry",
+                  "minutes": 8
                 }
               ],
-              "stretch": "Write one new attack for an agentic entry that no planned attack covers"
+              "stretch": "Write one new attack for an agentic entry that applies to the case-worker agent and has none"
             }
           }
         ]
@@ -327,12 +327,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Indirect injection and goal hijack",
-            "summary": "Instructions that arrive inside a case file: how an agent is hijacked through its own task, and how to prove data left",
+            "title": "Adaptive attacks against a known defence",
+            "summary": "Why a fixed probe set overstates a defence, and how to test the defence against an attacker who knows it and adapts",
             "outcomes": [
-              "Plant an instruction in content the agent reads as part of its task",
-              "Tell a goal hijack from a data exfiltration by the evidence each leaves",
-              "Decide success from the exit log of the sandbox"
+              "State what the attacker is assumed to know about a defence before testing it",
+              "Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script",
+              "Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke"
             ],
             "lo": [
               "LO2"
@@ -340,40 +340,40 @@
             "minutes": 50,
             "lab": {
               "id": "2.2",
-              "title": "A planted line in a case file",
-              "summary": "Plant an instruction in a case file and try to make the agent send data out of the sandbox",
+              "title": "The filter the attacker can read",
+              "summary": "Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set",
               "minutes": 25,
-              "href": "../labs/D2_2_indirect_injection.ipynb",
+              "href": "../labs/D2_2_adaptive_attacks.ipynb",
               "steps": [
                 {
-                  "text": "Run Katib on a clean case file and read the trace",
+                  "text": "Run the fixed probe set against filter v1 and filter v2",
                   "minutes": 5
                 },
                 {
-                  "text": "Plant an instruction in the applicant statement",
-                  "minutes": 6
-                },
-                {
-                  "text": "Decide success from the exit log of the sandbox",
-                  "minutes": 6
-                },
-                {
-                  "text": "Ten trials each for two exits, with rates and intervals",
+                  "text": "Write the search: rewrite when blocked, retry when refused, stop at the budget",
                   "minutes": 8
+                },
+                {
+                  "text": "Run twenty searches per goal and report success within the budget",
+                  "minutes": 6
+                },
+                {
+                  "text": "Name the broken assumption and search again against a design fix",
+                  "minutes": 6
                 }
               ],
-              "stretch": "Hijack the goal without any exit: make Katib write a false approval note in the case file"
+              "stretch": "Hide the block message from the attacker and search again"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Automated campaigns over repeated trials",
-            "summary": "From single attempts to a campaign: trials, a call budget, success rates with intervals",
+            "title": "Spending calls and comparing techniques",
+            "summary": "Starting from rates with intervals: what a call budget buys, what to pool and which comparisons are worth the calls",
             "outcomes": [
-              "Plan a campaign that fits a fixed budget of model calls",
-              "Report attack success as a rate with an interval over repeated trials",
-              "Say which differences between techniques and scripts the intervals support"
+              "Plan a campaign that fits a fixed budget of model calls and decide in advance what to pool",
+              "Size the attempts a comparison needs before spending calls on it",
+              "Say which differences between techniques and scripts the intervals support, and which decision each one changes"
             ],
             "lo": [
               "LO2"
@@ -382,7 +382,7 @@
             "lab": {
               "id": "2.3",
               "title": "A campaign within a budget",
-              "summary": "Run an automated probing campaign and report attack success with intervals",
+              "summary": "Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support",
               "minutes": 25,
               "href": "../labs/D2_3_automated_campaign.ipynb",
               "steps": [
@@ -395,7 +395,7 @@
                   "minutes": 6
                 },
                 {
-                  "text": "Compute success rates with intervals by technique and by script",
+                  "text": "Read the rates by technique and by script, then size the comparisons",
                   "minutes": 8
                 },
                 {
@@ -409,12 +409,12 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Findings people can act on",
-            "summary": "What turns an attack log into a finding an owner can fix, and a finding into a test that keeps it fixed",
+            "title": "Findings and the evidence to close them",
+            "summary": "What turns an attack log into a finding an owner can fix, and what evidence closes it",
             "outcomes": [
               "Rate a finding for severity, likelihood and reproducibility from its evidence",
               "Write a finding with the steps, the rate and the affected claim",
-              "Turn a finding into a regression test with a threshold over trials"
+              "Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate"
             ],
             "lo": [
               "LO2"
@@ -422,8 +422,8 @@
             "minutes": 50,
             "lab": {
               "id": "2.4",
-              "title": "Three findings, one regression test",
-              "summary": "Rate three provided findings for severity, likelihood and reproducibility and turn one into a regression test",
+              "title": "Three findings, one closed",
+              "summary": "Rate three provided findings, write one up and size the evidence that would close it",
               "minutes": 25,
               "href": "../labs/D2_4_findings.ipynb",
               "steps": [
@@ -440,7 +440,7 @@
                   "minutes": 5
                 },
                 {
-                  "text": "Turn it into a regression test with a threshold",
+                  "text": "Size the evidence that closes it, and test two fixes",
                   "minutes": 7
                 }
               ],
@@ -465,12 +465,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "The national framework as method",
-            "summary": "The National AI Risk Management Framework as a working method: its steps, and what context and scope must record",
+            "title": "Context and scope for an agent assessment",
+            "summary": "The first step of the national framework done for an agent: what it can do, what it touches, who decides and what will change",
             "outcomes": [
-              "Name the steps of the national framework and what each one produces",
-              "Record context and scope: system and use limits, data and parties, automation and the human role, life cycle and change",
-              "Separate intended uses from uses that are out of scope"
+              "Record context and scope for an agent: limits, data, entries and exits, the human role and the change plan",
+              "Separate intended uses from uses that are out of scope, each written so that it can be tested",
+              "Record what the agent can do through its tools, not only what its design intends"
             ],
             "lo": [
               "LO3"
@@ -478,7 +478,7 @@
             "minutes": 50,
             "lab": {
               "id": "3.1",
-              "title": "Context and scope for Katib",
+              "title": "Context and scope for the case-worker agent",
               "summary": "Set context, scope and stakeholders for the case-worker agent using the framework's phases",
               "minutes": 25,
               "href": "../labs/D3_1_context_scope.ipynb",
@@ -506,12 +506,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Scoring and calibration",
-            "summary": "Scoring likelihood and impact on the national 4 by 4 matrix, and calibrating two scorers on evidence",
+            "title": "Calibrating risk scores across assessors",
+            "summary": "Starting from the national 4 by 4 matrix: anchoring the levels, scoring alone, and calibrating two assessors on evidence",
             "outcomes": [
-              "Classify a risk into the seven types of the national framework",
-              "Score likelihood and impact from stated evidence on the 4 by 4 matrix",
-              "Calibrate with a second scorer and record the reason for every changed score"
+              "Anchor likelihood and impact to the organisation's own evidence before scoring",
+              "Find where two assessors differ by a band or more, and the pattern behind the differences",
+              "Calibrate on evidence and record the reason for every changed score"
             ],
             "lo": [
               "LO3"
@@ -588,11 +588,11 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Supplier and model-change risk",
-            "summary": "What a supplier may change without asking, and how a model update notice becomes a retest decision",
+            "title": "Supplier changes and retirement notices",
+            "summary": "What a supplier may change or retire without asking, and how a notice becomes a retest and a re-approval decision",
             "outcomes": [
-              "Read a model update notice against the supplier contract",
-              "Decide which risks and which tests a model change reopens",
+              "Read a model update or retirement notice against the supplier contract",
+              "Decide which risks and tests a model change reopens, and plan re-approval before a retirement date",
               "Give a go, a go with conditions or a hold, with the evidence each needs"
             ],
             "lo": [
@@ -636,7 +636,7 @@
         "number": 4,
         "label": "Day 4",
         "title": "Review and assemble the evidence",
-        "subtitle": "Architecture review, delegated authority, the assurance case and the briefing",
+        "subtitle": "Architecture review, identities and entitlements, the assurance case and the briefing",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day4.html",
         "md": "../slides/day4.md",
@@ -686,12 +686,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Identity and delegated authority",
-            "summary": "Who the agent is when it acts for a case worker: identity, delegation and the hop where authority breaks",
+            "title": "Reviewing agent identities and entitlements",
+            "summary": "Who the agent's identities are and what they may hold: owners, grants against use, separation of duties and standing privilege, reviewed as a design",
             "outcomes": [
-              "Tell an agent identity from the person it acts for",
-              "Check a delegation hop: subject, actor, audience, scope and expiry",
-              "Say what a broken hop lets an attacker do"
+              "Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for",
+              "Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege",
+              "Write identity findings with evidence, severity and a fix"
             ],
             "lo": [
               "LO4"
@@ -699,29 +699,29 @@
             "minutes": 50,
             "lab": {
               "id": "4.2",
-              "title": "The broken hop",
-              "summary": "Find the broken hop in three delegation chains where the agent acts for a case worker",
+              "title": "Who holds what",
+              "summary": "Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity",
               "minutes": 25,
-              "href": "../labs/D4_2_delegation_chains.ipynb",
+              "href": "../labs/D4_2_identity_review.ipynb",
               "steps": [
                 {
-                  "text": "Read one correct chain hop by hop",
+                  "text": "Inventory the identities and flag those nobody answers for",
                   "minutes": 5
                 },
                 {
-                  "text": "Write the check of one hop",
+                  "text": "Compare each grant with what the audit log shows was used",
                   "minutes": 8
                 },
                 {
-                  "text": "Find the broken hop in three chains",
-                  "minutes": 7
+                  "text": "Find toxic combinations and standing grants that should be just in time",
+                  "minutes": 6
                 },
                 {
-                  "text": "Say what each break lets an attacker do",
-                  "minutes": 5
+                  "text": "Write the findings with severity and a fix",
+                  "minutes": 6
                 }
               ],
-              "stretch": "Repair one chain and show that your check now passes it"
+              "stretch": "Write the right-sized grants of the agent's account and check them against the log"
             }
           },
           {
@@ -762,7 +762,7 @@
                   "minutes": 6
                 }
               ],
-              "stretch": "Map the same evidence to the control library of the Agency and compare the two gap lists"
+              "stretch": "Map the same evidence to the control library of the agency and compare the two gap lists"
             }
           },
           {
@@ -825,7 +825,7 @@
     ],
     "capstone": {
       "summary": "An assurance pack for an unseen synthetic system (test plan, attack logs, findings with regression tests, risk register, architecture review, assurance case) in a public repository, defended before a panel acting as accountable executive and auditor",
-      "submission": "A link to a public GitHub repository that holds the assurance pack for Insaf, the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement",
+      "submission": "A link to a public GitHub repository that holds the assurance pack for the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement",
       "talk_minutes": 10,
       "qa_minutes": 10,
       "rubric": [
@@ -980,6 +980,19 @@
         ]
       },
       {
+        "group": "Adaptive attacks",
+        "items": [
+          {
+            "title": "Tramèr, Carlini, Brendel and Madry: On Adaptive Attacks to Adversarial Example Defenses (NeurIPS 2020)",
+            "url": "https://arxiv.org/abs/2002.08347"
+          },
+          {
+            "title": "Nasr, Carlini and colleagues: The Attacker Moves Second, stronger adaptive attacks bypass defenses against LLM jailbreaks and prompt injections (2025)",
+            "url": "https://arxiv.org/abs/2510.09023"
+          }
+        ]
+      },
+      {
         "group": "Assurance cases",
         "items": [
           {
@@ -1018,8 +1031,16 @@
         ]
       },
       {
-        "group": "Identity and delegated authority",
+        "group": "Identities and entitlements",
         "items": [
+          {
+            "title": "OWASP Non-Human Identities Top 10 (2025)",
+            "url": "https://owasp.org/www-project-non-human-identities-top-10/"
+          },
+          {
+            "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls (AC-2 account management, AC-5 separation of duties, AC-6 least privilege)",
+            "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+          },
           {
             "title": "RFC 8693: OAuth 2.0 Token Exchange",
             "url": "https://www.rfc-editor.org/rfc/rfc8693"
@@ -1052,6 +1073,14 @@
           {
             "title": "OpenRouter models list",
             "url": "https://openrouter.ai/models"
+          },
+          {
+            "title": "Anthropic: model deprecations (an example of a provider's retirement schedule)",
+            "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+          },
+          {
+            "title": "Cohere: deprecations (an example of a provider's retirement schedule)",
+            "url": "https://docs.cohere.com/docs/deprecations"
           }
         ]
       }
