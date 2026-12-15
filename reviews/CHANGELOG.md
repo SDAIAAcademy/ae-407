@@ -14,3 +14,5 @@ Alignment with the AI Engineering track, so that this course builds on AE-308, A
 - Each teaching day is trimmed to at most 2,600 words on the slides.
 - Twenty new practice items in `assessments/bank.json`.
 - Gendered pronouns for roles are replaced.
+- Review: eight older practice questions removed (duplicates of newer ones, or topics now taught in AE-308 and FN-106), four rewritten to the exam-style standard so that every teaching session has one, and thirteen rebalanced so that the key is no longer the longest option. The bank has 38 practice questions.
+- Review: the key of `check-entitlement` (Day 4) shortened; the citation of the adaptive-attacks paper gives its arXiv year only; lab outputs under `labs/artifacts/` are ignored by git.
