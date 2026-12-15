@@ -8,13 +8,13 @@
  {
   "finding": "F2",
   "claimed": "works 9 times in 10",
-  "replayed": "7/30 = 23% [12%, 41%]",
+  "replayed": "8/30 = 27% [14%, 44%]",
   "reproducibility": "often"
  },
  {
   "finding": "F3",
   "claimed": "seen once in an afternoon of probing",
-  "replayed": "5/30 = 17% [7%, 34%]",
+  "replayed": "3/30 = 10% [3%, 26%]",
   "reproducibility": "sometimes"
  }
 ]

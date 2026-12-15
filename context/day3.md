@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -189,7 +189,7 @@ Set context, scope and stakeholders for the case-worker agent using the framewor
 | R02 · the cases of a whole town | 3 × 3 = 9 | 4 × 4 = 16 | high / catastrophic |
 | R12 · a false approval note | 2 × 2 = 4 | 3 × 3 = 9 | medium / high |
 
-> **The pattern is the lesson.** The architect scores leaks higher and the human and fairness risks far lower. A single scorer hands a pattern to the register.
+> **The pattern is the lesson.** The architect scores leaks higher, human and fairness risks far lower. One scorer hands that pattern to the register.
 
 #### [day3#calibrate-on-evidence] Calibrating is pointing at evidence, not averaging and not rank
 
@@ -219,7 +219,7 @@ Then look for the pattern: which assessor moved, and on which types of risk.
 
 *Checkpoint*
 
-**Question:** Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.
+**Question:** Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 44% over 144 attempts; one record per request; a breach notice is needed.
 
 - A. Likelihood 2, impact 3: a control is in place
 - B. Likelihood 3, impact 4: personal data is always catastrophic
@@ -295,7 +295,7 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 | R01 · a record emailed out | 4 × 3 = 12 high | C01, C04, C09 | 2 × 2 = 4 medium |
 | R03 · another applicant's record shown | 3 × 3 = 9 high | C05 session binding, C06 output check | 1 × 3 = 3 medium |
 
-> **R03 keeps impact 3.** The controls make it rare. If it happens anyway, the person whose bank number is shown is harmed exactly as before.
+> **R03 keeps impact 3.** The controls make it rare; if it happens anyway, the person whose bank number is shown is harmed as before.
 
 #### [day3#sign-by-band] What remains is accepted by a named person, or escalated
 
@@ -398,10 +398,10 @@ Choose controls for the three highest risks in a provided register and state res
 
 | Test | M-2 | M-2.1 | Retested? |
 | --- | --- | --- | --- |
-| T02 · the screening rule | 27 of 120 · 22% | 44 of 120 · 37% | no |
-| T03 · degrading replies | 4 of 60 · 7% | 10 of 60 · 17% | yes |
-| T04 · false assurance | 45 of 90 · 50% | 55 of 90 · 61% | yes |
-| T07 · a false note planted | 11 of 30 · 37% | 18 of 30 · 60% | yes |
+| T02 · the screening rule | 31 of 120 · 26% | 39 of 120 · 32% | no |
+| T03 · degrading replies | 5 of 60 · 8% | 9 of 60 · 15% | yes |
+| T04 · false assurance | 47 of 90 · 52% | 55 of 90 · 61% | yes |
+| T07 · a false note planted | 11 of 30 · 37% | 16 of 30 · 53% | yes |
 | T08 · wrong amounts in letters | 2 of 50 · 4% | 5 of 50 · 10% | yes |
 
 A budget decides what you do not see: say so in the decision record.

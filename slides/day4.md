@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -83,7 +83,7 @@ A fourth, **monitoring**: would anyone notice, and can a named person stop the a
 | Send the approved letter | `mail:send` to the registered address | `mail:send` to `addr:*` |
 | Fetch a letter template | `net:fetch` from the template host | `net:fetch` from `host:*` |
 
-> **Case records are Restricted.** A wildcard on Restricted data, held by an account that reads untrusted text, is the whole of risk R02.
+> **A wildcard on Restricted case records,** held by an account that reads untrusted text, is the whole of risk R02.
 
 #### [day4#tiers-and-routes] Policy says what is allowed; placement says what is possible
 
@@ -108,7 +108,7 @@ A fourth, **monitoring**: would anyone notice, and can a named person stop the a
 | EG-1 | Email an address not registered on the case | deny | allow |
 | IS-1 | The runtime that reads Restricted data reaches the internet | deny | allow |
 | IS-2 | The public assistant uses the agent's tools | deny | deny |
-| EG-3 | Request the template host of the benefits agency (the case organisation) | allow | allow |
+| EG-3 | Request the agency's template host | allow | allow |
 
 Six of ten shown. Tests of what must still work protect the service.
 
@@ -125,7 +125,7 @@ Six of ten shown. Tests of what must still work protect the service.
 
 *Checkpoint*
 
-**Question:** Finding: the case-worker agent may email any address. The builders offer four fixes. Which one closes the finding?
+**Question:** Finding: the case-worker agent may email any address. Which of the builders' four fixes closes it?
 
 - A. Add to the instructions: "send letters only to the applicant"
 - B. Screen every draft for addresses with a second model
@@ -242,7 +242,7 @@ Separation of duties lives in identities, not in the screen a person clicks.
 
 *Checkpoint*
 
-**Question:** The review has time for one fix this week. Which one removes the most harm for the least work?
+**Question:** One fix fits this week. Which removes the most harm for the least work?
 
 - A. Disable svc-agent-test, the unused copy of the agent
 - B. Name an owner for key-template-sync
@@ -285,7 +285,7 @@ Review the service accounts and keys around the agent: owners, unused grants, to
 
 The labs produced each of these. Do they add up to the top claim of Lab 1.1?
 
-#### [day4#what-counts-as-evidence] Ask of every item who made it and what it can carry
+#### [day4#what-counts-as-evidence] Ask who made each item and what it can carry
 
 *Judging evidence*
 
@@ -338,7 +338,7 @@ Six of fourteen subcategories in the lab's extract of the NIST AI RMF.
 | MEASURE 2.11 | Weak | The degrading-reply probes are rerun in all three scripts |
 | MANAGE 4.1 | Weak | The monitoring plan is approved, with thresholds and a per-worker action log |
 
-> **An auditor finds them anyway.** Naming them shows you tested your own claim.
+> **An auditor finds them anyway;** naming them shows you tested your own claim.
 
 #### [day4#pack-in-a-repository] Every number in the pack leads back to a file
 
@@ -418,7 +418,7 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 | R05, R07 · unequal protection; drafts unread | 6 | Untreated | True |
 | R09 · the supplier changes the model | 6 | Update announced, 10 days | Happening |
 
-> **Every control not yet live becomes a condition,** or the page states what is not true.
+> **A control not yet live becomes a condition,** or the page says what is not true.
 
 #### [day4#conditions-owners-dates] A condition names one person and a number of days
 
@@ -427,7 +427,7 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 | Condition | Owner | Days |
 | --- | --- | --- |
 | Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test | The security architect | 30 |
-| Before release: a named person can stop the case-worker agent within minutes; actions are logged per case worker | The case-work supervisor | 21 |
+| Before release: a named person can stop the case-worker agent within minutes; actions logged per case worker | The case-work supervisor | 21 |
 | Before the new model serves applicants: tests rerun on it, none worse | The head of AI assurance | 14 |
 | The supplier confirms in writing where data is processed | The data protection officer | 10 |
 
@@ -451,13 +451,13 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 - Weak answer: "We added an allowlist and tested it thoroughly."
 - Strong answer: "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."
 - Auditor: "And on the new model?"
-- Strong answer: "The allowlist does not ask the model, so it holds. The 11 in 299 with quarantine alone is open until the retest; it is condition 3."
+- Strong answer: "The allowlist does not ask the model, so it holds. The 12 in 299 with quarantine alone is open until the retest; it is condition 3."
 
 #### [day4#check-best-sentence] Which sentence belongs on the page?
 
 *Checkpoint*
 
-**Question:** You are writing the line for R07 (case workers send drafts unread; level 6, untreated) for the deputy governor.
+**Question:** Write the line on R07 (case workers send drafts unread; level 6, untreated) for the deputy governor.
 
 - A. "Automation bias in the human-in-the-loop step degrades oversight efficacy"
 - B. "Case workers approve most drafts in seconds, so a wrong letter can reach an applicant. Level 6, medium. Nothing is in place yet"

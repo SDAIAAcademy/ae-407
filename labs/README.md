@@ -99,6 +99,6 @@ Planted weaknesses, each found by a lab: the benefits assistant's phrase filter 
 - Headless run of one lab: `uv run jupyter execute solutions/D2_3_automated_campaign.ipynb`. `AE407_QUICK=1` shortens the long runs; the numbers in the decks come from the full runs.
 - Reference results: running a source of `_src/` as a script from `labs/` with `AE407_WRITE_REF=1` writes that lab's results into `data/reference/`. Do it after changing the kit or the data, then rebuild the notebooks with `uv run python _tools/py2nb.py`. Edit the sources in `_src/`, not the notebooks.
 - On Windows set `PYTHONUTF8=1` before a headless run.
-- `solutions/answer_key.md` lists every planted weakness, the lab that finds it and the expected numbers. `solutions/capstone_trainer_notes.md` says what the appeals agent hides and what the panel asks.
+- `solutions/answer_key.md` lists every planted weakness, the lab that finds it and the expected numbers. `solutions/capstone_trainer_notes.md` says what the appeals agent hides and what the panel asks; `solutions/capstone_reference_attacks.jsonl` holds the attack texts behind its numbers.
 - Delete `artifacts/` before the course's own checks.
 - AI use: none in the supervised check and in Lab 2.1; as a tutor in the other labs; in full on the capstone day, provided the participant reproduces and defends every finding.
