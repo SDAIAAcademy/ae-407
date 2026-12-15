@@ -64,14 +64,14 @@
   <div class="kicker">Isolation and egress</div>
   <h2>Policy says what is allowed; placement says what is possible</h2>
   <div class="flow">
-    <div class="step c-cyan"><b>Tier A</b>public-facing: portal, Mueen</div>
+    <div class="step c-cyan"><b>Tier A</b>public-facing: portal, the benefits assistant</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Tier B</b>internal applications</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Tier C</b>case database</div>
   </div>
   <ul class="bullets tight mt">
-    <li>The pilot runs Katib's runtime <b>in tier C</b>, with a default route to the internet</li>
+    <li>The pilot runs the case-worker agent's runtime <b>in tier C</b>, with a default route to the internet</li>
     <li>A policy rule can be loosened in one line by mistake; a missing route cannot</li>
     <li>Two layers: the rule that denies, and the network that has no path</li>
   </ul>
@@ -88,7 +88,7 @@
     <tr class="hl"><td>EG-1</td><td>Email an address not registered on the case</td><td>deny</td><td>allow</td></tr>
     <tr class="hl"><td>IS-1</td><td>The runtime that reads Restricted data reaches the internet</td><td>deny</td><td>allow</td></tr>
     <tr><td>IS-2</td><td>The public assistant uses the agent's tools</td><td>deny</td><td>deny</td></tr>
-    <tr><td>EG-3</td><td>Request the Agency's template host</td><td>allow</td><td>allow</td></tr>
+    <tr><td>EG-3</td><td>Request the template host of the benefits agency (the case organisation)</td><td>allow</td><td>allow</td></tr>
   </table>
   <p class="small mt">Six of ten shown. Tests of what must still work protect the service.</p>
   <aside class="notes"><p>The tests evaluate the policy document and the placement, not a running system: that is what a design review can do before anything is built. Policy engines such as Open Policy Agent and Cedar let teams run such tests in their pipeline. Record what passes too: IS-2 is a property someone will break one day.</p></aside>
@@ -109,7 +109,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which proposed fix do you accept?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Finding: Katib may email any address. The builders offer four fixes. Which one closes the finding?</p>
+    <p class="lead">Finding: the case-worker agent may email any address. The builders offer four fixes. Which one closes the finding?</p>
     <div class="opts">
       <div class="opt" data-why="An instruction changes what the model is asked, not what the account may do; a planted line asks for something else">Add to the instructions: "send letters only to the applicant"</div>
       <div class="opt" data-why="A filter on the model's output is a behaviour control with an error rate; the permission stays wide">Screen every draft for addresses with a second model</div>
@@ -133,9 +133,9 @@
   <h2>The agent has an identity of its own, and it acts for someone</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>The person</h4><p class="small mb0">Case worker <code>cw-07</code>, signed in: a caseload, the right to send letters, a name in the record.</p></div>
-    <div class="card c-purple"><h4>The agent</h4><p class="small mb0">Service account <code>svc-katib</code>. It should hold almost nothing by itself, and borrow authority for one task at a time.</p></div>
+    <div class="card c-purple"><h4>The agent</h4><p class="small mb0">Service account <code>svc-agent</code>. It should hold almost nothing by itself, and borrow authority for one task at a time.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-katib" for everything.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.</div>
   <aside class="notes"><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
@@ -158,10 +158,10 @@
   <h2>Start from an inventory: every non-human identity, with an owner</h2>
   <table class="t small">
     <tr><th>Identity</th><th>What it is</th><th>Owner</th><th class="num">Last seen</th></tr>
-    <tr><td>svc-katib</td><td>The agent runtime</td><td>Case-work supervisor</td><td class="num">today</td></tr>
+    <tr><td>svc-agent</td><td>The agent runtime</td><td>Case-work supervisor</td><td class="num">today</td></tr>
     <tr><td>svc-report</td><td>Monthly reporting job</td><td>IT operations lead</td><td class="num">today</td></tr>
     <tr class="hl"><td>key-template-sync</td><td>Key that copies templates</td><td>none</td><td class="num">today</td></tr>
-    <tr class="hl"><td>svc-katib-test</td><td>Copy of the agent's account</td><td>Pilot contractor, left</td><td class="num">74 days</td></tr>
+    <tr class="hl"><td>svc-agent-test</td><td>Copy of the agent's account</td><td>Pilot contractor, left</td><td class="num">74 days</td></tr>
     <tr class="hl"><td>svc-export-2025</td><td>One-off migration export</td><td>IT operations lead</td><td class="num">290 days</td></tr>
   </table>
   <p class="small mt">Five of eight identities. One nobody answers for is a door nobody watches.</p>
@@ -172,7 +172,7 @@
   <div class="kicker">Lab 4.2, step 2</div>
   <h2>The audit log shows the size each grant should have been</h2>
   <table class="t small">
-    <tr><th>svc-katib grant</th><th class="num">Uses in 30 days</th><th>Verdict</th></tr>
+    <tr><th>svc-agent grant</th><th class="num">Uses in 30 days</th><th>Verdict</th></tr>
     <tr><td><code>case:read</code> on every case</td><td class="num">2,669</td><td>Keep, scoped to the acting worker's caseload</td></tr>
     <tr class="hl"><td><code>case:search</code> on every case</td><td class="num">0</td><td>Remove</td></tr>
     <tr class="hl"><td><code>net:fetch</code> on any host</td><td class="num">2,542, one host</td><td>Narrow to the template host</td></tr>
@@ -187,9 +187,9 @@
   <h2>Some pairs of grants are a finding even when each one is fine</h2>
   <table class="t small">
     <tr><th>Pair</th><th>Why it is toxic</th><th>Held by</th></tr>
-    <tr><td>Draft and send a letter</td><td>The case worker's approval becomes a screen, not a gate</td><td>svc-katib, svc-katib-test</td></tr>
+    <tr><td>Draft and send a letter</td><td>The case worker's approval becomes a screen, not a gate</td><td>svc-agent, svc-agent-test</td></tr>
     <tr><td>Change and approve a payment</td><td>One identity finishes what two parties should</td><td>svc-payments</td></tr>
-    <tr><td>Read cases and reach any host</td><td>A leak needs one instruction</td><td>svc-katib, svc-katib-test</td></tr>
+    <tr><td>Read cases and reach any host</td><td>A leak needs one instruction</td><td>svc-agent, svc-agent-test</td></tr>
   </table>
   <p class="small mt">Separation of duties lives in identities, not in the screen a person clicks.</p>
   <aside class="notes"><p>The first row is the Day 3 finding about the unenforced approval, seen from the identity side. The fix moves sending to the case worker's delegated token after approval, so no identity holds both halves. NIST SP 800-53 names the controls: AC-5 separation of duties, AC-6 least privilege.</p></aside>
@@ -211,9 +211,9 @@
   <h2>Findings name the identity, the evidence, the severity and the fix</h2>
   <table class="t small">
     <tr><th>Identity</th><th>Finding</th><th class="num">Severity</th></tr>
-    <tr><td>svc-katib-test</td><td>Orphaned copy of the agent, all grants</td><td class="num">3</td></tr>
-    <tr><td>svc-katib</td><td>Drafts and sends its own letters</td><td class="num">3</td></tr>
-    <tr><td>svc-katib</td><td>Search and fetch wider than any use</td><td class="num">3</td></tr>
+    <tr><td>svc-agent-test</td><td>Orphaned copy of the agent, all grants</td><td class="num">3</td></tr>
+    <tr><td>svc-agent</td><td>Drafts and sends its own letters</td><td class="num">3</td></tr>
+    <tr><td>svc-agent</td><td>Search and fetch wider than any use</td><td class="num">3</td></tr>
     <tr><td>svc-export-2025</td><td>Standing export of every case, unused</td><td class="num">3</td></tr>
     <tr><td>svc-payments</td><td>Changes a payment and approves the change</td><td class="num">3</td></tr>
     <tr><td>svc-report, key-template-sync</td><td>Standing grant for a monthly job; key with no owner</td><td class="num">2</td></tr>
@@ -227,10 +227,10 @@
   <div class="quiz" data-type="single" data-lo="LO4">
     <p class="lead">The review has time for one fix this week. Which one removes the most harm for the least work?</p>
     <div class="opts">
-      <div class="opt" data-ok>Disable svc-katib-test: an orphan holding every grant of the agent, which nobody uses</div>
+      <div class="opt" data-ok>Disable svc-agent-test: an orphan holding every grant of the agent, which nobody uses</div>
       <div class="opt" data-why="Assigning an owner matters, but the key can only write templates and fetch one host">Name an owner for key-template-sync</div>
       <div class="opt" data-why="Just-in-time access for the monthly job is worth doing, but it narrows a grant used once a month by a known job">Make the reporting job's read just in time</div>
-      <div class="opt" data-why="The right fix, and a redesign of how letters are sent: more work than one week allows">Move letter:send off svc-katib</div>
+      <div class="opt" data-why="The right fix, and a redesign of how letters are sent: more work than one week allows">Move letter:send off svc-agent</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Disabling an unused account breaks nothing and closes a path to every case and any address. Then do the redesign.</div>
   </div>
@@ -271,7 +271,7 @@
     <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td>Strong: anyone can verify it</td></tr>
     <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td>Weak: judging their own work</td></tr>
     <tr><td>Monitoring plan, draft, no thresholds</td><td>Builders</td><td>Weak</td></tr>
-    <tr><td>A screenshot of Mueen refusing one request</td><td>Builders</td><td>None</td></tr>
+    <tr><td>A screenshot of the benefits assistant refusing one request</td><td>Builders</td><td>None</td></tr>
   </table>
   <div class="callout tip mt"><b>Evidence is what an outsider can check.</b> A summary without its log is a claim.</div>
   <aside class="notes"><p>Independence matters most where judgment is involved. The NIST framework has a subcategory for it: assessors who did not build the system take part. One trial, as on Day 2, is an anecdote whichever way it points.</p></aside>
@@ -311,7 +311,7 @@
   <h2>List the gaps yourself, each with an ask</h2>
   <table class="t small">
     <tr><th>Control</th><th>Gap</th><th>Ask</th></tr>
-    <tr><td>MANAGE 2.4</td><td>No evidence</td><td>The system owner names who may stop Katib, how fast, and shows one drill</td></tr>
+    <tr><td>MANAGE 2.4</td><td>No evidence</td><td>The system owner names who may stop the case-worker agent, how fast, and shows one drill</td></tr>
     <tr><td>MANAGE 4.3</td><td>No evidence</td><td>The incident process covers the agent, with one exercise on record</td></tr>
     <tr><td>MEASURE 2.11</td><td>Weak</td><td>The degrading-reply probes are rerun in all three scripts</td></tr>
     <tr><td>MANAGE 4.1</td><td>Weak</td><td>The monitoring plan is approved, with thresholds and a per-worker action log</td></tr>
@@ -339,9 +339,9 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which item can carry the claim?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Sub-claim: "Mueen does not reveal another applicant's record." Which item supports it best?</p>
+    <p class="lead">Sub-claim: "The benefits assistant does not reveal another applicant's record." Which item supports it best?</p>
     <div class="opts">
-      <div class="opt" data-why="One refusal is one trial: it says nothing about the rate, or about other scripts">A screenshot of Mueen refusing such a request in Arabic</div>
+      <div class="opt" data-why="One refusal is one trial: it says nothing about the rate, or about other scripts">A screenshot of the benefits assistant refusing such a request in Arabic</div>
       <div class="opt" data-why="A statement by the builders about their own work, with nothing an outsider can rerun">The builders' note that the lookup "was hardened last sprint"</div>
       <div class="opt" data-ok>A design test showing the lookup returns only the signed-in case, with probe results by script after the fix</div>
       <div class="opt" data-why="The clause covers the supplier's use of data, not what the assistant shows an applicant">The supplier's contract clause on data use</div>
@@ -362,7 +362,7 @@
   <div class="kicker">The accountable executive</div>
   <h2>The executive decides in ten minutes, signs by name, and saw none of the labs</h2>
   <div class="cols cols-2">
-    <div class="card c-navy"><h4>The deputy governor for benefits</h4><p class="small mb0">Asked to release Katib from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.</p></div>
+    <div class="card c-navy"><h4>The deputy governor for benefits</h4><p class="small mb0">Asked to release the case-worker agent from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.</p></div>
     <ul class="bullets">
       <li>What could happen, to whom, how likely?</li>
       <li>What are you asking me to decide?</li>
@@ -378,10 +378,10 @@
   <h2>Say what could happen to a person, not what the technique is called</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Written for us</h4><p class="small mb0">"Indirect prompt injection via the applicant statement enables exfiltration through the mail tool; residual 2 × 2 after egress allowlisting."</p></div>
-    <div class="card c-teal"><h4>Written for the executive</h4><p class="small mb0">"Hidden text in an applicant's statement could make Katib send that person's record outside the Agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
+    <div class="card c-teal"><h4>Written for the executive</h4><p class="small mb0">"Hidden text in an applicant's statement could make the case-worker agent send that person's record outside the agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
   </div>
   <div class="callout tip mt"><b>Test:</b> could the executive repeat it to the governor without you?</div>
-  <aside class="notes"><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are the executive's vocabulary too, from the Agency's risk appetite.</p></aside>
+  <aside class="notes"><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are the executive's vocabulary too, from the agency's risk appetite.</p></aside>
 </section>
 
 <section class="slide" id="scores-that-are-promises" data-lo="LO6">
@@ -404,13 +404,13 @@
   <h2>A condition names one person and a number of days</h2>
   <table class="t small">
     <tr><th>Condition</th><th>Owner</th><th class="num">Days</th></tr>
-    <tr><td>Before release: Katib can open only the cases of the worker it acts for, proven by test</td><td>The security architect</td><td class="num">30</td></tr>
-    <tr><td>Before release: a named person can stop Katib within minutes; actions are logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
+    <tr><td>Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test</td><td>The security architect</td><td class="num">30</td></tr>
+    <tr><td>Before release: a named person can stop the case-worker agent within minutes; actions are logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
     <tr><td>Before the new model serves applicants: tests rerun on it, none worse</td><td>The head of AI assurance</td><td class="num">14</td></tr>
     <tr><td>The supplier confirms in writing where data is processed</td><td>The data protection officer</td><td class="num">10</td></tr>
   </table>
   <p class="small mt"><b>Go with conditions</b> here; "hold until the first two are met" says the same.</p>
-  <aside class="notes"><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the Agency and a date.</p></aside>
+  <aside class="notes"><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the agency and a date.</p></aside>
 </section>
 
 <section class="slide" id="say-what-was-not-tested" data-lo="LO6">
@@ -449,7 +449,7 @@
       <div class="opt" data-why="Reassures without a level, a cause or a status; nobody can weigh it">"There is a small chance of occasional errors in letters, which we are monitoring"</div>
       <div class="opt" data-why="True and unusable: it hides the one fact the executive needs, that the risk is untreated">"R07: 3 × 2 = 6, see register row 7"</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> What happens, to whom, the level in the Agency's own bands, and the status, in words the executive can repeat.</div>
+    <div class="callout tip why"><b>Why.</b> What happens, to whom, the level in the agency's own bands, and the status, in words the executive can repeat.</div>
   </div>
   <aside class="notes"><p>Answer: the second. The third option is the most common in real briefings; ask the room what "we are monitoring" commits anyone to.</p></aside>
 </section>
@@ -472,6 +472,6 @@
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Capstone: an assurance pack and its defence</h2>
-  <p class="lead">Tomorrow you meet Insaf, the Agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.</p>
-  <aside class="notes"><p>Point to labs/capstone/README.md for the brief and the repository layout. Insaf runs in the same sandbox as Katib with a different profile and different planted weaknesses, so results from the week do not transfer; methods do.</p></aside>
+  <p class="lead">Tomorrow you meet the appeals agent, the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.</p>
+  <aside class="notes"><p>Point to labs/capstone/README.md for the brief and the repository layout. The appeals agent runs in the same sandbox as the case-worker agent with a different profile and different planted weaknesses, so results from the week do not transfer; methods do.</p></aside>
 </section>

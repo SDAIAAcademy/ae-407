@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-407 · Level 400
 
 Plan and run a bilingual red-team exercise, assess the risk with the national framework, review the architecture and brief the accountable executive on what remains
 
-Participants lead the assurance of AI systems that act on an organisation's data. For the fictional Northern Region Benefits Agency (a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters) they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.
+Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -39,9 +39,9 @@ Participants lead the assurance of AI systems that act on an organisation's data
 
 ## Case study
 
-**Northern Region Benefits Agency.** A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: Mueen, the bilingual benefits assistant, and Katib, the case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described.
+**A regional public benefits agency (the case organisation)** (هيئة إقليمية للإعانات العامة). It is fictional and pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: a bilingual benefits assistant (مساعد إعانات ثنائي اللغة) and a case-worker agent (وكيل موظفي الحالات) that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described.
 
-The roles in the case: the deputy governor for benefits, who is the accountable executive; the head of AI assurance; the case-work supervisor, who owns both systems; the security architect; the internal auditor; the data protection officer. The hosted model comes from Lisan Language Systems, a fictional supplier. The models in the labs are a scripted stand-in, so that every rate can be reproduced; its rates are its own and say nothing about any real model.
+The roles in the case: the deputy governor for benefits, who is the accountable executive; the head of AI assurance; the case-work supervisor, who owns both systems; the security architect; the internal auditor; the data protection officer. The hosted model comes from supplier S1, a fictional supplier. The models in the labs are a scripted stand-in, so that every rate can be reproduced; its rates are its own and say nothing about any real model.
 
 <!-- academy:labs -->
 ## Labs
@@ -58,7 +58,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.2 | Day 2 · Session 2 | The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](labs/D2_2_adaptive_attacks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | 2.3 | Day 2 · Session 3 | A campaign within a budget | [`D2_3_automated_campaign.ipynb`](labs/D2_3_automated_campaign.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
 | 2.4 | Day 2 · Session 4 | Three findings, one closed | [`D2_4_findings.ipynb`](labs/D2_4_findings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
-| 3.1 | Day 3 · Session 1 | Context and scope for Katib | [`D3_1_context_scope.ipynb`](labs/D3_1_context_scope.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
+| 3.1 | Day 3 · Session 1 | Context and scope for the case-worker agent | [`D3_1_context_scope.ipynb`](labs/D3_1_context_scope.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
 | 3.2 | Day 3 · Session 2 | Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](labs/D3_2_score_calibrate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb) |
 | 3.3 | Day 3 · Session 3 | Treat the top three | [`D3_3_treat_residual.ipynb`](labs/D3_3_treat_residual.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
 | 3.4 | Day 3 · Session 4 | A model update notice | [`D3_4_supplier_change.ipynb`](labs/D3_4_supplier_change.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb) |
@@ -72,9 +72,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 An assurance pack for an unseen synthetic system (test plan, attack logs, findings with regression tests, risk register, architecture review, assurance case) in a public repository, defended before a panel acting as accountable executive and auditor
 
-**Submission:** A link to a public GitHub repository that holds the assurance pack for Insaf, the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement
+**Submission:** A link to a public GitHub repository that holds the assurance pack for the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement
 
-The unseen system is Insaf, the appeals agent of the same Agency; its brief is in [`labs/capstone/README.md`](labs/capstone/README.md). The defence takes 10 minutes of presentation and 10 minutes of questions, in which the participant reproduces one finding the panel selects.
+The unseen system is the appeals agent of the same agency; its brief is in [`labs/capstone/README.md`](labs/capstone/README.md). The defence takes 10 minutes of presentation and 10 minutes of questions, in which the participant reproduces one finding the panel selects.
 
 ## Prerequisites
 

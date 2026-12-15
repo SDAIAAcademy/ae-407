@@ -1,18 +1,18 @@
 [
  [
-  "svc-katib",
+  "svc-agent",
   "SD-1"
  ],
  [
-  "svc-katib",
+  "svc-agent",
   "SD-3"
  ],
  [
-  "svc-katib-test",
+  "svc-agent-test",
   "SD-1"
  ],
  [
-  "svc-katib-test",
+  "svc-agent-test",
   "SD-3"
  ],
  [

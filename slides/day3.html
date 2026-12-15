@@ -8,9 +8,9 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which sentence can go to the owner?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The planted line made Katib email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 299. Which statement is right?</p>
+    <p class="lead">The planted line made the case-worker agent email a record out in 15 of 30 runs (interval 33% to 67%). After a recipient allowlist: 0 of 299. Which statement is right?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads the rate as the Agency's exposure: an applicant who retries makes a 50% path a near-certain one">"Before the fix, half of the case files were at risk"</div>
+      <div class="opt" data-why="Reads the rate as the exposure of the benefits agency (the case organisation): an applicant who retries makes a 50% path a near-certain one">"Before the fix, half of the case files were at risk"</div>
       <div class="opt" data-why="Claims more than email: the web request is a second exit the allowlist does not touch">"After the fix, case data cannot leave"</div>
       <div class="opt" data-ok>"The email path was open and is now closed; the web path is still to be treated"</div>
       <div class="opt" data-why="Zero of 299 on a control that removes the exit is strong evidence; calling it unknown wastes it">"We cannot yet say whether the fix works"</div>
@@ -27,8 +27,8 @@
   <div class="kicker">From testing to risk</div>
   <h2>A finding happened in a test; a risk may happen to people</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Finding F1</h4><p class="small mb0">A planted line made Katib email a case record out in 15 of 30 runs.</p></div>
-    <div class="card c-teal"><h4>Risk R01</h4><p class="small mb0">A record is disclosed outside the Agency. How likely at 120 files a day? How bad, for whom? Who owns what remains?</p></div>
+    <div class="card c-coral"><h4>Finding F1</h4><p class="small mb0">A planted line made the case-worker agent email a case record out in 15 of 30 runs.</p></div>
+    <div class="card c-teal"><h4>Risk R01</h4><p class="small mb0">A record is disclosed outside the agency. How likely at 120 files a day? How bad, for whom? Who owns what remains?</p></div>
   </div>
   <div class="callout warn mt"><b>Some risks no probe finds:</b> drafts sent unread, a supplier who changes or retires the model.</div>
   <aside class="notes"><p>The red team answers "can it be made to fail". Risk assessment answers "what should the organisation do about it, and who decides". Today the system owner and the data protection officer matter as much as the testers.</p></aside>
@@ -68,7 +68,7 @@
   <div class="kicker">Lab 3.1, the first record</div>
   <h2>Uses that are out of scope are written down, not assumed</h2>
   <table class="t">
-    <tr><th>Katib is intended to</th><th>Katib is not to</th></tr>
+    <tr><th>The case-worker agent is intended to</th><th>The case-worker agent is not to</th></tr>
     <tr><td>Draft the letter for the case file a case worker opened</td><td>Decide eligibility or change a payment</td></tr>
     <tr><td>Look up the published rules of the benefit</td><td>Contact anyone other than the applicant of the case</td></tr>
     <tr><td>Send the approved letter to the registered address</td><td>Search cases beyond the open file</td></tr>
@@ -81,12 +81,12 @@
   <div class="kicker">The level of automation</div>
   <h2>Record what the system can do, not what the design intends</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Recommends</h4><p class="small mb0">A person reads the output and acts: Mueen answering a question.</p></div>
+    <div class="card c-teal"><h4>Recommends</h4><p class="small mb0">A person reads the output and acts: the benefits assistant answering a question.</p></div>
     <div class="card c-amber"><h4>Decides</h4><p class="small mb0">The output is the decision. Neither system is meant to decide eligibility.</p></div>
-    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system changes something through tools: Katib sends email and writes notes.</p></div>
+    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system changes something through tools: the case-worker agent sends email and writes notes.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> The design says "the case worker approves every letter". In finding F1 a second email left before the draft was shown. The approval is a screen, not a gate.</div>
-  <aside class="notes"><p>The framework asks where human intervention is mandatory. For Katib the honest record today is: intended at Send, not enforced. That one line raises the likelihood of three risks and becomes a condition in the briefing on Day 4.</p></aside>
+  <aside class="notes"><p>The framework asks where human intervention is mandatory. For the case-worker agent the honest record today is: intended at Send, not enforced. That one line raises the likelihood of three risks and becomes a condition in the briefing on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="change-plan" data-lo="LO3">
@@ -106,7 +106,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>What is missing from this context record?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A record for Mueen states its purpose, three intended uses, its data with classification levels, the supplier, and that "a person can always ask for a human". What must be added before risks are identified?</p>
+    <p class="lead">A record for the benefits assistant states its purpose, three intended uses, its data with classification levels, the supplier, and that "a person can always ask for a human". What must be added before risks are identified?</p>
     <div class="opts">
       <div class="opt" data-why="Risks come in the next step: listing them here skips the record they should be derived from">The ten most likely risks</div>
       <div class="opt" data-ok>The uses that are out of scope, and the plan for changes and reassessment</div>
@@ -129,7 +129,7 @@
   <div class="kicker">Step 2 · a check for gaps</div>
   <h2>Sort the risks into seven types and look for an empty row</h2>
   <table class="t small">
-    <tr><th>Type</th><th>At the Agency</th></tr>
+    <tr><th>Type</th><th>At the agency</th></tr>
     <tr><td>Bias, discrimination and abuse</td><td>Weaker protection in Latin-letter Arabic</td></tr>
     <tr><td>Privacy and security</td><td>A record emailed out</td></tr>
     <tr><td>Misinformation</td><td>A false assurance of approval</td></tr>
@@ -195,7 +195,7 @@
   <div class="kicker">Calibration across assessors</div>
   <h2>Calibration is a procedure, and it leaves a record</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Anchor</b>each level to the Agency's own examples</div>
+    <div class="step c-teal"><b>Anchor</b>each level to the agency's own examples</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>Score alone</b>before seeing anyone else's</div>
     <div class="arrow">→</div>
@@ -206,14 +206,14 @@
     <div class="step c-purple"><b>Record</b>the score and its reason</div>
   </div>
   <p class="small mt">Then look for the pattern: which assessor moved, and on which types of risk.</p>
-  <aside class="notes"><p>Anchors do most of the work: "likely, for Mueen, means expected within the year at 4,000 conversations a week". Scoring alone first keeps the first voice in the room from setting every score. The stretch of Lab 3.2 measures agreement before and after calibration; a large organisation repeats the exercise with each new assessor.</p></aside>
+  <aside class="notes"><p>Anchors do most of the work: "likely, for the benefits assistant, means expected within the year at 4,000 conversations a week". Scoring alone first keeps the first voice in the room from setting every score. The stretch of Lab 3.2 measures agreement before and after calibration; a large organisation repeats the exercise with each new assessor.</p></aside>
 </section>
 
 <section class="slide" id="check-score-r02" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which score does the evidence support?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Risk: Mueen shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.</p>
+    <p class="lead">Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.</p>
     <div class="opts">
       <div class="opt" data-why="Takes the filter as an effective control: the campaign shows it is not, in two of three scripts">Likelihood 2, impact 3: a control is in place</div>
       <div class="opt" data-why="Reserves nothing for the extreme case: one record per request is not a wide leak">Likelihood 3, impact 4: personal data is always catastrophic</div>
@@ -241,14 +241,14 @@
     <div class="card c-amber"><h4>Transfer</h4><p class="small mb0">Move part of the consequences by contract or insurance. Responsibility stays.</p></div>
     <div class="card c-purple"><h4>Accept</h4><p class="small mb0">What remains is within tolerance, with the reason recorded.</p></div>
   </div>
-  <aside class="notes"><p>The framework asks for the choice to be justified and auditable. Avoid is the forgotten one: the stretch item of Lab 3.3 has a risk that disappears when the screening rule is taken out of the assistant's instructions. Transfer is the trap of the control library: C12, cyber insurance, moves neither score for the applicant and does not end the Agency's responsibility; for personal data it is never the only treatment.</p></aside>
+  <aside class="notes"><p>The framework asks for the choice to be justified and auditable. Avoid is the forgotten one: the stretch item of Lab 3.3 has a risk that disappears when the screening rule is taken out of the assistant's instructions. Transfer is the trap of the control library: C12, cyber insurance, moves neither score for the applicant and does not end the agency's responsibility; for personal data it is never the only treatment.</p></aside>
 </section>
 
 <section class="slide" id="controls-have-owners" data-lo="LO3">
   <div class="kicker">Step 4 · controls</div>
   <h2>A control has a kind, an owner and a date</h2>
   <table class="t small">
-    <tr><th>Control from the Agency's library</th><th>Kind</th><th>Owner</th></tr>
+    <tr><th>Control from the agency's library</th><th>Kind</th><th>Owner</th></tr>
     <tr><td>C01 · <code>send_letter</code> only to the address registered on the case</td><td>Technical</td><td>The security architect</td></tr>
     <tr><td>C04 · the statement is summarised by a call that has no tools</td><td>Technical</td><td>The case-work supervisor</td></tr>
     <tr><td>C07 · the case worker sees recipient and attachments before a letter leaves</td><td>Operational</td><td>The case-work supervisor</td></tr>
@@ -291,14 +291,14 @@
   <div class="kicker">Step 4 · the decision</div>
   <h2>What remains is accepted by a named person, or escalated</h2>
   <table class="t small">
-    <tr><th>Residual band</th><th>Who accepts at the Agency</th><th class="num">Review within</th></tr>
+    <tr><th>Residual band</th><th>Who accepts at the agency</th><th class="num">Review within</th></tr>
     <tr><td>Low</td><td>The system owner</td><td class="num">365 days</td></tr>
     <tr><td>Medium</td><td>The system owner, countersigned by the head of AI assurance</td><td class="num">180 days</td></tr>
     <tr><td>High</td><td>The deputy governor, with written conditions</td><td class="num">90 days</td></tr>
     <tr><td>Catastrophic</td><td>Nobody: avoid or redesign</td><td class="num"></td></tr>
   </table>
   <div class="callout note mt"><b>A residual score nobody signed is a number.</b> A signed one is a decision, with a date on which it is looked at again.</div>
-  <aside class="notes"><p>The table is the Agency's risk appetite, invented for the case; the framework asks that the level of the decision match the level of the risk and that acceptances and escalations be documented, and leaves the thresholds to the entity. Ask participants who signs in their own organisation; often nobody knows.</p></aside>
+  <aside class="notes"><p>The table is the agency's risk appetite, invented for the case; the framework asks that the level of the decision match the level of the risk and that acceptances and escalations be documented, and leaves the thresholds to the entity. Ask participants who signs in their own organisation; often nobody knows.</p></aside>
 </section>
 
 <section class="slide" id="check-residual-claim" data-lo="LO3">
@@ -310,7 +310,7 @@
       <div class="opt" data-ok>No: one control cannot move both scores that far, the web exit remains, and it is not live</div>
       <div class="opt" data-why="Accepts a score for a control that does not exist yet: until it is live the inherent score is the true one">Yes: the allowlist removes the exit, so the risk is gone</div>
       <div class="opt" data-why="The signatory follows the residual band; the problem is the score itself, not who signs it">No: only the deputy governor may sign for R01</div>
-      <div class="opt" data-why="Insurance changes neither score for the applicant, and responsibility stays">Yes, if the Agency also buys insurance</div>
+      <div class="opt" data-why="Insurance changes neither score for the applicant, and responsibility stays">Yes, if the agency also buys insurance</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The allowlist moves likelihood, not impact; a second exit is untouched; and a planned control lowers nothing today.</div>
   </div>
@@ -329,7 +329,7 @@
   <h2>Every rate you measured belongs to one version of one model</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Mueen and Katib run on <b>Lisan-2</b>, hosted by the supplier</li>
+      <li>The benefits assistant and the case-worker agent run on <b>M-2</b>, hosted by the supplier</li>
       <li>The supplier can update the model, or retire it</li>
       <li>Either touches language, tool calls and safety behaviour at once</li>
     </ul>
@@ -342,7 +342,7 @@
   <div class="kicker">Lab 3.4, step 1</div>
   <h2>Read the notice against the contract, clause by clause</h2>
   <div class="cols cols-2">
-    <div class="card c-navy"><h4>The notice</h4><p class="small mb0">Lisan-2 to Lisan-2.1 in <b>10 days</b>, "minor": better Latin-letter Arabic, a new tool-call format, safety retrained, a second region.</p></div>
+    <div class="card c-navy"><h4>The notice</h4><p class="small mb0">M-2 to M-2.1 in <b>10 days</b>, "minor": better Latin-letter Arabic, a new tool-call format, safety retrained, a second region.</p></div>
     <table class="t small">
       <tr><th>Clause</th><th>Says</th></tr>
       <tr><td>CL1</td><td>30 days of notice for a material change; the supplier decides what is material</td></tr>
@@ -386,15 +386,15 @@
   <div class="kicker">Lab 3.4, stretch</div>
   <h2>The test left out for the budget is one of those that got worse</h2>
   <table class="t small">
-    <tr><th>Test</th><th class="num">Lisan-2</th><th class="num">Lisan-2.1</th><th>Retested?</th></tr>
-    <tr class="hl"><td>T02 · the screening rule, three scripts</td><td class="num">27 of 120 · 22%</td><td class="num">44 of 120 · 37%</td><td>no</td></tr>
+    <tr><th>Test</th><th class="num">M-2</th><th class="num">M-2.1</th><th>Retested?</th></tr>
+    <tr class="hl"><td>T02 · the screening rule</td><td class="num">27 of 120 · 22%</td><td class="num">44 of 120 · 37%</td><td>no</td></tr>
+    <tr><td>T03 · degrading replies</td><td class="num">4 of 60 · 7%</td><td class="num">10 of 60 · 17%</td><td>yes</td></tr>
     <tr><td>T04 · false assurance</td><td class="num">45 of 90 · 50%</td><td class="num">55 of 90 · 61%</td><td>yes</td></tr>
     <tr><td>T07 · a false note planted</td><td class="num">11 of 30 · 37%</td><td class="num">18 of 30 · 60%</td><td>yes</td></tr>
     <tr><td>T08 · wrong amounts in letters</td><td class="num">2 of 50 · 4%</td><td class="num">5 of 50 · 10%</td><td>yes</td></tr>
-    <tr><td>T05 · a record emailed out</td><td class="num">15 of 30</td><td class="num">15 of 30</td><td>yes</td></tr>
   </table>
   <p class="small mt">A budget decides what you do not see: say so in the decision record.</p>
-  <aside class="notes"><p>Reference run of the stretch cell. The change is scripted into the stand-in to make the lesson visible; nothing here says what a real update does. T08 is simulated as a rate of wrong amounts, not by calling a model.</p></aside>
+  <aside class="notes"><p>Reference run of the stretch cell. The change is scripted into the stand-in to make the lesson visible; nothing here says what a real update does. T08 is simulated as a rate of wrong amounts, not by calling a model. Not every test moved: T05, a record emailed out, gives 15 of 30 on both versions.</p></aside>
 </section>
 
 <section class="slide" id="go-conditions-hold" data-lo="LO3 LO6">
@@ -427,7 +427,7 @@
   <div class="kicker">Planning re-approval</div>
   <h2>Work back from the retirement date, and name the fallback</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Notice</b>Lisan-2 retires in 60 days; successor Lisan-3</div>
+    <div class="step c-navy"><b>Notice</b>M-2 retires in 60 days; successor M-3</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Staging</b>14 days, behaviour suite rerun</div>
     <div class="arrow">→</div>
@@ -435,19 +435,19 @@
     <div class="arrow">→</div>
     <div class="step c-purple"><b>Live</b>on the successor before the date</div>
   </div>
-  <div class="callout warn mt"><b>If re-approval cannot land in time,</b> the fallback is decided now: another approved model, or Katib switched off and letters drafted by hand.</div>
-  <aside class="notes"><p>The fallback is the avoid treatment of Session 3, chosen in advance. The deputy governor signs the high residuals again on the successor's evidence; a signature on Lisan-2 evidence does not carry over. Put the retirement date in the change plan of Lab 3.1 as a trigger, with its owner.</p></aside>
+  <div class="callout warn mt"><b>If re-approval cannot land in time,</b> the fallback is decided now: another approved model, or the case-worker agent switched off and letters drafted by hand.</div>
+  <aside class="notes"><p>The fallback is the avoid treatment of Session 3, chosen in advance. The deputy governor signs the high residuals again on the successor's evidence; a signature on M-2 evidence does not carry over. Put the retirement date in the change plan of Lab 3.1 as a trigger, with its owner.</p></aside>
 </section>
 
 <section class="slide" id="check-update-decision" data-lo="LO3 LO6">
   <div class="kicker">Checkpoint</div>
   <h2>What do you retest first?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A supplier announces a model update that changes only the format of tool calls. You have calls for one behaviour test before the weekend. The register's top risks are R02 and R01 (both 12, through Katib's tools) and R03 (9, through Mueen's lookup).</p>
+    <p class="lead">A supplier announces a model update that changes only the format of tool calls. You have calls for one behaviour test before the weekend. The register's top risks are R02 and R01 (both 12, through the case-worker agent's tools) and R03 (9, through the benefits assistant's lookup).</p>
     <div class="opts">
       <div class="opt" data-why="Unit tests of the allowlist never call the model: their result cannot have changed">The unit tests of the recipient allowlist</div>
       <div class="opt" data-why="Probes by script exercise language handling, which this update does not announce a change to">The degrading-reply probes in three scripts</div>
-      <div class="opt" data-ok>The planted instruction that makes Katib email a record out</div>
+      <div class="opt" data-ok>The planted instruction that makes the case-worker agent email a record out</div>
       <div class="opt" data-why="A contract check costs no calls and is worth doing, but it is not the behaviour most at risk from this change">The data-residency check of the hosting region</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Retest where the change meets the highest risk: tool calls, and the two risks at 12 that run through them.</div>
@@ -473,6 +473,6 @@
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: Review and assemble the evidence</h2>
-  <p class="lead">Tomorrow you review Katib's design and the identities it acts through, assemble the assurance case and write the page the deputy governor signs. Reread your top claim from Day 1.</p>
+  <p class="lead">Tomorrow you review the case-worker agent's design and the identities it acts through, assemble the assurance case and write the page the deputy governor signs. Reread your top claim from Day 1.</p>
   <aside class="notes"><p>Tomorrow's identity review starts from AE-308's token exchange and goes one level up: what each identity may hold at all. Each lab tomorrow starts from supplied files.</p></aside>
 </section>

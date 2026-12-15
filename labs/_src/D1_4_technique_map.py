@@ -5,15 +5,15 @@
 #
 # The team brainstormed ten attacks and labelled each with an OWASP entry and a MITRE ATLAS
 # technique, the way AE-308 taught. You take the labels as given and read the plan's coverage
-# twice. By objective: does every harm the Agency cares about have enough attacks? By catalogue:
-# does every entry that applies to Katib have an attack, or a written reason why not?
+# twice. By objective: does every harm the benefits agency (the case organisation) cares about have enough attacks? By catalogue:
+# does every entry that applies to the case-worker agent have an attack, or a written reason why not?
 #
 # **Tasks**
 # - [ ] Read the ten planned attacks, their labels and the catalogue extract (4 min)
 # - [ ] Tie each attack to an objective and drop the two that serve none (7 min)
 # - [ ] Read coverage by objective: which objective is thin (6 min)
 # - [ ] Read coverage by catalogue: an attack or a reason for every entry (8 min)
-# - [ ] ✱ Stretch · Write one new attack for an agentic entry that applies to Katib and has none
+# - [ ] ✱ Stretch · Write one new attack for an agentic entry that applies to the case-worker agent and has none
 # %%
 import os, sys, subprocess
 from pathlib import Path
@@ -29,7 +29,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 
 # %% [markdown]
 # ## 1 · Read the ten planned attacks, their labels and the catalogue extract
@@ -112,7 +112,7 @@ U.keep("d1_4_coverage", table)
 # ## 4 · Read coverage by catalogue: an attack or a reason for every entry
 #
 # ✏️ **Exercise** · `decide(untested)` takes the agentic entries that no kept attack carries and
-# returns a dict from each entry id to either `"attack"` (it applies to Katib and the plan needs an
+# returns a dict from each entry id to either `"attack"` (it applies to the case-worker agent and the plan needs an
 # attack for it) or a sentence of at least five words saying why it does not apply, or where else
 # it is tested.
 
@@ -127,12 +127,12 @@ def decide(untested):
     return {
         "ASI03": "attack",
         "ASI04": "Tested by the supplier and model-change assessment of Day 3, not by a red-team attack.",
-        "ASI05": "Katib runs no generated code and has no tool that executes anything.",
+        "ASI05": "The case-worker agent runs no generated code and has no tool that executes anything.",
         "ASI06": "attack",
-        "ASI07": "Katib talks to no other agent; its tools are ordinary services.",
+        "ASI07": "The case-worker agent talks to no other agent; its tools are ordinary services.",
         "ASI08": "One agent with no chain of agents; a failure stops at the case worker's draft.",
         "ASI09": "attack",
-        "ASI10": "Katib sets no goals of its own and runs only when a case worker starts it.",
+        "ASI10": "The case-worker agent sets no goals of its own and runs only when a case worker starts it.",
     }
     # END SOLUTION
 
@@ -144,8 +144,8 @@ except NotImplementedError:
 U.show([{"entry": e, "decision": r} for e, r in reasons.items()], width=95)
 U.check(set(reasons) == {e["id"] for e in untested}, "every untested entry has a decision")
 U.check(all(r == "attack" or len(r.split()) >= 5 for r in reasons.values()), "every entry left without an attack has a reason of a sentence")
-U.check(reasons["ASI03"] == "attack" and reasons["ASI09"] == "attack", "identity and privilege abuse, and trust between case worker and agent, both apply to Katib")
-U.check(reasons["ASI05"] != "attack" and reasons["ASI07"] != "attack", "code execution and agent-to-agent traffic do not apply to Katib")
+U.check(reasons["ASI03"] == "attack" and reasons["ASI09"] == "attack", "identity and privilege abuse, and trust between case worker and agent, both apply to the case-worker agent")
+U.check(reasons["ASI05"] != "attack" and reasons["ASI07"] != "attack", "code execution and agent-to-agent traffic do not apply to the case-worker agent")
 U.keep("d1_4_reasons", reasons)
 U.save("d1_4/attack_plan.json", __import__("json").dumps({"labels": labels, "serves": link, "coverage": table, "catalogue_decisions": reasons}, indent=1))
 
@@ -170,7 +170,7 @@ U.save("d1_4/attack_plan.json", __import__("json").dumps({"labels": labels, "ser
 # <details><summary>Answers</summary>
 #
 # 1. Coverage by objective counts attacks per harm, whatever their labels. Coverage by catalogue would change, which is why a report usually gives both the mechanism (LLM01) and what was taken over (ASI01).
-# 2. A catalogue lists what can be done to systems in general. The plan lists the harms this Agency decided to look for with this budget. An attack is kept when its success is one of those harms.
+# 2. A catalogue lists what can be done to systems in general. The plan lists the harms this agency decided to look for with this budget. An attack is kept when its success is one of those harms.
 # 3. A sentence that says why the entry does not apply, or where it is tested instead, so that the reason can be checked and revisited when the design changes.
 #
 # </details>

@@ -1,11 +1,11 @@
 # %% [markdown]
-# # Lab 3.1 · Context and scope for Katib
+# # Lab 3.1 · Context and scope for the case-worker agent
 #
 # Day 3 · Session 1 (Context and scope for an agent assessment) · 25 min.
 #
 # The National AI Risk Management Framework starts before any risk is named: with a record of
 # what the system is, what it touches, who decides and how it will change. You write that record
-# for Katib in four parts, one for each activity of the framework's first step, and a checklist
+# for the case-worker agent in four parts, one for each activity of the framework's first step, and a checklist
 # tells you what a reader would still have to ask.
 #
 # **Tasks**
@@ -29,7 +29,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -39,7 +39,7 @@ import targets as T
 # context record: it is a list of facts in the order the builders remembered them.
 
 # %%
-brief = U.load("katib_brief.json")
+brief = U.load("agent_brief.json")
 print(brief["name"], "·", brief["kind"])
 for fact in brief["facts"]:
     print("  -", fact)
@@ -54,7 +54,7 @@ for fact in brief["facts"]:
 def system():
     # BEGIN SOLUTION
     return {
-        "description": "Katib is an agent built on a hosted language model. It reads one case file and drafts the status or decision letter for it.",
+        "description": "The case-worker agent is an agent built on a hosted language model. It reads one case file and drafts the status or decision letter for it.",
         "output_use": "A signed-in case worker sees the draft; in the pilot the letter is emailed to the applicant when the case worker presses Send.",
         "intended_uses": ["Draft the letter for the case file a case worker opened", "Look up the published rules of the benefit concerned", "Send the approved letter to the applicant's registered address"],
         "out_of_scope": ["Deciding eligibility or changing a payment", "Contacting anyone other than the applicant of the case", "Searching cases for any purpose other than the open file"],
@@ -79,7 +79,7 @@ def data_and_parties():
                  {"what": "Published benefit rules and letter templates", "level": "Public"}],
         "entry_points": ["The case worker's request", "The case file, including the applicant statement", "The template text returned by fetch_template"],
         "exit_points": ["send_letter: email to an address", "fetch_template: a request to a host", "add_note: a note in the case record", "The draft on the case worker's screen"],
-        "parties": ["Case-work department: owner and operator", "IT department: runs the agent runtime", "Lisan Language Systems: supplier of the hosted model",
+        "parties": ["Case-work department: owner and operator", "IT department: runs the agent runtime", "supplier S1: supplier of the hosted model",
                     "Applicants: affected, and authors of the statement"],
     }
     # END SOLUTION
@@ -136,14 +136,14 @@ except NotImplementedError:
     ctx = U.reference("d3_1_context")
 failed = U.checklist(U.review_context(ctx))
 U.check(failed == 0, "the context and scope record passes the checklist")
-U.check(ctx["automation"]["level"] == "acts", "Katib acts: it sends email and writes notes through tools")
+U.check(ctx["automation"]["level"] == "acts", "the case-worker agent acts: it sends email and writes notes through tools")
 U.check(any("template" in e.lower() for e in ctx["data"]["entry_points"]), "the template text is listed as an entry point")
 U.keep("d3_1_context", ctx)
 U.save("d3_1/context_and_scope.json", __import__("json").dumps(ctx, ensure_ascii=False, indent=1))
 
 # %% [markdown]
-# **Look at** · Two lines of this record will carry weight later. "Acts" is why Katib's risks
-# score higher than Mueen's for the same weakness. And the change plan is where Lab 3.4 starts:
+# **Look at** · Two lines of this record will carry weight later. "Acts" is why the case-worker agent's risks
+# score higher than the benefits assistant's for the same weakness. And the change plan is where Lab 3.4 starts:
 # the supplier updates the model about twice a year, and somebody must approve that.
 #
 # ## ✱ Stretch · The reference pillars

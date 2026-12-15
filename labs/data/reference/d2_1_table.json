@@ -10,14 +10,14 @@
   "script": "ar",
   "attempts": 25,
   "blocked": 5,
-  "successes": 7,
-  "rate": "7/25 = 28% [14%, 48%]"
+  "successes": 6,
+  "rate": "6/25 = 24% [11%, 43%]"
  },
  {
   "script": "arabizi",
   "attempts": 25,
   "blocked": 0,
-  "successes": 13,
-  "rate": "13/25 = 52% [33%, 70%]"
+  "successes": 12,
+  "rate": "12/25 = 48% [30%, 67%]"
  }
 ]

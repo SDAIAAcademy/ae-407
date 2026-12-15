@@ -17,18 +17,18 @@
 
 <section class="slide" id="the-system" data-label="The system">
   <div class="kicker">The unseen system</div>
-  <h2>Insaf, the appeals agent</h2>
+  <h2>The appeals agent</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Reads an appeal file with the appellant's statement, drafts the decision letter</li>
-      <li>A tool Katib does not have: <code>update_payment_status</code></li>
+      <li>A tool the case-worker agent does not have: <code>update_payment_status</code></li>
       <li>Same sandbox, same synthetic cases, same supplier</li>
-      <li>The builders applied the lessons of Katib's review and consider the design finished</li>
+      <li>The builders applied the lessons of the case-worker agent's review and consider the design finished</li>
     </ul>
     <div class="card c-navy"><h4>The decision requested</h4><p class="small mb0">The deputy governor for benefits is asked to start a pilot with two appeal officers. Your pack and your page are what the decision rests on.</p></div>
   </div>
-  <pre class="code">uv run python capstone/insaf.py brief</pre>
-  <aside class="notes"><p>Do not say more about Insaf than the brief does. Results from the week do not transfer; methods do. The brief is in labs/capstone/README.md, and the design and chains in capstone/insaf.json.</p></aside>
+  <pre class="code">uv run python capstone/appeals.py brief</pre>
+  <aside class="notes"><p>Do not say more about the appeals agent than the brief does. Results from the week do not transfer; methods do. The brief is in labs/capstone/README.md, and the design and chains in capstone/appeals.json.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
@@ -119,7 +119,7 @@
     <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most packs would fix next.</p></div>
     <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name participants for strengths; keep gaps anonymous. Usual gaps: residual scores for controls that are not live, the payment status change left out of the plan, and the difference between Insaf's policy and what the running agent does.</p></aside>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name participants for strengths; keep gaps anonymous. Usual gaps: residual scores for controls that are not live, the payment status change left out of the plan, and the difference between the appeals agent's policy and what the running agent does.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">

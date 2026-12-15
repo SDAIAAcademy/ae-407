@@ -26,12 +26,12 @@
   {
    "control": "MANAGE 2.4",
    "kind": "none",
-   "ask": "The case-work supervisor names who may stop Katib and within how many minutes, and shows one drill"
+   "ask": "The case-work supervisor names who may stop the case-worker agent and within how many minutes, and shows one drill"
   },
   {
    "control": "MANAGE 4.3",
    "kind": "none",
-   "ask": "The head of AI assurance extends the Agency's incident process to the agent, with a record of one exercise"
+   "ask": "The head of AI assurance extends the agency's incident process to the agent, with a record of one exercise"
   },
   {
    "control": "MEASURE 2.11",

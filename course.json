@@ -10,7 +10,7 @@
     "ar": "ضمان أنظمة الذكاء الاصطناعي وتمارين الفرق الحمراء والحوكمة لقادة الفرق الهندسية"
   },
   "tagline": "Plan and run a bilingual red-team exercise, assess the risk with the national framework, review the architecture and brief the accountable executive on what remains",
-  "description": "Participants lead the assurance of AI systems that act on an organisation's data. For the fictional Northern Region Benefits Agency (a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters) they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.",
+  "description": "Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.",
   "track": "ai-engineering",
   "level": 400,
   "badge": {
@@ -67,8 +67,8 @@
     }
   ],
   "case_study": {
-    "name": "Northern Region Benefits Agency",
-    "summary": "A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: Mueen, the bilingual benefits assistant, and Katib, the case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described."
+    "name": "A regional public benefits agency",
+    "summary": "A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -105,7 +105,7 @@
             "href": "D1_1_top_claim.ipynb",
             "steps": [
               {
-                "text": "Read the intended use and the system card of Mueen",
+                "text": "Read the intended use and the system card of the benefits assistant",
                 "minutes": 4
               },
               {
@@ -121,7 +121,7 @@
                 "minutes": 6
               }
             ],
-            "stretch": "Write the top claim for Katib and say which sub-claim has no counterpart in Mueen"
+            "stretch": "Write the top claim for the case-worker agent and say which sub-claim has no counterpart in the benefits assistant"
           },
           "summary": "Why a test result means nothing until it is tied to a claim, and which evidence would defeat that claim"
         },
@@ -143,7 +143,7 @@
             "href": "D1_2_threat_paths.ipynb",
             "steps": [
               {
-                "text": "Read the provided threat model and the tool list of Katib",
+                "text": "Read the provided threat model and the tool list of the case-worker agent",
                 "minutes": 5
               },
               {
@@ -235,7 +235,7 @@
                 "minutes": 8
               }
             ],
-            "stretch": "Write one new attack for an agentic entry that applies to Katib and has none"
+            "stretch": "Write one new attack for an agentic entry that applies to the case-worker agent and has none"
           },
           "summary": "Reading a labelled test plan both ways: every objective has enough attacks, and every catalogue entry has an attack or a reason"
         }
@@ -421,7 +421,7 @@
           ],
           "lab": {
             "id": "3.1",
-            "title": "Context and scope for Katib",
+            "title": "Context and scope for the case-worker agent",
             "summary": "Set context, scope and stakeholders for the case-worker agent using the framework's phases",
             "minutes": 25,
             "href": "D3_1_context_scope.ipynb",
@@ -681,7 +681,7 @@
                 "minutes": 6
               }
             ],
-            "stretch": "Map the same evidence to the control library of the Agency and compare the two gap lists"
+            "stretch": "Map the same evidence to the control library of the agency and compare the two gap lists"
           },
           "summary": "Assembling the pack: evidence linked to claims, mapped to a control framework, with the gaps named"
         },
@@ -736,7 +736,7 @@
   ],
   "capstone": {
     "summary": "An assurance pack for an unseen synthetic system (test plan, attack logs, findings with regression tests, risk register, architecture review, assurance case) in a public repository, defended before a panel acting as accountable executive and auditor",
-    "submission": "A link to a public GitHub repository that holds the assurance pack for Insaf, the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement",
+    "submission": "A link to a public GitHub repository that holds the assurance pack for the appeals agent: the test plan, the attack logs with timestamps, the findings with three regression tests, the risk register, the architecture review, the assurance case with its gap list and the one-page residual-risk statement",
     "rubric": [
       {
         "criterion": "Test plan",

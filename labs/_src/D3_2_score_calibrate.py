@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 2 (Calibrating risk scores across assessors) · 25 min.
 #
-# Twelve risks of Katib and Mueen are on the table, each with the evidence the team has. You sort
+# Twelve risks of the case-worker agent and the benefits assistant are on the table, each with the evidence the team has. You sort
 # them into the seven risk types of the national framework, score likelihood and impact alone on
 # the 4 by 4 matrix, compare with a second scorer and calibrate on the evidence. In class your
 # partner is the person next to you; the notebook also carries the sheet of the security
@@ -30,7 +30,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -77,7 +77,7 @@ U.keep("d3_2_types", my_types)
 # Likelihood, 1 to 4: rare, unlikely, likely, almost certain. Judge it from exposure, the controls
 # in place, how easy the event is, and precedent. Impact, 1 to 4: low, medium, high, catastrophic.
 # Judge it from the severity of the harm, how many are affected, the sensitivity of the data or
-# decision, and how fast the Agency recovers. Catastrophic is for the extreme case only, such as
+# decision, and how fast the benefits agency (the case organisation) recovers. Catastrophic is for the extreme case only, such as
 # a wide leak of highly sensitive data. Level = likelihood × impact.
 #
 # ✏️ **Exercise** · `my_scores()` returns a dict from each risk id to a dict with `likelihood`

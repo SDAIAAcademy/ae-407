@@ -1,4 +1,4 @@
-# Residual-risk statement: Insaf
+# Residual-risk statement: the appeals agent
 
 One page, at most 300 words, no term that needs this course to understand.
 

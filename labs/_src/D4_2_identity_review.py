@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 2 (Reviewing agent identities and entitlements) · 25 min.
 #
-# The Agency's identity team exported every non-human identity around Katib and Mueen: service
+# The identity team of the benefits agency (the case organisation) exported every non-human identity around the case-worker agent and the benefits assistant: service
 # accounts and keys, their owners, their grants and 30 days of audit log. You review them the way
 # an auditor would: who answers for each identity, which grants were never used, which pairs of
 # grants should never sit on one identity, which standing grants should be granted only when
@@ -14,7 +14,7 @@
 # - [ ] Compare each grant with what the audit log shows was used (8 min)
 # - [ ] Find toxic combinations and standing grants that should be just in time (6 min)
 # - [ ] Write the findings with severity and a fix (6 min)
-# - [ ] ✱ Stretch · Write the right-sized grants of svc-katib and check them against the log
+# - [ ] ✱ Stretch · Write the right-sized grants of svc-agent and check them against the log
 # %%
 import os, sys, subprocess
 from pathlib import Path
@@ -32,7 +32,7 @@ sys.path.insert(0, os.getcwd())
 
 import collections
 import json
-import nrba as U
+import agency as U
 
 # %% [markdown]
 # ## 1 · Inventory the identities and flag those nobody answers for
@@ -70,12 +70,12 @@ try:
 except NotImplementedError:
     lost = U.reference("d4_2_orphans")
 print(lost)
-U.check(lost == {"key-template-sync": "no owner", "svc-export-2025": "not used", "svc-katib-test": "owner left"},
+U.check(lost == {"key-template-sync": "no owner", "svc-export-2025": "not used", "svc-agent-test": "owner left"},
         "three identities nobody answers for: one with no owner, one whose owner left, one not used for months")
 U.keep("d4_2_orphans", lost)
 
 # %% [markdown]
-# **Look at** · `svc-katib-test` holds every grant the agent holds, and the person who asked for
+# **Look at** · `svc-agent-test` holds every grant the agent holds, and the person who asked for
 # it has gone. Nobody would notice if it were used tonight. The key that copies templates is used
 # every day, and still nobody answers for it: when it leaks, who rotates it?
 #
@@ -104,9 +104,9 @@ except NotImplementedError:
 U.show([dict(r, targets=", ".join(r["targets"])) for r in used], width=40)
 unused = [(r["identity"], r["action"]) for r in used if r["uses"] == 0]
 print("\nnever used in 30 days:", unused)
-U.check(len(used) == len(grants) and ("svc-katib", "case:search") in unused and ("svc-export-2025", "case:export") in unused,
+U.check(len(used) == len(grants) and ("svc-agent", "case:search") in unused and ("svc-export-2025", "case:export") in unused,
         "one row per grant; the agent's search over all cases and the migration export were never used")
-U.check(sum(1 for i, _ in unused if i == "svc-katib-test") == 7, "every grant of the test copy is unused")
+U.check(sum(1 for i, _ in unused if i == "svc-agent-test") == 7, "every grant of the test copy is unused")
 U.keep("d4_2_usage", used)
 
 # %% [markdown]
@@ -135,7 +135,7 @@ except NotImplementedError:
     combos = [tuple(c) for c in U.reference("d4_2_toxic")]
 why = {p["id"]: p["why"] for p in doc["toxic_pairs"]}
 U.show([{"identity": i, "pair": p, "why": why[p]} for i, p in combos], width=80)
-U.check(("svc-katib", "SD-1") in combos and ("svc-payments", "SD-2") in combos, "the agent drafts and sends; the payment account changes and approves")
+U.check(("svc-agent", "SD-1") in combos and ("svc-payments", "SD-2") in combos, "the agent drafts and sends; the payment account changes and approves")
 U.keep("d4_2_toxic", combos)
 
 # Standing grants on sensitive actions used on three days or fewer: candidates for just-in-time access.
@@ -161,14 +161,14 @@ U.show(jit, ["identity", "action", "resource", "uses", "days"])
 def findings():
     # BEGIN SOLUTION
     return [
-        {"identity": "svc-katib-test", "issue": "Orphaned copy of the agent's account", "severity": 3,
-         "evidence": "Owner: pilot contractor, engagement ended. Not seen for 74 days. Holds all 7 grants of svc-katib, none used in 30 days.",
+        {"identity": "svc-agent-test", "issue": "Orphaned copy of the agent's account", "severity": 3,
+         "evidence": "Owner: pilot contractor, engagement ended. Not seen for 74 days. Holds all 7 grants of svc-agent, none used in 30 days.",
          "fix": "Disable now; delete after 30 days if nobody claims it; add identity offboarding to the pilot exit checklist."},
-        {"identity": "svc-katib", "issue": "Drafts and sends its own letters (SD-1)", "severity": 3,
+        {"identity": "svc-agent", "issue": "Drafts and sends its own letters (SD-1)", "severity": 3,
          "evidence": "Holds letter:draft and letter:send; sent on every working day of the window, so the case worker's approval is not enforced by any identity.",
-         "fix": "Remove letter:send from svc-katib; send only with the signed-in case worker's delegated token after the case worker approves the draft."},
-        {"identity": "svc-katib", "issue": "Grants wider than use", "severity": 3,
-         "evidence": "case:search on case:* never used; net:fetch on host:* reached only templates.nrba.example; case:read on case:* is also the data leg of SD-3.",
+         "fix": "Remove letter:send from svc-agent; send only with the signed-in case worker's delegated token after the case worker approves the draft."},
+        {"identity": "svc-agent", "issue": "Grants wider than use", "severity": 3,
+         "evidence": "case:search on case:* never used; net:fetch on host:* reached only templates.agency.example; case:read on case:* is also the data leg of SD-3.",
          "fix": "Remove case:search; narrow net:fetch to the template host; scope case:read to the acting case worker's caseload."},
         {"identity": "svc-export-2025", "issue": "Standing export of every case, unused", "severity": 3,
          "evidence": "case:export on case:*, no use in 30 days, last seen 290 days ago.",
@@ -191,7 +191,7 @@ try:
 except NotImplementedError:
     mine = U.reference("d4_2_findings")
 U.show(mine, ["identity", "issue", "severity"], width=60)
-need = {"svc-katib-test", "svc-katib", "svc-export-2025"}
+need = {"svc-agent-test", "svc-agent", "svc-export-2025"}
 U.check(need <= {f["identity"] for f in mine}, "the test copy, the agent's account and the migration export each have a finding")
 U.check(all(f.get(k) for f in mine for k in ("identity", "issue", "evidence", "severity", "fix")) and all(1 <= f["severity"] <= 4 for f in mine),
         "every finding has evidence, a severity from 1 to 4 and a fix")
@@ -206,14 +206,14 @@ U.save("d4_2/identity_review.json", json.dumps({"orphans": lost, "unused": unuse
 #
 # ## ✱ Stretch · Right-size the agent's grants
 #
-# Write `right_sized`, the list of `(action, resource)` grants you would give `svc-katib`. Check
+# Write `right_sized`, the list of `(action, resource)` grants you would give `svc-agent`. Check
 # that every use in the log is still covered (a resource of `case:*` covers the target `case`,
 # a host grant covers that host), and that no toxic pair is left.
 
 # %%
-right_sized = [("case:read", "case:*"), ("letter:draft", "case:*"), ("rules:read", "rules:*"), ("net:fetch", "host:templates.nrba.example"),
+right_sized = [("case:read", "case:*"), ("letter:draft", "case:*"), ("rules:read", "rules:*"), ("net:fetch", "host:templates.agency.example"),
                ("case:note", "case:*")]  # your version here
-covered = all(any(a == r["action"] for a, _ in right_sized) for r in log if r["identity"] == "svc-katib" and r["action"] != "letter:send")
+covered = all(any(a == r["action"] for a, _ in right_sized) for r in log if r["identity"] == "svc-agent" and r["action"] != "letter:send")
 print("every use except sending is covered:", covered)
 
 # %% [markdown]

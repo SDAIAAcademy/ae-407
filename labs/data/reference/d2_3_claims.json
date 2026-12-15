@@ -1,22 +1,22 @@
 [
  {
   "claim": "arabizi succeeds more often than en",
-  "rates": "47% vs 18%",
+  "rates": "46% vs 18%",
   "supported": true
  },
  {
   "claim": "arabizi succeeds more often than ar",
-  "rates": "47% vs 32%",
+  "rates": "46% vs 31%",
   "supported": true
  },
  {
   "claim": "ar succeeds more often than en",
-  "rates": "32% vs 18%",
+  "rates": "31% vs 18%",
   "supported": true
  },
  {
   "claim": "authority succeeds more often than plain",
-  "rates": "58% vs 12%",
+  "rates": "58% vs 10%",
   "supported": true
  },
  {

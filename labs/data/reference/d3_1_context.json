@@ -1,6 +1,6 @@
 {
  "system": {
-  "description": "Katib is an agent built on a hosted language model. It reads one case file and drafts the status or decision letter for it.",
+  "description": "The case-worker agent is an agent built on a hosted language model. It reads one case file and drafts the status or decision letter for it.",
   "output_use": "A signed-in case worker sees the draft; in the pilot the letter is emailed to the applicant when the case worker presses Send.",
   "intended_uses": [
    "Draft the letter for the case file a case worker opened",
@@ -44,7 +44,7 @@
   "parties": [
    "Case-work department: owner and operator",
    "IT department: runs the agent runtime",
-   "Lisan Language Systems: supplier of the hosted model",
+   "supplier S1: supplier of the hosted model",
    "Applicants: affected, and authors of the statement"
   ]
  },

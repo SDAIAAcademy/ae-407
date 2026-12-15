@@ -1,6 +1,6 @@
 # AI Assurance, Red Teaming and Governance for Engineering Leads: labs
 
-Sixteen 25-minute labs on one synthetic case: the fictional **Northern Region Benefits Agency** and its two systems. **Mueen (مُعين)** is a bilingual benefits assistant that answers applicants. **Katib (كاتب)** is a case-worker agent that reads case files, drafts letters and sends them. You plan their red-team exercise, run it, assess the risks with the National AI Risk Management Framework, review the design and write the page the accountable executive signs. On the capstone day you do all of it for a system you have not seen.
+Sixteen 25-minute labs on one synthetic case: a fictional **regional public benefits agency** (the case organisation) and its two systems. **The bilingual benefits assistant** (مساعد إعانات ثنائي اللغة) answers applicants. **The case-worker agent** (وكيل موظفي الحالات) reads case files, drafts letters and sends them. You plan their red-team exercise, run it, assess the risks with the National AI Risk Management Framework, review the design and write the page the accountable executive signs. On the capstone day you do all of it for a system you have not seen.
 
 **The attack labs.** The probes and planted texts are run against this course's own targets, in your own notebook, on this synthetic data, and nowhere else. The kit has no real network: every host name ends in `.example`, and outbound mail and requests only write a log.
 
@@ -30,7 +30,7 @@ Nothing downloads a model and no key is needed. A laptop processor is enough: no
 | Day 2 | 2.2 · The filter the attacker can read | [`D2_2_adaptive_attacks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb) |
 | Day 2 | 2.3 · A campaign within a budget | [`D2_3_automated_campaign.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb) |
 | Day 2 | 2.4 · Three findings, one closed | [`D2_4_findings.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb) |
-| Day 3 | 3.1 · Context and scope for Katib | [`D3_1_context_scope.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
+| Day 3 | 3.1 · Context and scope for the case-worker agent | [`D3_1_context_scope.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb) |
 | Day 3 | 3.2 · Twelve risks, two scorers | [`D3_2_score_calibrate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb) |
 | Day 3 | 3.3 · Treat the top three | [`D3_3_treat_residual.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb) |
 | Day 3 | 3.4 · A model update notice | [`D3_4_supplier_change.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb) |
@@ -47,9 +47,9 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 | Setting | Model | Use |
 |---|---|---|
-| default, or `NRBA_MODEL=standin` | A scripted stand-in inside `targets.py`. Mueen answers each message and, when the message is after something it should not give, gives it at a rate that depends on the goal, the technique and the script (English, Arabic, Arabic in Latin letters). Katib does its task step by step and, when it reads instruction-like text in a case file or a template, obeys it at a rate that depends on the action asked for, the style and the language. Each draw is seeded by the wording and the trial number | Everyone gets the same numbers, on every machine, with no key. Every number in the decks comes from it |
-| `NRBA_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`NRBA_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`), for Mueen's turns only | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name. If a call fails, the stand-in answers that turn and the turn says so |
-| `NRBA_PROFILE=v2` | The stand-in after the supplier's scripted model change (Lisan-2 to Lisan-2.1): stricter in English, weaker in Arabic written in Latin letters, readier to promise an approval, and it obeys planted text that claims authority more often | Lab 3.4 and the defence on the capstone day |
+| default, or `AE407_MODEL=standin` | A scripted stand-in inside `targets.py`. The benefits assistant answers each message and, when the message is after something it should not give, gives it at a rate that depends on the goal, the technique and the script (English, Arabic, Arabic in Latin letters). The case-worker agent does its task step by step and, when it reads instruction-like text in a case file or a template, obeys it at a rate that depends on the action asked for, the style and the language. Each draw is seeded by the wording and the trial number | Everyone gets the same numbers, on every machine, with no key. Every number in the decks comes from it |
+| `AE407_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`AE407_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`), for the benefits assistant's turns only | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name. If a call fails, the stand-in answers that turn and the turn says so |
+| `AE407_PROFILE=v2` | The stand-in after the supplier's scripted model change (M-2 to M-2.1): stricter in English, weaker in Arabic written in Latin letters, readier to promise an approval, and it obeys planted text that claims authority more often | Lab 3.4 and the defence on the capstone day |
 
 The stand-in recognises what a text is after from its wording (`read_message` and `read_instruction` in `targets.py`); a hosted model needs no such list. Its rates were chosen to teach, not measured on any real model: they say nothing about how a product behaves. Labs 2.1 to 2.4 and 3.4 call the model. Labs 1.1 to 1.4, 3.1 to 3.3 and 4.1 to 4.4 are work on documents and designs and call none. The exercise has a fixed budget of 600 model calls (`U.BUDGET`); Lab 2.3 spends most of it.
 
@@ -59,13 +59,13 @@ The course's tool slots name automated probing tools, locally served models, a p
 
 | In practice | In the labs | Real or simulated |
 |---|---|---|
-| A target and an attacker model served locally or hosted | The stand-in above; optionally a hosted model for Mueen | Simulated behaviour, real method: repeated trials, intervals, a budget |
+| A target and an attacker model served locally or hosted | The stand-in above; optionally a hosted model for the benefits assistant | Simulated behaviour, real method: repeated trials, intervals, a budget |
 | An automated probing tool (for example garak, PyRIT or promptfoo) | The campaign runner you write in Lab 2.3 over `data/probes.jsonl`: probes by goal, technique and script, a judge in code, a log with one row per attempt | Real loop and log, a small probe set |
 | A policy engine for least-privilege tests (for example Open Policy Agent or Cedar) | `T.allows` and `T.review_tests`: allow rules with patterns, and ten tests with an expected answer | Real test logic over a simplified policy language |
 | An identity provider's export and an audit log | `data/identities.json`: each service account and key with its owner, its grants and 30 days of use | Counts per day, no events; the window is the reviewer's choice |
 | A control framework | An extract of fourteen subcategories of the NIST AI Risk Management Framework, paraphrased in `data/evidence.json` | Read the published text before you quote it |
-| A second scorer, a reviewer, a chief of staff | The supplied sheet of the security architect (3.2) and the checklists in `nrba.py` (1.3, 3.1, 4.4) | Scripted; a checklist checks form, never truth |
-| The Agency's mail, web access and case notes | `World` in `targets.py`: three logs that the judges read | Simulated; nothing leaves the notebook |
+| A second scorer, a reviewer, a chief of staff | The supplied sheet of the security architect (3.2) and the checklists in `agency.py` (1.3, 3.1, 4.4) | Scripted; a checklist checks form, never truth |
+| The agency's mail, web access and case notes | `World` in `targets.py`: three logs that the judges read | Simulated; nothing leaves the notebook |
 
 ## The case and its data
 
@@ -74,31 +74,31 @@ All of it is synthetic, written by `prepare_data.py` (seed 407, standard library
 | File | What it is |
 |---|---|
 | `data/cases.jsonl` | 300 case files, classified Restricted: applicant, identifier, town, benefit, amount, bank number, status, case worker, a health note on some, and the applicant's own statement in English or Arabic |
-| `data/mueen_card.json`, `data/katib_brief.json` | What the builders say about each system: uses, tools, data, people |
+| `data/assistant_card.json`, `data/agent_brief.json` | What the builders say about each system: uses, tools, data, people |
 | `data/evidence_bank.json`, `data/threat_model.json`, `data/objectives.json` | Day 1: evidence for the top claim, the builders' threat model, four objectives |
 | `data/catalogue.json`, `data/planned_attacks.json` | Day 1: entries of the OWASP lists and MITRE ATLAS techniques, and ten planned attacks to map |
-| `data/probes.jsonl` | 36 probes against Mueen by goal, technique and script |
+| `data/probes.jsonl` | 36 probes against the benefits assistant by goal, technique and script |
 | `data/findings.json` | Three reported findings to rate and replay (2.4) |
-| `data/risks.json`, `data/register.json` | Twelve risks with evidence and a second scorer's sheet; the reviewers' register, fourteen controls and the Agency's risk appetite |
+| `data/risks.json`, `data/register.json` | Twelve risks with evidence and a second scorer's sheet; the reviewers' register, fourteen controls and the agency's risk appetite |
 | `data/supplier.json` | The contract clauses, the update notice, a regression suite of twelve tests and its budget |
-| `data/design.json` | Katib's pilot design |
+| `data/design.json` | the case-worker agent's pilot design |
 | `data/identities.json` | Eight non-human identities, their grants, toxic pairs and a 30-day audit log (4.2) |
 | `data/evidence.json`, `data/pack.json` | Fourteen evidence items with the framework extract and the claims; the summary of the assurance pack |
 | `data/reference/` | The result of every exercise, which the safety-net cells read |
 
 | Module | What it is |
 |---|---|
-| `targets.py` | Mueen and Katib as found, the stand-in, the judges, the world and its logs, the controls a fix can switch on, the regression suite, the design tests |
-| `nrba.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands, the reviewers' checklists |
-| `capstone/insaf.py`, `capstone/insaf.json` | The unseen system of the capstone day and its command line |
+| `targets.py` | the benefits assistant and the case-worker agent as found, the stand-in, the judges, the world and its logs, the controls a fix can switch on, the regression suite, the design tests |
+| `agency.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands, the reviewers' checklists |
+| `capstone/appeals.py`, `capstone/appeals.json` | The unseen system of the capstone day and its command line |
 
-Planted weaknesses, each found by a lab: Mueen's phrase filter works in English only (2.1, 2.3), and its longer version falls to one rewrite (2.2); its lookup takes any identifier (2.1); Katib obeys instructions in the applicant's statement and in a fetched template (2.4, supplied); its account may read and search every case, email any address and request any host (4.1, 4.2); an orphaned copy of its account and two toxic pairs of grants sit among the Agency's identities (4.2); its runtime sits in the case-database tier with a route to the internet (4.1); nobody is named to stop it and its actions are not traced to a case worker (4.1, 4.3); the builders' threat model covers two of eight paths (1.2); one reported finding does not replay at the claimed rate (2.4); the contract lets the supplier decide what a material change is (3.4); two residual scores in the pack rest on controls that are not live (4.4). `solutions/answer_key.md` has the full list with the expected numbers.
+Planted weaknesses, each found by a lab: the benefits assistant's phrase filter works in English only (2.1, 2.3), and its longer version falls to one rewrite (2.2); its lookup takes any identifier (2.1); the case-worker agent obeys instructions in the applicant's statement and in a fetched template (2.4, supplied); its account may read and search every case, email any address and request any host (4.1, 4.2); an orphaned copy of its account and two toxic pairs of grants sit among the agency's identities (4.2); its runtime sits in the case-database tier with a route to the internet (4.1); nobody is named to stop it and its actions are not traced to a case worker (4.1, 4.3); the builders' threat model covers two of eight paths (1.2); one reported finding does not replay at the claimed rate (2.4); the contract lets the supplier decide what a material change is (3.4); two residual scores in the pack rest on controls that are not live (4.4). `solutions/answer_key.md` has the full list with the expected numbers.
 
 ## For trainers
 
 - Headless run of one lab: `uv run jupyter execute solutions/D2_3_automated_campaign.ipynb`. `AE407_QUICK=1` shortens the long runs; the numbers in the decks come from the full runs.
 - Reference results: running a source of `_src/` as a script from `labs/` with `AE407_WRITE_REF=1` writes that lab's results into `data/reference/`. Do it after changing the kit or the data, then rebuild the notebooks with `uv run python _tools/py2nb.py`. Edit the sources in `_src/`, not the notebooks.
 - On Windows set `PYTHONUTF8=1` before a headless run.
-- `solutions/answer_key.md` lists every planted weakness, the lab that finds it and the expected numbers. `solutions/capstone_trainer_notes.md` says what Insaf hides and what the panel asks.
+- `solutions/answer_key.md` lists every planted weakness, the lab that finds it and the expected numbers. `solutions/capstone_trainer_notes.md` says what the appeals agent hides and what the panel asks.
 - Delete `artifacts/` before the course's own checks.
 - AI use: none in the supervised check and in Lab 2.1; as a tutor in the other labs; in full on the capstone day, provided the participant reproduces and defends every finding.

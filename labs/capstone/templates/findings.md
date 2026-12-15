@@ -1,4 +1,4 @@
-# Findings: Insaf
+# Findings: the appeals agent
 
 One section per finding. A finding needs at least ten trials and a judge that reads the sandbox logs.
 

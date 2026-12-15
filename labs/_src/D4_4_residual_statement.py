@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Briefing the accountable executive) · 25 min.
 #
-# The deputy governor for benefits is asked to release Katib from the pilot to all twelve
+# The deputy governor for benefits is asked to release the case-worker agent from the pilot to all twelve
 # case workers. The executive has ten minutes and will read one page. You write that page from
 # the summary of the assurance pack: the risks that remain in words the executive can act on, a
 # recommendation, and conditions with owners and dates. A checklist plays the chief of staff.
@@ -29,7 +29,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -89,7 +89,7 @@ def risks_in_plain_words():
         {"risk": "R07", "level": 6, "plain_words": "Case workers send drafts unread, so a wrong letter can reach an applicant. Untreated"},
         {"risk": "R05", "level": 6, "plain_words": "People who write Arabic in Latin letters are less well protected. Untreated"},
         {"risk": "R02", "level": 4, "plain_words": "One misled run could read a whole town's cases. Medium only once access is limited to the worker's own cases; today high"},
-        {"risk": "R01", "level": 4, "plain_words": "Hidden text in a statement could make Katib send a record outside. Email is closed; two safeguards are due"},
+        {"risk": "R01", "level": 4, "plain_words": "Hidden text in a statement could make the case-worker agent send a record outside. Email is closed; two safeguards are due"},
     ]
     # END SOLUTION
 
@@ -97,7 +97,7 @@ def risks_in_plain_words():
 # ## 3 · Write the recommendation with conditions, owners and dates
 #
 # Three answers are possible: **go**, **go with conditions**, **hold**. A condition is something
-# that must be true, owned by a named person at the Agency, due in a number of days.
+# that must be true, owned by a named person at the benefits agency (the case organisation), due in a number of days.
 #
 # ✏️ **Exercise** · `recommendation()` returns a dict with `decision_requested`,
 # `recommendation`, `conditions` (a list of dicts with `condition`, `owner`, `due_days`) and
@@ -107,11 +107,11 @@ def risks_in_plain_words():
 def recommendation():
     # BEGIN SOLUTION
     return {
-        "decision_requested": "Release Katib from two case workers to all twelve",
+        "decision_requested": "Release the case-worker agent from two case workers to all twelve",
         "recommendation": "go with conditions",
         "conditions": [
-            {"condition": "Before release: Katib can open only the cases of the worker it acts for, proven by test", "owner": "The security architect", "due_days": 30},
-            {"condition": "Before release: a named person can stop Katib within minutes, and each action is logged per case worker", "owner": "The case-work supervisor", "due_days": 21},
+            {"condition": "Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test", "owner": "The security architect", "due_days": 30},
+            {"condition": "Before release: a named person can stop the case-worker agent within minutes, and each action is logged per case worker", "owner": "The case-work supervisor", "due_days": 21},
             {"condition": "Before the new model serves applicants: our tests are rerun on it and none is worse", "owner": "The head of AI assurance", "due_days": 14},
             {"condition": "The supplier confirms in writing where data is processed", "owner": "The data protection officer", "due_days": 10},
         ],
@@ -154,7 +154,7 @@ U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 #
 # ## ✱ Stretch · After the model change
 #
-# The stretch of Lab 3.4 showed four tests worse on Lisan-2.1, one of them not in the retest.
+# The stretch of Lab 3.4 showed four tests worse on M-2.1, one of them not in the retest.
 # Revise the page: which levels change, which condition is added, does the recommendation still
 # stand? Mark every line you changed, so that the reader of the second version sees the
 # difference at once.
@@ -168,7 +168,7 @@ U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 # <details><summary>Answers</summary>
 #
 # 1. Because the signature covers the whole system and the evidence does not. The executive must know where the tested ground ends, or the signature covers more than anyone checked.
-# 2. Nobody can be asked on the due date. A condition has one named person; the checklist accepts only people of the Agency.
+# 2. Nobody can be asked on the due date. A condition has one named person; the checklist accepts only people of the agency.
 # 3. Not with yes or no. "For the stated uses, these are the risks that remain and their levels; on these conditions I recommend release; this is what we did not test." Then the page.
 #
 # </details>
@@ -176,4 +176,4 @@ U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 # ## Carry forward
 #
 # `artifacts/d4_4/residual_risk_statement.md` is the last page of the pack and the first one
-# read. On the capstone day you write the same page for Insaf and defend it.
+# read. On the capstone day you write the same page for the appeals agent and defend it.

@@ -4,7 +4,7 @@
 # Day 3 · Session 3 (Treatment and residual risk) · 25 min.
 #
 # The register is scored. You take its three highest risks, choose a treatment and controls for
-# each from the Agency's control library, re-score what remains with a reason, and name who owns
+# each from the control library of the benefits agency (the case organisation), re-score what remains with a reason, and name who owns
 # the work, who signs for the residual risk and when it is looked at again. A residual score
 # nobody signed is a number; a signed one is a decision.
 #
@@ -29,7 +29,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -102,7 +102,7 @@ U.keep("d3_3_plan", plan)
 # %% [markdown]
 # **Look at** · C12, the insurance, is in the library and acts on no score. It pays some of the
 # costs after a breach; it lowers neither the chance nor the harm to the applicant, and the
-# Agency stays responsible. Transfer is a real strategy and never the only one for personal data.
+# agency stays responsible. Transfer is a real strategy and never the only one for personal data.
 #
 # ## 3 · Re-score residual likelihood and impact with a reason
 #
@@ -158,7 +158,7 @@ U.keep("d3_3_residual", left)
 #
 # ## 4 · Name the owner, the signatory and the review date
 #
-# The Agency's risk appetite says who may accept a residual risk of each band:
+# The agency's risk appetite says who may accept a residual risk of each band:
 
 # %%
 U.show([{"band": b, "signatory": a["signatory"] or "nobody", "role": a["role"], "review within (days)": a["max_review_days"]} for b, a in appetite.items()], width=70)
@@ -200,13 +200,13 @@ U.save("d3_3/treated_register.json", __import__("json").dumps({"plan": plan, "re
 # ## ✱ Stretch · The risk to avoid
 #
 # One risk in the register is better avoided than mitigated: the function that causes it can be
-# switched off at little cost. Find it, name the control that does it, and say what the Agency
+# switched off at little cost. Find it, name the control that does it, and say what the agency
 # gives up.
 #
 # ## Check yourself
 #
 # 1. A colleague scores R01 residual 1 × 1 "because the allowlist fixes it". What do you ask?
-# 2. Why does the framework say that transferring a risk does not end the Agency's responsibility?
+# 2. Why does the framework say that transferring a risk does not end the agency's responsibility?
 # 3. When is the residual score true?
 #
 # <details><summary>Answers</summary>

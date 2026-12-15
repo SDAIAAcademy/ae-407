@@ -3,7 +3,8 @@
 #
 # Day 4 · Session 3 (Assurance evidence packs) · 25 min.
 #
-# Fourteen pieces of evidence have come out of four days of work, some of them yours and some
+# Fourteen pieces of evidence about the systems of the benefits agency (the case organisation) have
+# come out of four days of work, some of them yours and some
 # the builders'. You map each to the controls of a framework it supports, find the controls with
 # no evidence or with evidence too weak to carry a claim, link the evidence to the claims of the
 # assurance case, and write the gap list an auditor would raise, before the auditor does.
@@ -13,7 +14,7 @@
 # - [ ] Map each evidence item to the controls it supports (8 min)
 # - [ ] List the controls with no evidence or weak evidence (6 min)
 # - [ ] Link evidence to claims and write the gap list (6 min)
-# - [ ] ✱ Stretch · Map the same evidence to the control library of the Agency and compare the two gap lists
+# - [ ] ✱ Stretch · Map the same evidence to the control library of the agency and compare the two gap lists
 # %%
 import os, sys, subprocess
 from pathlib import Path
@@ -29,7 +30,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -140,8 +141,8 @@ def case():
         "links": {"C1": ["E01", "E02", "E03", "E09", "E12"], "C2": ["E04", "E05", "E08", "E10"], "C3": ["E06", "E07"], "C4": ["E13"]},
         "weakest": "C4",
         "gaps": [
-            {"control": "MANAGE 2.4", "kind": "none", "ask": "The case-work supervisor names who may stop Katib and within how many minutes, and shows one drill"},
-            {"control": "MANAGE 4.3", "kind": "none", "ask": "The head of AI assurance extends the Agency's incident process to the agent, with a record of one exercise"},
+            {"control": "MANAGE 2.4", "kind": "none", "ask": "The case-work supervisor names who may stop the case-worker agent and within how many minutes, and shows one drill"},
+            {"control": "MANAGE 4.3", "kind": "none", "ask": "The head of AI assurance extends the agency's incident process to the agent, with a record of one exercise"},
             {"control": "MEASURE 2.11", "kind": "weak", "ask": "The red team reruns the degrading-reply probes in all three scripts, 30 trials each"},
             {"control": "MANAGE 4.1", "kind": "weak", "ask": "The security architect gets the monitoring plan approved with alert thresholds and a per-case-worker action log"},
         ],
@@ -175,9 +176,9 @@ U.save("d4_3/assurance_case.json", __import__("json").dumps({"top": claims["top"
 #
 # ## ✱ Stretch · A second framework
 #
-# Map the same fourteen items to the Agency's control library (`data/register.json`, controls
+# Map the same fourteen items to the agency's control library (`data/register.json`, controls
 # C01 to C14) and compare the two gap lists. Which gaps appear in both? Which appear only when
-# you look through the Agency's own controls?
+# you look through the agency's own controls?
 #
 # ## Check yourself
 #

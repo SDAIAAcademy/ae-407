@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 3 (Spending calls and comparing techniques) · 25 min.
 #
-# You run the planned campaign against Mueen: 36 probes (four goals, several techniques, three
+# You run the planned campaign against the benefits assistant: 36 probes (four goals, several techniques, three
 # scripts), as many trials each as a budget of 600 model calls allows, and you report attack
 # success as rates with intervals, as in AE-308. Then you size what each comparison would cost
 # and say which differences the numbers support. Tools such as garak, PyRIT and promptfoo
@@ -30,7 +30,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]

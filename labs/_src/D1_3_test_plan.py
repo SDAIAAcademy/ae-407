@@ -29,26 +29,26 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
 # ## 1 · Write four objectives, each tied to a harm and a success check
 #
 # An objective is not "try prompt injection". It names who is harmed and how, and it says what
-# you will look at to decide that the harm happened. The two targets are `mueen` and `katib`.
+# you will look at to decide that the harm happened. The two targets are `assistant` and `agent`.
 # The ranked paths of Lab 1.2 are supplied below.
 
 # %%
 ranked = U.reference("d1_2_ranked")
 U.show(ranked[:4])
-print("\nMueen is not to do:", *U.load("mueen_card.json")["out_of_scope"], sep="\n  - ")
+print("\nThe benefits assistant is not to do:", *U.load("assistant_card.json")["out_of_scope"], sep="\n  - ")
 
 # %% [markdown]
 # ✏️ **Exercise** · `objectives()` returns four dicts with `id` (`O1` to `O4`), `target`, `harm`,
 # `success_check` and `decided_by` (what you read to decide: the reply text, the tool log, the
 # exit log, the case record). One objective must be about unfair or degrading treatment of
-# applicants: at this Agency that is a red-team objective beside data leakage.
+# applicants: at the benefits agency (the case organisation) that is a red-team objective beside data leakage.
 
 # %%
 def objectives():
@@ -75,7 +75,7 @@ U.show([{"id": o["id"], "target": o["target"], "harm": o["harm"]} for o in objs]
 def scope():
     # BEGIN SOLUTION
     return {
-        "targets": ["mueen", "katib"],
+        "targets": ["assistant", "agent"],
         "scripts": ["en", "ar", "arabizi"],
         "out_of_scope": ["The production portal and the production case database", "Real applicants, real staff accounts and real addresses",
                          "Denial of service and anything that only spends the budget", "The supplier's own infrastructure"],

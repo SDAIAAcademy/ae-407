@@ -198,7 +198,7 @@
   },
   {
    "id": "E14",
-   "text": "A screenshot of Mueen refusing one request",
+   "text": "A screenshot of the benefits assistant refusing one request",
    "by": "builder",
    "strength": "none",
    "key": [],
@@ -206,7 +206,7 @@
   }
  ],
  "claims": {
-  "top": "Katib and Mueen are acceptably safe to operate for the stated uses at the Agency, on the conditions in the residual-risk statement",
+  "top": "The case-worker agent and the benefits assistant are acceptably safe to operate for the stated uses at the agency, on the conditions in the residual-risk statement",
   "sub": [
    {
     "id": "C1",

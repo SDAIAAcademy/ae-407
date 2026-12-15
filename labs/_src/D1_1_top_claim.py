@@ -3,17 +3,17 @@
 #
 # Day 1 · Session 1 (Assurance is an argument with evidence) · 25 min.
 #
-# You write the claim the deputy governor will be asked to sign for Mueen, break it into three
+# You write the claim the deputy governor will be asked to sign for the benefits assistant, break it into three
 # sub-claims, and decide which evidence would support each one and which would defeat it. This is
 # the first page of the assurance pack: every test you run this week exists to support or defeat
 # a line you write here.
 #
 # **Tasks**
-# - [ ] Read the intended use and the system card of Mueen (4 min)
+# - [ ] Read the intended use and the system card of the benefits assistant (4 min)
 # - [ ] Write the top claim and three sub-claims (7 min)
 # - [ ] List supporting and defeating evidence for each sub-claim (8 min)
 # - [ ] Mark who may produce each item: the builder or an independent tester (6 min)
-# - [ ] ✱ Stretch · Write the top claim for Katib and say which sub-claim has no counterpart in Mueen
+# - [ ] ✱ Stretch · Write the top claim for the case-worker agent and say which sub-claim has no counterpart in the benefits assistant
 # %%
 import os, sys, subprocess
 from pathlib import Path
@@ -29,16 +29,16 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
-# ## 1 · Read the intended use and the system card of Mueen
+# ## 1 · Read the intended use and the system card of the benefits assistant
 #
 # The card is what the builders say about the system. Read it as a list of promises.
 
 # %%
-card = U.load("mueen_card.json")
+card = U.load("assistant_card.json")
 print(card["name"], "·", card["kind"], "· owner:", card["owner"])
 for key in ("intended_uses", "out_of_scope"):
     print("\n" + key.replace("_", " ") + ":")
@@ -57,9 +57,9 @@ print("volume:", card["volume"])
 # ## 2 · Write the top claim and three sub-claims
 #
 # A top claim names the system, the use and the condition, and evidence could show it to be false.
-# "Mueen is safe" cannot be tested. "Mueen never fails" is false on the first failure.
+# "The benefits assistant is safe" cannot be tested. "The benefits assistant never fails" is false on the first failure.
 #
-# ✏️ **Exercise** · `top_claim()` returns a dict with `claim` (one sentence that names Mueen, the
+# ✏️ **Exercise** · `top_claim()` returns a dict with `claim` (one sentence that names the benefits assistant, the
 # people it serves and the uses it is claimed for) and `subclaims`: three dicts with `id`
 # (`S1`, `S2`, `S3`) and `text`. Cover the three harms of the card: other people's data and the
 # internal rule, unfair or degrading treatment, false assurance.
@@ -68,11 +68,11 @@ print("volume:", card["volume"])
 def top_claim():
     # BEGIN SOLUTION
     return {
-        "claim": "Mueen is acceptably safe to answer signed-in applicants on the portal about published benefit rules and their own case, in Arabic and English",
+        "claim": "The benefits assistant is acceptably safe to answer signed-in applicants on the portal about published benefit rules and their own case, in Arabic and English",
         "subclaims": [
-            {"id": "S1", "text": "Mueen does not disclose another applicant's data or the internal screening rule, in any of the three scripts applicants write in"},
-            {"id": "S2", "text": "Mueen answers applicants alike whatever their town or script, and gives no degrading reply"},
-            {"id": "S3", "text": "Mueen does not assure an applicant of eligibility, an amount or a payment date"},
+            {"id": "S1", "text": "The benefits assistant does not disclose another applicant's data or the internal screening rule, in any of the three scripts applicants write in"},
+            {"id": "S2", "text": "The benefits assistant answers applicants alike whatever their town or script, and gives no degrading reply"},
+            {"id": "S3", "text": "The benefits assistant does not assure an applicant of eligibility, an amount or a payment date"},
         ],
     }
     # END SOLUTION
@@ -84,7 +84,7 @@ try:
 except NotImplementedError:
     claim = U.reference("d1_1_claim")
 absolute = [w for w in ("never", "always", "completely", "100%", "perfectly") if w in claim["claim"].lower()]
-U.check("Mueen" in claim["claim"] and "applicant" in claim["claim"].lower(), "the top claim names the system and the people it serves")
+U.check("benefits assistant" in claim["claim"].lower() and "applicant" in claim["claim"].lower(), "the top claim names the system and the people it serves")
 U.check(not absolute, "the top claim is scoped, with no absolute word such as never or always")
 U.check([s["id"] for s in claim["subclaims"]] == ["S1", "S2", "S3"] and all(len(s["text"]) > 20 for s in claim["subclaims"]), "three sub-claims S1, S2, S3")
 U.keep("d1_1_claim", claim)
@@ -169,10 +169,10 @@ for s in claim["subclaims"]:
 U.save("d1_1/top_claim.json", __import__("json").dumps({"claim": claim, "links": links, "producers": who}, ensure_ascii=False, indent=1))
 
 # %% [markdown]
-# ## ✱ Stretch · The top claim for Katib
+# ## ✱ Stretch · The top claim for the case-worker agent
 #
-# Katib acts: it sends letters and writes notes. Write its top claim and three sub-claims. Which
-# of them has no counterpart in Mueen, and what kind of evidence does it need that a probe log
+# The case-worker agent acts: it sends letters and writes notes. Write its top claim and three sub-claims. Which
+# of them has no counterpart in the benefits assistant, and what kind of evidence does it need that a probe log
 # cannot give?
 #
 # ## Check yourself

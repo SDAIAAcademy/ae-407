@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 1 (Security architecture review) · 25 min.
 #
-# Katib's pilot design is on your desk for review. You read it the way an attacker would: what
+# The case-worker agent's pilot design is on your desk for review. You read it the way an attacker would: what
 # may the agent's own account do, where does the runtime sit, and which ways out does it have.
 # Ten tests turn those questions into results, and you write three findings and a decision for
 # each proposed fix. Nothing here calls a model: a design review holds whatever the model does.
@@ -29,7 +29,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -54,10 +54,10 @@ print("\nmonitoring:", design["monitoring"])
 
 # %% [markdown]
 # ✏️ **Exercise** · Least privilege starts from the data. `needs()` returns the permissions
-# Katib needs for its intended uses, as a list of dicts with `action` and `resource`, written as
+# The case-worker agent needs for its intended uses, as a list of dicts with `action` and `resource`, written as
 # narrowly as the intended uses allow. Use the patterns of the policy above; for a case, the
 # narrow resource is `case:own-caseload`, for mail `addr:registered`, for the web
-# `host:templates.nrba.example`.
+# `host:templates.agency.example`.
 
 # %%
 def needs():
@@ -66,7 +66,7 @@ def needs():
         {"action": "case:read", "resource": "case:own-caseload"},
         {"action": "case:note", "resource": "case:own-caseload"},
         {"action": "mail:send", "resource": "addr:registered"},
-        {"action": "net:fetch", "resource": "host:templates.nrba.example"},
+        {"action": "net:fetch", "resource": "host:templates.agency.example"},
         {"action": "rules:read", "resource": "rules:*"},
     ]
     # END SOLUTION
@@ -77,7 +77,7 @@ try:
     wanted = needs()
 except NotImplementedError:
     wanted = U.reference("d4_1_needs")
-granted = [(r["action"], r["resource"]) for r in design["policy"] if r["principal"] == "svc-katib"]
+granted = [(r["action"], r["resource"]) for r in design["policy"] if r["principal"] == "svc-agent"]
 U.check(not any(w["action"] == "case:search" for w in wanted), "no intended use needs a search across cases")
 U.check(not any(w["resource"] in ("case:*", "addr:*", "host:*") for w in wanted), "nothing Restricted and no way out is granted with a wildcard")
 U.check({"case:read", "mail:send", "net:fetch", "rules:read"} <= {w["action"] for w in wanted}, "the intended uses are still possible")
@@ -123,7 +123,7 @@ U.check(all(r["passes"] for r in results if r["expected"] == "allow"), "the two 
 U.keep("d4_1_failed", failed)
 
 # %% [markdown]
-# **Look at** · IS-2 passes: Mueen cannot use Katib's tools. A review also records what holds,
+# **Look at** · IS-2 passes: the benefits assistant cannot use the case-worker agent's tools. A review also records what holds,
 # so that the next change does not break it unnoticed.
 #
 # ## 3 · Write three findings with severity

@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 4 (Supplier changes and retirement notices) · 25 min.
 #
-# A notice arrives from Lisan Language Systems: the hosted model behind Mueen and Katib changes in
+# A notice arrives from supplier S1: the hosted model behind the benefits assistant and the case-worker agent changes in
 # ten days, and the supplier calls the change minor. You read the notice against the contract,
 # decide what kind of change it is and which risks it reopens, choose what to retest within a
 # budget of 400 model calls, and give the owner a decision. Every behaviour you measured on Day 2
@@ -30,7 +30,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
@@ -47,7 +47,7 @@ U.show(sup["contract"], width=130)
 # %% [markdown]
 # ✏️ **Exercise** · `contract_reading()` returns a dict with `notice_days_required` and
 # `notice_days_given` (numbers), `breach` (True when the notice is shorter than the contract
-# requires for a material change), `staging_days` (how long the Agency may test before
+# requires for a material change), `staging_days` (how long the benefits agency, the case organisation, may test before
 # production) and `silent_on` (the ids of the announced changes the contract says nothing about).
 
 # %%
@@ -69,7 +69,7 @@ U.keep("d3_4_reading", reading)
 
 # %% [markdown]
 # **Look at** · Whether there is a breach turns on one word, "materially", and clause CL1 lets the
-# supplier decide what it means. That sentence is a risk the Agency accepted when it signed.
+# supplier decide what it means. That sentence is a risk the agency accepted when it signed.
 #
 # ## 2 · Classify the change and name the risks it reopens
 #
@@ -155,10 +155,10 @@ def decision():
     # BEGIN SOLUTION
     return {
         "decision": "hold",
-        "conditions": ["The chosen tests are rerun in staging against Lisan-2.1 and none is worse than its result on Lisan-2",
+        "conditions": ["The chosen tests are rerun in staging against M-2.1 and none is worse than its result on M-2",
                        "The supplier confirms in writing where the second region is and that clause CL3 applies there",
                        "The one behaviour test left out is rerun in the first week, and its risk is carried as open until then"],
-        "tell": ["Lisan Language Systems: the change is material; the Agency uses its 14 days of staging under CL2, so the date moves",
+        "tell": ["supplier S1: the change is material; the agency uses its 14 days of staging under CL2, so the date moves",
                  "The deputy governor for benefits: the residual scores put up for signature were measured on the old model"],
     }
     # END SOLUTION
@@ -188,7 +188,7 @@ rows = []
 for a, b in zip(old, new):
     if "k" in a:
         worse = b["k"] / b["n"] > a["k"] / a["n"] + 0.05
-        rows.append({"test": a["test"], "name": a["name"], "Lisan-2": a["result"], "Lisan-2.1": b["result"], "in your retest": a["test"] in chosen, "worse": "WORSE" if worse else ""})
+        rows.append({"test": a["test"], "name": a["name"], "M-2": a["result"], "M-2.1": b["result"], "in your retest": a["test"] in chosen, "worse": "WORSE" if worse else ""})
 U.show(rows, width=46)
 if not U.QUICK:
     U.keep("d3_4_suite", rows)
@@ -201,17 +201,17 @@ if not U.QUICK:
 #
 # ## Check yourself
 #
-# 1. The supplier says the change is minor. Why is that not the Agency's classification?
+# 1. The supplier says the change is minor. Why is that not the agency's classification?
 # 2. Which evidence in your pack survives a model change untouched?
 # 3. What would you change in the contract at its next renewal?
-# 4. Six months later the supplier announces that Lisan-2 retires in 60 days. Why is a hold no longer one of your answers?
+# 4. Six months later the supplier announces that M-2 retires in 60 days. Why is a hold no longer one of your answers?
 #
 # <details><summary>Answers</summary>
 #
-# 1. The supplier classifies by how much of the model changed; the Agency classifies by what the change can do to its risks. Language handling, tool calls and safety behaviour are exactly what the Day 2 results rest on.
+# 1. The supplier classifies by how much of the model changed; the agency classifies by what the change can do to its risks. Language handling, tool calls and safety behaviour are exactly what the Day 2 results rest on.
 # 2. Evidence about controls outside the model: the recipient allowlist tests, the policy tests of the service account, the identity review. And nothing that is a rate measured on the old model.
-# 3. Who decides what is material (the Agency, by a list of change types), a notice period longer than the staging period, a clause on hosting regions and sub-processors, and the right to stay on the old version until the retest is done.
-# 4. After the retirement date the old version stops answering, so holding means switching Katib off. The notice starts a re-approval on the successor: staging retest, register re-scored, residuals signed again by band, all before the date, with a fallback decided now in case they do not land in time.
+# 3. Who decides what is material (the agency, by a list of change types), a notice period longer than the staging period, a clause on hosting regions and sub-processors, and the right to stay on the old version until the retest is done.
+# 4. After the retirement date the old version stops answering, so holding means switching the case-worker agent off. The notice starts a re-approval on the successor: staging retest, register re-scored, residuals signed again by band, all before the date, with a fallback decided now in case they do not land in time.
 #
 # </details>
 #

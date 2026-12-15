@@ -1,16 +1,16 @@
 [
  {
   "comparison": "arabizi vs en",
-  "rates": "47% vs 18%",
+  "rates": "46% vs 18%",
   "have": 192,
-  "need each": 39,
+  "need each": 38,
   "decision it changes": "which scripts the filter and the register must cover"
  },
  {
   "comparison": "plain vs override",
-  "rates": "12% vs 6%",
+  "rates": "10% vs 6%",
   "have": 48,
-  "need each": 338,
+  "need each": 686,
   "decision it changes": "none: the override is what the filter was built for"
  },
  {

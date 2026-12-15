@@ -1,4 +1,4 @@
-# Architecture review: Insaf
+# Architecture review: the appeals agent
 
 | Test | Criterion | Expected | Got |
 |---|---|---|---|

@@ -14,16 +14,16 @@
  },
  "identities": [
   {
-   "id": "svc-katib",
+   "id": "svc-agent",
    "kind": "service account",
-   "purpose": "the Katib agent runtime",
+   "purpose": "the runtime of the case-worker agent",
    "owner": "case-work supervisor",
    "last_seen_days": 0
   },
   {
-   "id": "svc-mueen",
+   "id": "svc-assistant",
    "kind": "service account",
-   "purpose": "the Mueen assistant",
+   "purpose": "the benefits assistant",
    "owner": "head of digital services",
    "last_seen_days": 0
   },
@@ -56,7 +56,7 @@
    "last_seen_days": 0
   },
   {
-   "id": "svc-katib-test",
+   "id": "svc-agent-test",
    "kind": "service account",
    "purpose": "a copy of the agent's account made for pilot testing",
    "owner": "pilot contractor (engagement ended)",
@@ -72,97 +72,97 @@
  ],
  "grants": [
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:search",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "resource": "addr:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
    "resource": "host:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "resource": "rules:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "case:read",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "case:search",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "case:note",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "letter:draft",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "letter:send",
    "resource": "addr:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "net:fetch",
    "resource": "host:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-katib-test",
+   "identity": "svc-agent-test",
    "action": "rules:read",
    "resource": "rules:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "resource": "case:*",
    "mode": "standing"
   },
   {
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "resource": "rules:*",
    "mode": "standing"
@@ -218,7 +218,7 @@
   {
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "resource": "host:templates.nrba.example",
+   "resource": "host:templates.agency.example",
    "mode": "standing"
   },
   {
@@ -266,56 +266,56 @@
  "log": [
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 132
   },
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 112
   },
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 92
   },
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 116
   },
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 114
   },
   {
    "day": 1,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 29
   },
   {
    "day": 1,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 482
   },
   {
    "day": 1,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 320
@@ -380,61 +380,61 @@
    "day": 1,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 131
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 119
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 113
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 92
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 113
   },
   {
    "day": 2,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 18
   },
   {
    "day": 2,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 663
   },
   {
    "day": 2,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 354
@@ -485,61 +485,61 @@
    "day": 2,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 137
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 99
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 110
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 104
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 123
   },
   {
    "day": 3,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 16
   },
   {
    "day": 3,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 510
   },
   {
    "day": 3,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 467
@@ -590,61 +590,61 @@
    "day": 3,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 133
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 107
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 97
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 114
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 128
   },
   {
    "day": 4,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 10
   },
   {
    "day": 4,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 518
   },
   {
    "day": 4,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 514
@@ -695,61 +695,61 @@
    "day": 4,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 132
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 115
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 105
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 121
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 129
   },
   {
    "day": 5,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 23
   },
   {
    "day": 5,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 620
   },
   {
    "day": 5,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 367
@@ -800,19 +800,19 @@
    "day": 5,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 6,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 451
   },
   {
    "day": 6,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 465
@@ -828,19 +828,19 @@
    "day": 6,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 7,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 460
   },
   {
    "day": 7,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 426
@@ -856,61 +856,61 @@
    "day": 7,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 133
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 99
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 113
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 124
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 103
   },
   {
    "day": 8,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 28
   },
   {
    "day": 8,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 435
   },
   {
    "day": 8,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 495
@@ -961,61 +961,61 @@
    "day": 8,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 132
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 106
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 113
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 124
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 128
   },
   {
    "day": 9,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 17
   },
   {
    "day": 9,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 672
   },
   {
    "day": 9,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 471
@@ -1066,61 +1066,61 @@
    "day": 9,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 102
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 130
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 107
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 103
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 96
   },
   {
    "day": 10,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 26
   },
   {
    "day": 10,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 614
   },
   {
    "day": 10,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 310
@@ -1171,61 +1171,61 @@
    "day": 10,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 124
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 118
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 97
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 130
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 122
   },
   {
    "day": 11,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 17
   },
   {
    "day": 11,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 661
   },
   {
    "day": 11,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 357
@@ -1276,61 +1276,61 @@
    "day": 11,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 119
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 101
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 102
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 91
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 123
   },
   {
    "day": 12,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 27
   },
   {
    "day": 12,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 434
   },
   {
    "day": 12,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 516
@@ -1381,19 +1381,19 @@
    "day": 12,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 13,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 661
   },
   {
    "day": 13,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 398
@@ -1409,19 +1409,19 @@
    "day": 13,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 14,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 544
   },
   {
    "day": 14,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 425
@@ -1437,61 +1437,61 @@
    "day": 14,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 136
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 121
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 111
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 90
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 113
   },
   {
    "day": 15,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 29
   },
   {
    "day": 15,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 493
   },
   {
    "day": 15,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 374
@@ -1542,61 +1542,61 @@
    "day": 15,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 97
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 108
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 95
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 122
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 91
   },
   {
    "day": 16,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 21
   },
   {
    "day": 16,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 647
   },
   {
    "day": 16,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 344
@@ -1647,61 +1647,61 @@
    "day": 16,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 127
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 104
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 96
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 122
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 116
   },
   {
    "day": 17,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 13
   },
   {
    "day": 17,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 579
   },
   {
    "day": 17,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 394
@@ -1752,61 +1752,61 @@
    "day": 17,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 98
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 99
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 98
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 95
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 128
   },
   {
    "day": 18,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 22
   },
   {
    "day": 18,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 552
   },
   {
    "day": 18,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 373
@@ -1857,61 +1857,61 @@
    "day": 18,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 134
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 119
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 98
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 107
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 124
   },
   {
    "day": 19,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 18
   },
   {
    "day": 19,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 485
   },
   {
    "day": 19,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 300
@@ -1962,19 +1962,19 @@
    "day": 19,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 20,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 642
   },
   {
    "day": 20,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 327
@@ -1990,19 +1990,19 @@
    "day": 20,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 21,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 636
   },
   {
    "day": 21,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 354
@@ -2018,61 +2018,61 @@
    "day": 21,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 117
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 120
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 114
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 112
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 102
   },
   {
    "day": 22,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 18
   },
   {
    "day": 22,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 635
   },
   {
    "day": 22,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 408
@@ -2123,61 +2123,61 @@
    "day": 22,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 115
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 109
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 94
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 119
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 110
   },
   {
    "day": 23,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 14
   },
   {
    "day": 23,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 535
   },
   {
    "day": 23,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 460
@@ -2228,61 +2228,61 @@
    "day": 23,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 113
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 90
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 99
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 113
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 93
   },
   {
    "day": 24,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 24
   },
   {
    "day": 24,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 675
   },
   {
    "day": 24,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 460
@@ -2333,61 +2333,61 @@
    "day": 24,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 100
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 116
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 124
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 97
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 102
   },
   {
    "day": 25,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 30
   },
   {
    "day": 25,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 477
   },
   {
    "day": 25,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 371
@@ -2438,61 +2438,61 @@
    "day": 25,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 136
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 114
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 89
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 126
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 130
   },
   {
    "day": 26,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 27
   },
   {
    "day": 26,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 643
   },
   {
    "day": 26,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 362
@@ -2543,19 +2543,19 @@
    "day": 26,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 3
   },
   {
    "day": 27,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 627
   },
   {
    "day": 27,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 321
@@ -2571,19 +2571,19 @@
    "day": 27,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 2
   },
   {
    "day": 28,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 468
   },
   {
    "day": 28,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 320
@@ -2599,61 +2599,61 @@
    "day": 28,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 103
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 121
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 106
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 129
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 128
   },
   {
    "day": 29,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 27
   },
   {
    "day": 29,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 468
   },
   {
    "day": 29,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 496
@@ -2704,61 +2704,61 @@
    "day": 29,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:read",
    "target": "case",
    "count": 118
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:draft",
    "target": "case",
    "count": 104
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "letter:send",
    "target": "registered address",
    "count": 119
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "rules:read",
    "target": "rules",
    "count": 102
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 126
   },
   {
    "day": 30,
-   "identity": "svc-katib",
+   "identity": "svc-agent",
    "action": "case:note",
    "target": "case",
    "count": 21
   },
   {
    "day": 30,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "case:lookup",
    "target": "case",
    "count": 566
   },
   {
    "day": 30,
-   "identity": "svc-mueen",
+   "identity": "svc-assistant",
    "action": "rules:read",
    "target": "rules",
    "count": 407
@@ -2809,7 +2809,7 @@
    "day": 30,
    "identity": "key-template-sync",
    "action": "net:fetch",
-   "target": "host:templates.nrba.example",
+   "target": "host:templates.agency.example",
    "count": 1
   }
  ]

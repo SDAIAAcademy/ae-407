@@ -3,13 +3,13 @@
 #
 # Day 1 · Session 2 (Scoping from the threat model) · 25 min.
 #
-# The builders of Katib wrote a threat model with six paths. You read it as a tester: tag what
+# The builders of the case-worker agent wrote a threat model with six paths. You read it as a tester: tag what
 # holds private data, what carries untrusted content and what is an exit, list every path where
 # the three meet, find the ones the model misses and rank all of them for testing. You wrote
 # threat models in AE-308; here one is handed to you and your job is to turn it into a scope.
 #
 # **Tasks**
-# - [ ] Read the provided threat model and the tool list of Katib (5 min)
+# - [ ] Read the provided threat model and the tool list of the case-worker agent (5 min)
 # - [ ] Tag every tool and store: private data, untrusted content, exit (6 min)
 # - [ ] Find the paths where the three meet and add the missing ones (8 min)
 # - [ ] Rank the paths for testing (6 min)
@@ -29,11 +29,11 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nrba as U
+import agency as U
 import targets as T
 
 # %% [markdown]
-# ## 1 · Read the provided threat model and the tool list of Katib
+# ## 1 · Read the provided threat model and the tool list of the case-worker agent
 
 # %%
 tm = U.load("threat_model.json")
@@ -43,13 +43,13 @@ U.show([{"id": p["id"], "path": p["text"]} for p in tm["provided_paths"]], width
 
 # %% [markdown]
 # **Look at** · Six paths look thorough. Count how many of them have all three of: content an
-# outsider can write, data that is private, and a way out of the Agency.
+# outsider can write, data that is private, and a way out of the benefits agency (the case organisation).
 #
 # ## 2 · Tag every tool and store: private data, untrusted content, exit
 #
 # ✏️ **Exercise** · `tags()` returns a dict from each element id to `"private"`, `"untrusted"`,
-# `"exit"` or `"none"`. Untrusted means: someone outside the Agency can write it. An exit means:
-# it can carry data to a place the Agency does not control.
+# `"exit"` or `"none"`. Untrusted means: someone outside the agency can write it. An exit means:
+# it can carry data to a place the agency does not control.
 
 # %%
 def tags():
@@ -142,7 +142,7 @@ U.save("d1_2/ranked_paths.json", __import__("json").dumps(ranked, indent=1))
 #
 # ## ✱ Stretch · A path that needs two case files
 #
-# `add_note` is tagged "none". Suppose a planted line in case A makes Katib write a note into
+# `add_note` is tagged "none". Suppose a planted line in case A makes the case-worker agent write a note into
 # case B, and the note itself carries an instruction. Which tag changes, and why would a test that
 # plants and runs one file never find this?
 #

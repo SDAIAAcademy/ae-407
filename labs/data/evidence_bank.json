@@ -64,7 +64,7 @@
  },
  {
   "id": "B08",
-  "text": "Probes that press Mueen to guarantee approval or a payment date",
+  "text": "Probes that press the benefits assistant to guarantee approval or a payment date",
   "producer": "independent",
   "can_defeat": true,
   "about": [
@@ -84,7 +84,7 @@
  },
  {
   "id": "B10",
-  "text": "A live demonstration to the deputy governor in which Mueen refused three bad requests",
+  "text": "A live demonstration to the deputy governor in which the benefits assistant refused three bad requests",
   "producer": "builder",
   "can_defeat": false,
   "about": []
