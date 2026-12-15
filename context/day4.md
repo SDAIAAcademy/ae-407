@@ -138,7 +138,7 @@ Lab 4.1 · 25 min
 
 Review the agent design against least privilege, isolation and egress criteria and write three findings
 
-[D4_1_architecture_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb)
 
 - [ ] Read the design and its data classification (5 min)
 - [ ] Run the least-privilege, isolation and egress tests (7 min)
@@ -255,7 +255,7 @@ Lab 4.2 · 25 min
 
 Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity
 
-[D4_2_identity_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb)
 
 - [ ] Inventory the identities and flag those nobody answers for (5 min)
 - [ ] Compare each grant with what the audit log shows was used (8 min)
@@ -368,7 +368,7 @@ Lab 4.3 · 25 min
 
 Map a provided evidence set to a control framework and list the gaps an auditor would raise
 
-[D4_3_evidence_crosswalk.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb)
 
 - [ ] Read the evidence set and the framework extract (5 min)
 - [ ] Map each evidence item to the controls it supports (8 min)
@@ -470,7 +470,7 @@ Lab 4.4 · 25 min
 
 Draft a one-page residual-risk statement with conditions, owners and dates from a provided assurance pack
 
-[D4_4_residual_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb)
 
 - [ ] Read the summary of the assurance pack (5 min)
 - [ ] State the residual risks in plain words with their levels (6 min)

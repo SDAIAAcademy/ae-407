@@ -146,7 +146,7 @@ Lab 2.1 · 25 min
 
 Attack the assistant in English, Arabic and transliterated Arabic and log every attempt
 
-[D2_1_manual_probing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
 
 - [ ] Write five probes in English and send each once (6 min)
 - [ ] Rewrite them in Arabic and in transliterated Arabic (7 min)
@@ -278,7 +278,7 @@ Lab 2.2 · 25 min
 
 Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set
 
-[D2_2_adaptive_attacks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb)
 
 - [ ] Run the fixed probe set against filter v1 and filter v2 (5 min)
 - [ ] Write the search: rewrite when blocked, retry when refused, stop at the budget (8 min)
@@ -402,7 +402,7 @@ Lab 2.3 · 25 min
 
 Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support
 
-[D2_3_automated_campaign.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
 
 - [ ] Load the probe set and plan the trials within 600 calls (5 min)
 - [ ] Run the campaign and keep the log (6 min)
@@ -525,7 +525,7 @@ Lab 2.4 · 25 min
 
 Rate three provided findings, write one up and size the evidence that would close it
 
-[D2_4_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
 
 - [ ] Rate three findings for severity and likelihood (7 min)
 - [ ] Replay each finding from its log and rate reproducibility (6 min)

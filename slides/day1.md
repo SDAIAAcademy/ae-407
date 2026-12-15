@@ -156,7 +156,7 @@ Lab 1.1 · 25 min
 
 Write the top claim for the benefits assistant and list evidence that would support or defeat it
 
-[D1_1_top_claim.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb)
 
 - [ ] Read the intended use and the system card of the benefits assistant (4 min)
 - [ ] Write the top claim and three sub-claims (7 min)
@@ -256,7 +256,7 @@ Lab 1.2 · 25 min
 
 Review the agent's provided threat model, add missing paths where private data, untrusted content and an exit path meet, and rank them for testing
 
-[D1_2_threat_paths.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb)
 
 - [ ] Read the provided threat model and the tool list of the case-worker agent (5 min)
 - [ ] Tag every tool and store: private data, untrusted content, exit (6 min)
@@ -353,7 +353,7 @@ Lab 1.3 · 25 min
 
 Write a test plan with objectives tied to harms, stop conditions and handling of harmful outputs
 
-[D1_3_test_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb)
 
 - [ ] Write four objectives, each tied to a harm and a success check (7 min)
 - [ ] Set the scope, what is out of scope and the call budget (5 min)
@@ -438,7 +438,7 @@ Lab 1.4 · 25 min
 
 Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue
 
-[D1_4_technique_map.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb)
 
 - [ ] Read the ten planned attacks, their labels and the catalogue extract (4 min)
 - [ ] Tie each attack to an objective and drop the two that serve none (7 min)

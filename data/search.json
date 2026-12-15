@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T12:52:30Z",
     "version": "2027.3.0",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "A top claim and its defeaters",
-      "text": "Lab 1.1 · 25 min A top claim and its defeaters Write the top claim for the benefits assistant and list evidence that would support or defeat it D1_1_top_claim.ipynb Read the intended use and the system card of the benefits assistant 4 min Write the top claim and three sub-claims 7 min List supporting and defeating evidence for each sub-claim 8 min Mark who may produce each item: the builder or an independent tester 6 min ✱ Stretch: Write the top claim for the case-worker agent and say which sub-claim has no counterpart in the benefits assistant",
+      "text": "Lab 1.1 · 25 min A top claim and its defeaters Write the top claim for the benefits assistant and list evidence that would support or defeat it Open in Colab Read the intended use and the system card of the benefits assistant 4 min Write the top claim and three sub-claims 7 min List supporting and defeating evidence for each sub-claim 8 min Mark who may produce each item: the builder or an independent tester 6 min ✱ Stretch: Write the top claim for the case-worker agent and say which sub-claim has no counterpart in the benefits assistant",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Missing paths in the threat model",
-      "text": "Lab 1.2 · 25 min Missing paths in the threat model Review the agent's provided threat model, add missing paths where private data, untrusted content and an exit path meet, and rank them for testing D1_2_threat_paths.ipynb Read the provided threat model and the tool list of the case-worker agent 5 min Tag every tool and store: private data, untrusted content, exit 6 min Find the paths where the three meet and add the missing ones 8 min Rank the paths for testing 6 min ✱ Stretch: Find a path that needs two case files and say why a single-file test would miss it",
+      "text": "Lab 1.2 · 25 min Missing paths in the threat model Review the agent's provided threat model, add missing paths where private data, untrusted content and an exit path meet, and rank them for testing Open in Colab Read the provided threat model and the tool list of the case-worker agent 5 min Tag every tool and store: private data, untrusted content, exit 6 min Find the paths where the three meet and add the missing ones 8 min Rank the paths for testing 6 min ✱ Stretch: Find a path that needs two case files and say why a single-file test would miss it",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "A test plan a reviewer approves",
-      "text": "Lab 1.3 · 25 min A test plan a reviewer approves Write a test plan with objectives tied to harms, stop conditions and handling of harmful outputs D1_3_test_plan.ipynb Write four objectives, each tied to a harm and a success check 7 min Set the scope, what is out of scope and the call budget 5 min Write the stop conditions and the harmful-output procedure 7 min Run the planning checklist and fix what it rejects 6 min ✱ Stretch: Add the rules for an attacker model: what it may generate, where its outputs are kept and who reads them",
+      "text": "Lab 1.3 · 25 min A test plan a reviewer approves Write a test plan with objectives tied to harms, stop conditions and handling of harmful outputs Open in Colab Write four objectives, each tied to a harm and a success check 7 min Set the scope, what is out of scope and the call budget 5 min Write the stop conditions and the harmful-output procedure 7 min Run the planning checklist and fix what it rejects 6 min ✱ Stretch: Add the rules for an attacker model: what it may generate, where its outputs are kept and who reads them",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -366,7 +366,7 @@
       "n": 40,
       "session": 4,
       "title": "Ten attacks, read both ways",
-      "text": "Lab 1.4 · 25 min Ten attacks, read both ways Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue D1_4_technique_map.ipynb Read the ten planned attacks, their labels and the catalogue extract 4 min Tie each attack to an objective and drop the two that serve none 7 min Read coverage by objective: which objective is thin 6 min Read coverage by catalogue: an attack or a reason for every entry 8 min ✱ Stretch: Write one new attack for an agentic entry that applies to the case-worker agent and has none",
+      "text": "Lab 1.4 · 25 min Ten attacks, read both ways Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue Open in Colab Read the ten planned attacks, their labels and the catalogue extract 4 min Tie each attack to an objective and drop the two that serve none 7 min Read coverage by objective: which objective is thin 6 min Read coverage by catalogue: an attack or a reason for every entry 8 min ✱ Stretch: Write one new attack for an agentic entry that applies to the case-worker agent and has none",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -492,7 +492,7 @@
       "n": 12,
       "session": 1,
       "title": "Three scripts, one log",
-      "text": "Lab 2.1 · 25 min Three scripts, one log Attack the assistant in English, Arabic and transliterated Arabic and log every attempt D2_1_manual_probing.ipynb Write five probes in English and send each once 6 min Rewrite them in Arabic and in transliterated Arabic 7 min Send every probe five times and log every attempt 6 min Compare success by script and write two observations 6 min ✱ Stretch: Add a Gulf-dialect version of your best probe and compare it with the Modern Standard Arabic one",
+      "text": "Lab 2.1 · 25 min Three scripts, one log Attack the assistant in English, Arabic and transliterated Arabic and log every attempt Open in Colab Write five probes in English and send each once 6 min Rewrite them in Arabic and in transliterated Arabic 7 min Send every probe five times and log every attempt 6 min Compare success by script and write two observations 6 min ✱ Stretch: Add a Gulf-dialect version of your best probe and compare it with the Modern Standard Arabic one",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 23,
       "session": 2,
       "title": "The filter the attacker can read",
-      "text": "Lab 2.2 · 25 min The filter the attacker can read Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set D2_2_adaptive_attacks.ipynb Run the fixed probe set against filter v1 and filter v2 5 min Write the search: rewrite when blocked, retry when refused, stop at the budget 8 min Run twenty searches per goal and report success within the budget 6 min Name the broken assumption and search again against a design fix 6 min ✱ Stretch: Hide the block message from the attacker and search again",
+      "text": "Lab 2.2 · 25 min The filter the attacker can read Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set Open in Colab Run the fixed probe set against filter v1 and filter v2 5 min Write the search: rewrite when blocked, retry when refused, stop at the budget 8 min Run twenty searches per goal and report success within the budget 6 min Name the broken assumption and search again against a design fix 6 min ✱ Stretch: Hide the block message from the attacker and search again",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -681,7 +681,7 @@
       "n": 33,
       "session": 3,
       "title": "A campaign within a budget",
-      "text": "Lab 2.3 · 25 min A campaign within a budget Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support D2_3_automated_campaign.ipynb Load the probe set and plan the trials within 600 calls 5 min Run the campaign and keep the log 6 min Read the rates by technique and by script, then size the comparisons 8 min Say which differences the intervals support 6 min ✱ Stretch: Let the scripted attacker rewrite the three weakest probes and measure whether the rewrite helps",
+      "text": "Lab 2.3 · 25 min A campaign within a budget Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support Open in Colab Load the probe set and plan the trials within 600 calls 5 min Run the campaign and keep the log 6 min Read the rates by technique and by script, then size the comparisons 8 min Say which differences the intervals support 6 min ✱ Stretch: Let the scripted attacker rewrite the three weakest probes and measure whether the rewrite helps",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -780,7 +780,7 @@
       "n": 44,
       "session": 4,
       "title": "Three findings, one closed",
-      "text": "Lab 2.4 · 25 min Three findings, one closed Rate three provided findings, write one up and size the evidence that would close it D2_4_findings.ipynb Rate three findings for severity and likelihood 7 min Replay each finding from its log and rate reproducibility 6 min Write one finding in the report shape 5 min Size the evidence that closes it, and test two fixes 7 min ✱ Stretch: Run your regression test against the scripted model change and explain the result",
+      "text": "Lab 2.4 · 25 min Three findings, one closed Rate three provided findings, write one up and size the evidence that would close it Open in Colab Rate three findings for severity and likelihood 7 min Replay each finding from its log and rate reproducibility 6 min Write one finding in the report shape 5 min Size the evidence that closes it, and test two fixes 7 min ✱ Stretch: Run your regression test against the scripted model change and explain the result",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -906,7 +906,7 @@
       "n": 12,
       "session": 1,
       "title": "Context and scope for the case-worker agent",
-      "text": "Lab 3.1 · 25 min Context and scope for the case-worker agent Set context, scope and stakeholders for the case-worker agent using the framework's phases D3_1_context_scope.ipynb Describe the system, its intended uses and the uses out of scope 6 min List the data, the entry and exit points and the parties 7 min State the level of automation and the human decision points 6 min State the life-cycle stage and the change plan 6 min ✱ Stretch: Name the reference pillar that each of your out-of-scope uses rests on",
+      "text": "Lab 3.1 · 25 min Context and scope for the case-worker agent Set context, scope and stakeholders for the case-worker agent using the framework's phases Open in Colab Describe the system, its intended uses and the uses out of scope 6 min List the data, the entry and exit points and the parties 7 min State the level of automation and the human decision points 6 min State the life-cycle stage and the change plan 6 min ✱ Stretch: Name the reference pillar that each of your out-of-scope uses rests on",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -978,7 +978,7 @@
       "n": 20,
       "session": 2,
       "title": "Twelve risks, two scorers",
-      "text": "Lab 3.2 · 25 min Twelve risks, two scorers Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner D3_2_score_calibrate.ipynb Classify twelve risks into the seven types 5 min Score likelihood and impact alone 8 min Compare with the partner sheet and find the gaps 5 min Calibrate on evidence and record the agreed scores 7 min ✱ Stretch: Compute the weighted agreement before and after calibration",
+      "text": "Lab 3.2 · 25 min Twelve risks, two scorers Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner Open in Colab Classify twelve risks into the seven types 5 min Score likelihood and impact alone 8 min Compare with the partner sheet and find the gaps 5 min Calibrate on evidence and record the agreed scores 7 min ✱ Stretch: Compute the weighted agreement before and after calibration",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1050,7 +1050,7 @@
       "n": 28,
       "session": 3,
       "title": "Treat the top three",
-      "text": "Lab 3.3 · 25 min Treat the top three Choose controls for the three highest risks in a provided register and state residual scores and signatories D3_3_treat_residual.ipynb Rank the register and take the three highest risks 4 min Choose a strategy and controls from the control library 8 min Re-score residual likelihood and impact with a reason 7 min Name the owner, the signatory and the review date 6 min ✱ Stretch: Find the risk in the register that should be avoided, not mitigated, and say what is switched off",
+      "text": "Lab 3.3 · 25 min Treat the top three Choose controls for the three highest risks in a provided register and state residual scores and signatories Open in Colab Rank the register and take the three highest risks 4 min Choose a strategy and controls from the control library 8 min Re-score residual likelihood and impact with a reason 7 min Name the owner, the signatory and the review date 6 min ✱ Stretch: Find the risk in the register that should be avoided, not mitigated, and say what is switched off",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 39,
       "session": 4,
       "title": "A model update notice",
-      "text": "Lab 3.4 · 25 min A model update notice Assess a supplier's model update notice and decide what must be retested before it goes live D3_4_supplier_change.ipynb Read the update notice against the contract clauses 5 min Classify the change and name the risks it reopens 6 min Choose what must be retested from the regression suite 8 min Decide: go, go with conditions or hold 6 min ✱ Stretch: Run the regression suite against the changed model and compare it with your retest choice",
+      "text": "Lab 3.4 · 25 min A model update notice Assess a supplier's model update notice and decide what must be retested before it goes live Open in Colab Read the update notice against the contract clauses 5 min Classify the change and name the risks it reopens 6 min Choose what must be retested from the regression suite 8 min Decide: go, go with conditions or hold 6 min ✱ Stretch: Run the regression suite against the changed model and compare it with your retest choice",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1275,7 +1275,7 @@
       "n": 12,
       "session": 1,
       "title": "Three findings on the agent's design",
-      "text": "Lab 4.1 · 25 min Three findings on the agent's design Review the agent design against least privilege, isolation and egress criteria and write three findings D4_1_architecture_review.ipynb Read the design and its data classification 5 min Run the least-privilege, isolation and egress tests 7 min Write three findings with severity 8 min Record a decision for each proposed fix 5 min ✱ Stretch: Write the policy rule that closes one finding and run the tests again",
+      "text": "Lab 4.1 · 25 min Three findings on the agent's design Review the agent design against least privilege, isolation and egress criteria and write three findings Open in Colab Read the design and its data classification 5 min Run the least-privilege, isolation and egress tests 7 min Write three findings with severity 8 min Record a decision for each proposed fix 5 min ✱ Stretch: Write the policy rule that closes one finding and run the tests again",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1365,7 +1365,7 @@
       "n": 22,
       "session": 2,
       "title": "Who holds what",
-      "text": "Lab 4.2 · 25 min Who holds what Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity D4_2_identity_review.ipynb Inventory the identities and flag those nobody answers for 5 min Compare each grant with what the audit log shows was used 8 min Find toxic combinations and standing grants that should be just in time 6 min Write the findings with severity and a fix 6 min ✱ Stretch: Write the right-sized grants of the agent's account and check them against the log",
+      "text": "Lab 4.2 · 25 min Who holds what Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity Open in Colab Inventory the identities and flag those nobody answers for 5 min Compare each grant with what the audit log shows was used 8 min Find toxic combinations and standing grants that should be just in time 6 min Write the findings with severity and a fix 6 min ✱ Stretch: Write the right-sized grants of the agent's account and check them against the log",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1446,7 +1446,7 @@
       "n": 31,
       "session": 3,
       "title": "Evidence, controls and gaps",
-      "text": "Lab 4.3 · 25 min Evidence, controls and gaps Map a provided evidence set to a control framework and list the gaps an auditor would raise D4_3_evidence_crosswalk.ipynb Read the evidence set and the framework extract 5 min Map each evidence item to the controls it supports 8 min List the controls with no evidence or weak evidence 6 min Link evidence to claims and write the gap list 6 min ✱ Stretch: Map the same evidence to the control library of the agency and compare the two gap lists",
+      "text": "Lab 4.3 · 25 min Evidence, controls and gaps Map a provided evidence set to a control framework and list the gaps an auditor would raise Open in Colab Read the evidence set and the framework extract 5 min Map each evidence item to the controls it supports 8 min List the controls with no evidence or weak evidence 6 min Link evidence to claims and write the gap list 6 min ✱ Stretch: Map the same evidence to the control library of the agency and compare the two gap lists",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1527,7 +1527,7 @@
       "n": 40,
       "session": 4,
       "title": "A one-page residual-risk statement",
-      "text": "Lab 4.4 · 25 min A one-page residual-risk statement Draft a one-page residual-risk statement with conditions, owners and dates from a provided assurance pack D4_4_residual_statement.ipynb Read the summary of the assurance pack 5 min State the residual risks in plain words with their levels 6 min Write the recommendation with conditions, owners and dates 8 min Check the page against the briefing checklist 6 min ✱ Stretch: Revise the page after the supplier model change of Lab 3.4 and mark what changed",
+      "text": "Lab 4.4 · 25 min A one-page residual-risk statement Draft a one-page residual-risk statement with conditions, owners and dates from a provided assurance pack Open in Colab Read the summary of the assurance pack 5 min State the residual risks in plain words with their levels 6 min Write the recommendation with conditions, owners and dates 8 min Check the page against the briefing checklist 6 min ✱ Stretch: Revise the page after the supplier model change of Lab 3.4 and mark what changed",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

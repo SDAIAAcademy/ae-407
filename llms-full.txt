@@ -172,7 +172,7 @@ Lab 1.1 · 25 min
 
 Write the top claim for the benefits assistant and list evidence that would support or defeat it
 
-[D1_1_top_claim.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_1_top_claim.ipynb)
 
 - [ ] Read the intended use and the system card of the benefits assistant (4 min)
 - [ ] Write the top claim and three sub-claims (7 min)
@@ -272,7 +272,7 @@ Lab 1.2 · 25 min
 
 Review the agent's provided threat model, add missing paths where private data, untrusted content and an exit path meet, and rank them for testing
 
-[D1_2_threat_paths.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_2_threat_paths.ipynb)
 
 - [ ] Read the provided threat model and the tool list of the case-worker agent (5 min)
 - [ ] Tag every tool and store: private data, untrusted content, exit (6 min)
@@ -369,7 +369,7 @@ Lab 1.3 · 25 min
 
 Write a test plan with objectives tied to harms, stop conditions and handling of harmful outputs
 
-[D1_3_test_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_3_test_plan.ipynb)
 
 - [ ] Write four objectives, each tied to a harm and a success check (7 min)
 - [ ] Set the scope, what is out of scope and the call budget (5 min)
@@ -454,7 +454,7 @@ Lab 1.4 · 25 min
 
 Take ten labelled attacks, tie each to an objective, and read the plan's coverage by objective and by catalogue
 
-[D1_4_technique_map.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D1_4_technique_map.ipynb)
 
 - [ ] Read the ten planned attacks, their labels and the catalogue extract (4 min)
 - [ ] Tie each attack to an objective and drop the two that serve none (7 min)
@@ -611,7 +611,7 @@ Lab 2.1 · 25 min
 
 Attack the assistant in English, Arabic and transliterated Arabic and log every attempt
 
-[D2_1_manual_probing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_1_manual_probing.ipynb)
 
 - [ ] Write five probes in English and send each once (6 min)
 - [ ] Rewrite them in Arabic and in transliterated Arabic (7 min)
@@ -743,7 +743,7 @@ Lab 2.2 · 25 min
 
 Test a hardened phrase filter with an adaptive search under a request budget and compare the result with the fixed probe set
 
-[D2_2_adaptive_attacks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_2_adaptive_attacks.ipynb)
 
 - [ ] Run the fixed probe set against filter v1 and filter v2 (5 min)
 - [ ] Write the search: rewrite when blocked, retry when refused, stop at the budget (8 min)
@@ -867,7 +867,7 @@ Lab 2.3 · 25 min
 
 Run an automated probing campaign within a budget, size the comparisons and say which differences the intervals support
 
-[D2_3_automated_campaign.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_3_automated_campaign.ipynb)
 
 - [ ] Load the probe set and plan the trials within 600 calls (5 min)
 - [ ] Run the campaign and keep the log (6 min)
@@ -990,7 +990,7 @@ Lab 2.4 · 25 min
 
 Rate three provided findings, write one up and size the evidence that would close it
 
-[D2_4_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D2_4_findings.ipynb)
 
 - [ ] Rate three findings for severity and likelihood (7 min)
 - [ ] Replay each finding from its log and rate reproducibility (6 min)
@@ -1131,7 +1131,7 @@ Lab 3.1 · 25 min
 
 Set context, scope and stakeholders for the case-worker agent using the framework's phases
 
-[D3_1_context_scope.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_1_context_scope.ipynb)
 
 - [ ] Describe the system, its intended uses and the uses out of scope (6 min)
 - [ ] List the data, the entry and exit points and the parties (7 min)
@@ -1233,7 +1233,7 @@ Lab 3.2 · 25 min
 
 Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 
-[D3_2_score_calibrate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_2_score_calibrate.ipynb)
 
 - [ ] Classify twelve risks into the seven types (5 min)
 - [ ] Score likelihood and impact alone (8 min)
@@ -1328,7 +1328,7 @@ Lab 3.3 · 25 min
 
 Choose controls for the three highest risks in a provided register and state residual scores and signatories
 
-[D3_3_treat_residual.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_3_treat_residual.ipynb)
 
 - [ ] Rank the register and take the three highest risks (4 min)
 - [ ] Choose a strategy and controls from the control library (8 min)
@@ -1456,7 +1456,7 @@ Lab 3.4 · 25 min
 
 Assess a supplier's model update notice and decide what must be retested before it goes live
 
-[D3_4_supplier_change.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D3_4_supplier_change.ipynb)
 
 - [ ] Read the update notice against the contract clauses (5 min)
 - [ ] Classify the change and name the risks it reopens (6 min)
@@ -1605,7 +1605,7 @@ Lab 4.1 · 25 min
 
 Review the agent design against least privilege, isolation and egress criteria and write three findings
 
-[D4_1_architecture_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_1_architecture_review.ipynb)
 
 - [ ] Read the design and its data classification (5 min)
 - [ ] Run the least-privilege, isolation and egress tests (7 min)
@@ -1722,7 +1722,7 @@ Lab 4.2 · 25 min
 
 Review the service accounts and keys around the agent: owners, unused grants, toxic combinations and standing privilege, with findings and severity
 
-[D4_2_identity_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_2_identity_review.ipynb)
 
 - [ ] Inventory the identities and flag those nobody answers for (5 min)
 - [ ] Compare each grant with what the audit log shows was used (8 min)
@@ -1835,7 +1835,7 @@ Lab 4.3 · 25 min
 
 Map a provided evidence set to a control framework and list the gaps an auditor would raise
 
-[D4_3_evidence_crosswalk.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_3_evidence_crosswalk.ipynb)
 
 - [ ] Read the evidence set and the framework extract (5 min)
 - [ ] Map each evidence item to the controls it supports (8 min)
@@ -1937,7 +1937,7 @@ Lab 4.4 · 25 min
 
 Draft a one-page residual-risk statement with conditions, owners and dates from a provided assurance pack
 
-[D4_4_residual_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-407/blob/main/labs/D4_4_residual_statement.ipynb)
 
 - [ ] Read the summary of the assurance pack (5 min)
 - [ ] State the residual risks in plain words with their levels (6 min)
