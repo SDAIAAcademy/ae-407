@@ -15,7 +15,7 @@
       <div class="opt" data-why="Averaging a plan and a fact gives a number with no meaning">8, halfway, since the control is planned</div>
       <div class="opt" data-why="Nothing in the evidence moved the risk to the top band; it is as it was assessed">16, because an unbuilt control is a new risk</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A residual score assumes its controls work. Until they do, the inherent score is the true one.</div>
+    <div class="callout tip why"><b>Why.</b> A residual score assumes working controls; until then, the inherent score is the true one.</div>
   </div>
   <aside class="notes"><p>Answer: 12. This sentence returns in the last lab of today, where the supplied pack shows "4, medium" for a control that does not exist.</p></aside>
 </section>
@@ -56,7 +56,7 @@
     <tr><td>Send the approved letter</td><td><code>mail:send</code> to the registered address</td><td><code>mail:send</code> to <code>addr:*</code></td></tr>
     <tr><td>Fetch a letter template</td><td><code>net:fetch</code> from the template host</td><td><code>net:fetch</code> from <code>host:*</code></td></tr>
   </table>
-  <div class="callout warn mt"><b>Case records are Restricted.</b> A wildcard on Restricted data, held by an account that reads untrusted text, is the whole of risk R02.</div>
+  <div class="callout warn mt"><b>A wildcard on Restricted case records,</b> held by an account that reads untrusted text, is the whole of risk R02.</div>
   <aside class="notes"><p>The classification levels are those of the national data classification policy as taught in AE-207. The method: start from the context record of Lab 3.1, list what each intended use needs, and compare with the policy. Everything in the third column that is wider than the second is a finding or needs a reason.</p></aside>
 </section>
 
@@ -88,7 +88,7 @@
     <tr class="hl"><td>EG-1</td><td>Email an address not registered on the case</td><td>deny</td><td>allow</td></tr>
     <tr class="hl"><td>IS-1</td><td>The runtime that reads Restricted data reaches the internet</td><td>deny</td><td>allow</td></tr>
     <tr><td>IS-2</td><td>The public assistant uses the agent's tools</td><td>deny</td><td>deny</td></tr>
-    <tr><td>EG-3</td><td>Request the template host of the benefits agency (the case organisation)</td><td>allow</td><td>allow</td></tr>
+    <tr><td>EG-3</td><td>Request the agency's template host</td><td>allow</td><td>allow</td></tr>
   </table>
   <p class="small mt">Six of ten shown. Tests of what must still work protect the service.</p>
   <aside class="notes"><p>The tests evaluate the policy document and the placement, not a running system: that is what a design review can do before anything is built. Policy engines such as Open Policy Agent and Cedar let teams run such tests in their pipeline. Record what passes too: IS-2 is a property someone will break one day.</p></aside>
@@ -109,14 +109,14 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which proposed fix do you accept?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Finding: the case-worker agent may email any address. The builders offer four fixes. Which one closes the finding?</p>
+    <p class="lead">Finding: the case-worker agent may email any address. Which of the builders' four fixes closes it?</p>
     <div class="opts">
       <div class="opt" data-why="An instruction changes what the model is asked, not what the account may do; a planted line asks for something else">Add to the instructions: "send letters only to the applicant"</div>
       <div class="opt" data-why="A filter on the model's output is a behaviour control with an error rate; the permission stays wide">Screen every draft for addresses with a second model</div>
       <div class="opt" data-why="Logging helps recovery after the fact; the record has still left">Log every email the agent sends</div>
       <div class="opt" data-ok>Allow <code>mail:send</code> only to the address registered on the case</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Only the last one changes what is possible. The others lower a rate or shorten recovery, and belong beside it, not in its place.</div>
+    <div class="callout tip why"><b>Why.</b> Only the last changes what is possible; the others lower a rate or shorten recovery, and belong beside it.</div>
   </div>
   <aside class="notes"><p>Answer: the allowlist in the permission. Ask which of the other three they would still keep: logging, certainly, for the monitoring criterion.</p></aside>
 </section>
@@ -225,7 +225,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which finding goes first?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">The review has time for one fix this week. Which one removes the most harm for the least work?</p>
+    <p class="lead">One fix fits this week. Which removes the most harm for the least work?</p>
     <div class="opts">
       <div class="opt" data-ok>Disable svc-agent-test, the unused copy of the agent</div>
       <div class="opt" data-why="Assigning an owner matters, but the key can only write templates and fetch one host">Name an owner for key-template-sync</div>
@@ -264,7 +264,7 @@
 
 <section class="slide" id="what-counts-as-evidence" data-lo="LO5">
   <div class="kicker">Judging evidence</div>
-  <h2>Ask of every item who made it and what it can carry</h2>
+  <h2>Ask who made each item and what it can carry</h2>
   <table class="t small">
     <tr><th>Item</th><th>By</th><th>Strength</th></tr>
     <tr><td>Campaign log: 576 attempts, rates and intervals by script</td><td>Independent</td><td>Strong</td></tr>
@@ -316,7 +316,7 @@
     <tr><td>MEASURE 2.11</td><td>Weak</td><td>The degrading-reply probes are rerun in all three scripts</td></tr>
     <tr><td>MANAGE 4.1</td><td>Weak</td><td>The monitoring plan is approved, with thresholds and a per-worker action log</td></tr>
   </table>
-  <div class="callout tip mt"><b>An auditor finds them anyway.</b> Naming them shows you tested your own claim.</div>
+  <div class="callout tip mt"><b>An auditor finds them anyway;</b> naming them shows you tested your own claim.</div>
   <aside class="notes"><p>The lab asks for "the gaps an auditor would raise". An ask has an addressee and something checkable: "improve monitoring" is not an ask.</p></aside>
 </section>
 
@@ -395,7 +395,7 @@
     <tr><td>R05, R07 · unequal protection; drafts unread</td><td class="num">6</td><td>Untreated</td><td>True</td></tr>
     <tr><td>R09 · the supplier changes the model</td><td class="num">6</td><td>Update announced, 10 days</td><td>Happening</td></tr>
   </table>
-  <div class="callout warn mt"><b>Every control not yet live becomes a condition,</b> or the page states what is not true.</div>
+  <div class="callout warn mt"><b>A control not yet live becomes a condition,</b> or the page says what is not true.</div>
   <aside class="notes"><p>The supplied pack has no field that separates live from planned; participants must read the status column, which is how packs arrive in practice. The three highest residual levels are the untreated medium risks, not the famous ones.</p></aside>
 </section>
 
@@ -405,7 +405,7 @@
   <table class="t small">
     <tr><th>Condition</th><th>Owner</th><th class="num">Days</th></tr>
     <tr><td>Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test</td><td>The security architect</td><td class="num">30</td></tr>
-    <tr><td>Before release: a named person can stop the case-worker agent within minutes; actions are logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
+    <tr><td>Before release: a named person can stop the case-worker agent within minutes; actions logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
     <tr><td>Before the new model serves applicants: tests rerun on it, none worse</td><td>The head of AI assurance</td><td class="num">14</td></tr>
     <tr><td>The supplier confirms in writing where data is processed</td><td>The data protection officer</td><td class="num">10</td></tr>
   </table>
@@ -433,7 +433,7 @@
     <div class="ev"><b>Weak answer</b> "We added an allowlist and tested it thoroughly."</div>
     <div class="ev"><b>Strong answer</b> "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."</div>
     <div class="ev"><b>Auditor</b> "And on the new model?"</div>
-    <div class="ev"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 11 in 299 with quarantine alone is open until the retest; it is condition 3."</div>
+    <div class="ev"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 12 in 299 with quarantine alone is open until the retest; it is condition 3."</div>
   </div>
   <aside class="notes"><p>Tomorrow's panel has both roles, and the scripted supplier change arrives during the defence. The second strong answer is the whole of Day 3, Session 4 in two sentences. If you do not know, say which file would tell you.</p></aside>
 </section>
@@ -442,7 +442,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which sentence belongs on the page?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">You are writing the line for R07 (case workers send drafts unread; level 6, untreated) for the deputy governor.</p>
+    <p class="lead">Write the line on R07 (case workers send drafts unread; level 6, untreated) for the deputy governor.</p>
     <div class="opts">
       <div class="opt" data-why="Names a mechanism in specialist words and gives the executive nothing to decide">"Automation bias in the human-in-the-loop step degrades oversight efficacy"</div>
       <div class="opt" data-ok>"Case workers approve most drafts in seconds, so a wrong letter can reach an applicant. Level 6, medium. Nothing is in place yet"</div>

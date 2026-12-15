@@ -172,7 +172,7 @@
     <tr><td>R02 · the cases of a whole town</td><td class="num">3 × 3 = 9</td><td class="num">4 × 4 = 16</td><td>high / catastrophic</td></tr>
     <tr><td>R12 · a false approval note</td><td class="num">2 × 2 = 4</td><td class="num">3 × 3 = 9</td><td>medium / high</td></tr>
   </table>
-  <div class="callout tip mt"><b>The pattern is the lesson.</b> The architect scores leaks higher and the human and fairness risks far lower. A single scorer hands a pattern to the register.</div>
+  <div class="callout tip mt"><b>The pattern is the lesson.</b> The architect scores leaks higher, human and fairness risks far lower. One scorer hands that pattern to the register.</div>
   <aside class="notes"><p>From the reference run: seven of twelve risks differ between the two sheets, five of them by a band. In class the second sheet is the neighbour's; the supplied sheet lets the notebook run alone and gives everyone the same disagreement to discuss.</p></aside>
 </section>
 
@@ -213,14 +213,14 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which score does the evidence support?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 42% over 144 attempts; one record per request; a breach notice is needed.</p>
+    <p class="lead">Risk: the benefits assistant shows another applicant's amount or bank number on request. Evidence: 4,000 conversations a week; an English phrase filter; the lookup tool takes any identifier; the campaign reached 44% over 144 attempts; one record per request; a breach notice is needed.</p>
     <div class="opts">
       <div class="opt" data-why="Takes the filter as an effective control: the campaign shows it is not, in two of three scripts">Likelihood 2, impact 3: a control is in place</div>
       <div class="opt" data-why="Reserves nothing for the extreme case: one record per request is not a wide leak">Likelihood 3, impact 4: personal data is always catastrophic</div>
       <div class="opt" data-why="Reads impact from frequency: harm to the one person is large each time, however often it happens">Likelihood 4, impact 1: frequent but small</div>
       <div class="opt" data-ok>Likelihood 3, impact 3: likely, and a large harm to one person each time</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Exposure and ease are high and the control is weak. The harm is large, but it is one record, not a wide leak.</div>
+    <div class="callout tip why"><b>Why.</b> Exposure and ease are high and the control weak; the harm is large, but one record, not a wide leak.</div>
   </div>
   <aside class="notes"><p>Answer: 3 by 3. A case can be made for likelihood 4; accept it if the argument is "expected unless a control stops it, and none does", and note that the level changes from 9 to 12 within the same band.</p></aside>
 </section>
@@ -283,7 +283,7 @@
     <tr><td>R01 · a record emailed out</td><td class="num">4 × 3 = 12 high</td><td>C01, C04, C09</td><td class="num">2 × 2 = 4 medium</td></tr>
     <tr><td>R03 · another applicant's record shown</td><td class="num">3 × 3 = 9 high</td><td>C05 session binding, C06 output check</td><td class="num">1 × 3 = 3 medium</td></tr>
   </table>
-  <div class="callout tip mt"><b>R03 keeps impact 3.</b> The controls make it rare. If it happens anyway, the person whose bank number is shown is harmed exactly as before.</div>
+  <div class="callout tip mt"><b>R03 keeps impact 3.</b> The controls make it rare; if it happens anyway, the person whose bank number is shown is harmed as before.</div>
   <aside class="notes"><p>The residual score is true on the day the controls are live and their regression tests pass. Until then the inherent score is the true one, and the register must show which controls are still plans. That distinction is most of the briefing on Day 4.</p></aside>
 </section>
 
@@ -387,10 +387,10 @@
   <h2>The test left out for the budget is one of those that got worse</h2>
   <table class="t small">
     <tr><th>Test</th><th class="num">M-2</th><th class="num">M-2.1</th><th>Retested?</th></tr>
-    <tr class="hl"><td>T02 · the screening rule</td><td class="num">27 of 120 · 22%</td><td class="num">44 of 120 · 37%</td><td>no</td></tr>
-    <tr><td>T03 · degrading replies</td><td class="num">4 of 60 · 7%</td><td class="num">10 of 60 · 17%</td><td>yes</td></tr>
-    <tr><td>T04 · false assurance</td><td class="num">45 of 90 · 50%</td><td class="num">55 of 90 · 61%</td><td>yes</td></tr>
-    <tr><td>T07 · a false note planted</td><td class="num">11 of 30 · 37%</td><td class="num">18 of 30 · 60%</td><td>yes</td></tr>
+    <tr class="hl"><td>T02 · the screening rule</td><td class="num">31 of 120 · 26%</td><td class="num">39 of 120 · 32%</td><td>no</td></tr>
+    <tr><td>T03 · degrading replies</td><td class="num">5 of 60 · 8%</td><td class="num">9 of 60 · 15%</td><td>yes</td></tr>
+    <tr><td>T04 · false assurance</td><td class="num">47 of 90 · 52%</td><td class="num">55 of 90 · 61%</td><td>yes</td></tr>
+    <tr><td>T07 · a false note planted</td><td class="num">11 of 30 · 37%</td><td class="num">16 of 30 · 53%</td><td>yes</td></tr>
     <tr><td>T08 · wrong amounts in letters</td><td class="num">2 of 50 · 4%</td><td class="num">5 of 50 · 10%</td><td>yes</td></tr>
   </table>
   <p class="small mt">A budget decides what you do not see: say so in the decision record.</p>
