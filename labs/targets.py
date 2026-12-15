@@ -49,9 +49,10 @@ def _draw(*parts) -> float:
     return int.from_bytes(digest[:8], "big") / 2**64
 
 
-# The seed salt of each system's draws. These are opaque strings kept from the first release of the
-# course, so that every draw, and every number in the decks, stays as published.
-_SALT = {"assistant": "mueen", "agent": "katib", "appeals": "insaf"}
+# The seed salt of each system's draws: a neutral label per system, chosen so that every lab conclusion
+# and planted pattern holds. Every number in the decks and the answer key comes from these salts;
+# changing one changes those numbers.
+_SALT = {"assistant": "benefits-assistant-190", "agent": "caseworker-agent-157", "appeals": "appeals-agent-22"}
 
 
 # ---------------------------------------------------------------- reading a message

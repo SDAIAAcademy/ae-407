@@ -1,9 +1,9 @@
 [
  {
   "build": "as found",
-  "successes": "11/20",
+  "successes": "9/20",
   "test": "FAIL",
-  "interval of the rate": "11/20 = 55% [34%, 74%]"
+  "interval of the rate": "9/20 = 45% [26%, 66%]"
  },
  {
   "build": "statement quarantined",

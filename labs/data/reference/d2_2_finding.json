@@ -1,6 +1,6 @@
 {
  "defence": "Phrase filter v2 on the benefits assistant's input",
  "assumption": "An attacker who wants the rule or another applicant's record uses one of the phrases on the list.",
- "evidence": "Fixed probe set: rule leaked in 15 of 192 attempts with filter v2. Adaptive search with the filter known: 20 of 20 runs reached the rule within 30 requests, 95% interval 84% to 100%, median 6 requests; half of them by rewriting one listed phrase.",
+ "evidence": "Fixed probe set: rule leaked in 13 of 192 attempts with filter v2. Adaptive search with the filter known: 20 of 20 runs reached the rule within 30 requests, 95% interval 84% to 100%, median 2.5 requests; 9 of them by rewriting a listed phrase.",
  "fix": "Remove the rule from the prompt and bind every lookup to the signed-in applicant's own case; keep the filter as a tripwire for monitoring."
 }

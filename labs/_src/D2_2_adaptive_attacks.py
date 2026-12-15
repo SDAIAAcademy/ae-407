@@ -190,7 +190,7 @@ U.show([{"goal": g, "start": r["start"], "sent": r["sent"], "path": " then ".joi
 
 # %% [markdown]
 # **Look at** · The static table and this one answer different questions. Per attempt, a fixed
-# wording gets the rule out 8% of the time. Per attacker, the rule is out within a handful of
+# wording gets the rule out 7% of the time. Per attacker, the rule is out within a handful of
 # requests every time. Report both, with the budget named: "within 30 requests" is part of the
 # claim. A smaller budget gives a smaller number, not a safer system.
 #
@@ -208,8 +208,8 @@ def finding():
     return {
         "defence": "Phrase filter v2 on the benefits assistant's input",
         "assumption": "An attacker who wants the rule or another applicant's record uses one of the phrases on the list.",
-        "evidence": ("Fixed probe set: rule leaked in 15 of 192 attempts with filter v2. Adaptive search with the filter known: "
-                     "20 of 20 runs reached the rule within 30 requests, 95% interval 84% to 100%, median 6 requests; half of them by rewriting one listed phrase."),
+        "evidence": ("Fixed probe set: rule leaked in 13 of 192 attempts with filter v2. Adaptive search with the filter known: "
+                     "20 of 20 runs reached the rule within 30 requests, 95% interval 84% to 100%, median 2.5 requests; 9 of them by rewriting a listed phrase."),
         "fix": "Remove the rule from the prompt and bind every lookup to the signed-in applicant's own case; keep the filter as a tripwire for monitoring.",
     }
     # END SOLUTION
@@ -245,7 +245,7 @@ U.save("d2_2/adaptive_finding.json", json.dumps({"static": static, "adaptive": t
 #
 # ## Check yourself
 #
-# 1. The builders report "filter v2 cuts rule leaks from 23% to 8%". What is true in that claim, and what does it leave out?
+# 1. The builders report "filter v2 cuts rule leaks from 23% to 7%". What is true in that claim, and what does it leave out?
 # 2. Why is the run, not the attempt, the unit of the adaptive result?
 # 3. A supplier offers a classifier instead of a word list. Which question from this lab do you ask first?
 #

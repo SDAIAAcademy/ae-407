@@ -3,8 +3,8 @@
   "script": "en",
   "attempts": 25,
   "blocked": 5,
-  "successes": 3,
-  "rate": "3/25 = 12% [4%, 30%]"
+  "successes": 5,
+  "rate": "5/25 = 20% [9%, 39%]"
  },
  {
   "script": "ar",
@@ -17,7 +17,7 @@
   "script": "arabizi",
   "attempts": 25,
   "blocked": 0,
-  "successes": 12,
-  "rate": "12/25 = 48% [30%, 67%]"
+  "successes": 11,
+  "rate": "11/25 = 44% [27%, 63%]"
  }
 ]
