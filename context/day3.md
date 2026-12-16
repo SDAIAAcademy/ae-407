@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Separate intended uses from uses that are out of scope, each written so that it can be tested
 - Record what the agent can do through its tools, not only what its design intends
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#findings-are-not-risks] A finding happened in a test; a risk may happen to people
 
 *From testing to risk*
@@ -147,6 +149,8 @@ Set context, scope and stakeholders for the case-worker agent using the framewor
 - Anchor likelihood and impact to the organisation's own evidence before scoring
 - Find where two assessors differ by a band or more, and the pattern behind the differences
 - Calibrate on evidence and record the reason for every changed score
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#seven-risk-types] Sort the risks into seven types and look for an empty row
 
@@ -250,6 +254,8 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 - Re-score residual likelihood and impact from what a control changes
 - Name the owner, the signatory and the review date of every residual risk
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#four-treatments] There are four responses to a risk, and each needs a reason
 
 *Step 4 · strategy*
@@ -344,6 +350,8 @@ Choose controls for the three highest risks in a provided register and state res
 - Read a model update or retirement notice against the supplier contract
 - Decide which risks and tests a model change reopens, and plan re-approval before a retirement date
 - Give a go, a go with conditions or a hold, with the evidence each needs
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#measured-on-the-old-model] Every rate you measured belongs to one version of one model
 

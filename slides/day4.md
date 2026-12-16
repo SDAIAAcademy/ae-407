@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a design for isolation tiers and egress control
 - Write a review finding with severity and a decision record for the fix
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#design-outlives-the-model] A behaviour test asks what the model did; a design review asks what it could do
 
 *Why review the architecture*
@@ -155,6 +157,8 @@ Review the agent design against least privilege, isolation and egress criteria a
 - Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for
 - Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege
 - Write identity findings with evidence, severity and a fix
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#who-is-the-agent] The agent has an identity of its own, and it acts for someone
 
@@ -273,6 +277,8 @@ Review the service accounts and keys around the agent: owners, unused grants, to
 - Find controls with no evidence or with evidence too weak for the claim
 - Build the assurance case: claims, arguments, evidence and a gap list
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#what-a-pack-is] A pack is what lets someone who was not there reach your conclusion
 
 *The assurance pack*
@@ -385,6 +391,8 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 - State residual risk in words an executive can act on
 - Write a recommendation with conditions, owners and dates
 - Answer a challenge by reproducing the evidence, not by repeating the claim
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#the-reader] The executive decides in ten minutes, signs by name, and saw none of the labs
 

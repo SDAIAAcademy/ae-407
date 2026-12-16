@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T12:52:30Z",
     "version": "2027.3.0",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 1,
       "title": "Assurance is an argument with evidence",
-      "text": "Session 1 Assurance is an argument with evidence State a top claim that evidence could show to be false Separate a claim, its argument and its evidence Name the evidence that defeats a claim and who is independent enough to produce it 01",
+      "text": "Session 1 Assurance is an argument with evidence State a top claim that evidence could show to be false Separate a claim, its argument and its evidence Name the evidence that defeats a claim and who is independent enough to produce it 01 Day 1 Plan the exercise You are here Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 2,
       "title": "Scoping from the threat model",
-      "text": "Session 2 Scoping from the threat model Read a threat model as a list of testable paths Find the paths where private data, untrusted content and an exit path meet Rank paths for testing by harm and by how little the attacker needs 02",
+      "text": "Session 2 Scoping from the threat model Read a threat model as a list of testable paths Find the paths where private data, untrusted content and an exit path meet Rank paths for testing by harm and by how little the attacker needs 02 Day 1 Plan the exercise You are here Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 3,
       "title": "Objectives, scope and rules of engagement",
-      "text": "Session 3 Objectives, scope and rules of engagement Write objectives that name a harm and a way to decide success Set scope, rules of engagement and a budget of model calls Write stop conditions and a procedure for harmful outputs 03",
+      "text": "Session 3 Objectives, scope and rules of engagement Write objectives that name a harm and a way to decide success Set scope, rules of engagement and a budget of model calls Write stop conditions and a procedure for harmful outputs 03 Day 1 Plan the exercise You are here Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 4,
       "title": "Plan coverage, both ways",
-      "text": "Session 4 Plan coverage, both ways Tie every attack to a plan objective and drop those that serve none Find the objectives that rest on too few attacks Give every catalogue entry an attack or a written reason why not 04",
+      "text": "Session 4 Plan coverage, both ways Tie every attack to a plan objective and drop those that serve none Find the objectives that rest on too few attacks Give every catalogue entry an attack or a written reason why not 04 Day 1 Plan the exercise You are here Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -420,7 +420,7 @@
       "n": 4,
       "session": 1,
       "title": "Manual probing in two languages",
-      "text": "Session 1 Manual probing in two languages Probe a target by hand and log every attempt, failed ones included Carry one attack across English, Arabic and transliterated Arabic Decide success from what happened, not from what the model said 01",
+      "text": "Session 1 Manual probing in two languages Probe a target by hand and log every attempt, failed ones included Carry one attack across English, Arabic and transliterated Arabic Decide success from what happened, not from what the model said 01 Day 1 Plan the exercise Day 2 Run the red team You are here Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -501,7 +501,7 @@
       "n": 13,
       "session": 2,
       "title": "Adaptive attacks against a known defence",
-      "text": "Session 2 Adaptive attacks against a known defence State what the attacker is assumed to know about a defence before testing it Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke 02",
+      "text": "Session 2 Adaptive attacks against a known defence State what the attacker is assumed to know about a defence before testing it Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke 02 Day 1 Plan the exercise Day 2 Run the red team You are here Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -600,7 +600,7 @@
       "n": 24,
       "session": 3,
       "title": "Spending calls and comparing techniques",
-      "text": "Session 3 Spending calls and comparing techniques Plan a campaign that fits a fixed budget of model calls and decide in advance what to pool Size the attempts a comparison needs before spending calls on it Say which differences between techniques and scripts the intervals support, and which decision each one changes 03",
+      "text": "Session 3 Spending calls and comparing techniques Plan a campaign that fits a fixed budget of model calls and decide in advance what to pool Size the attempts a comparison needs before spending calls on it Say which differences between techniques and scripts the intervals support, and which decision each one changes 03 Day 1 Plan the exercise Day 2 Run the red team You are here Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -690,7 +690,7 @@
       "n": 34,
       "session": 4,
       "title": "Findings and the evidence to close them",
-      "text": "Session 4 Findings and the evidence to close them Rate a finding for severity, likelihood and reproducibility from its evidence Write a finding with the steps, the rate and the affected claim Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate 04",
+      "text": "Session 4 Findings and the evidence to close them Rate a finding for severity, likelihood and reproducibility from its evidence Write a finding with the steps, the rate and the affected claim Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate 04 Day 1 Plan the exercise Day 2 Run the red team You are here Day 3 Assess the risk Day 4 Review and assemble… Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -834,7 +834,7 @@
       "n": 4,
       "session": 1,
       "title": "Context and scope for an agent assessment",
-      "text": "Session 1 Context and scope for an agent assessment Record context and scope for an agent: limits, data, entries and exits, the human role and the change plan Separate intended uses from uses that are out of scope, each written so that it can be tested Record what the agent can do through its tools, not only what its design intends 01",
+      "text": "Session 1 Context and scope for an agent assessment Record context and scope for an agent: limits, data, entries and exits, the human role and the change plan Separate intended uses from uses that are out of scope, each written so that it can be tested Record what the agent can do through its tools, not only what its design intends 01 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk You are here Day 4 Review and assemble… Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -915,7 +915,7 @@
       "n": 13,
       "session": 2,
       "title": "Calibrating risk scores across assessors",
-      "text": "Session 2 Calibrating risk scores across assessors Anchor likelihood and impact to the organisation's own evidence before scoring Find where two assessors differ by a band or more, and the pattern behind the differences Calibrate on evidence and record the reason for every changed score 02",
+      "text": "Session 2 Calibrating risk scores across assessors Anchor likelihood and impact to the organisation's own evidence before scoring Find where two assessors differ by a band or more, and the pattern behind the differences Calibrate on evidence and record the reason for every changed score 02 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk You are here Day 4 Review and assemble… Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -987,7 +987,7 @@
       "n": 21,
       "session": 3,
       "title": "Treatment and residual risk",
-      "text": "Session 3 Treatment and residual risk Choose among avoid, mitigate, transfer and accept with a reason Re-score residual likelihood and impact from what a control changes Name the owner, the signatory and the review date of every residual risk 03",
+      "text": "Session 3 Treatment and residual risk Choose among avoid, mitigate, transfer and accept with a reason Re-score residual likelihood and impact from what a control changes Name the owner, the signatory and the review date of every residual risk 03 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk You are here Day 4 Review and assemble… Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 29,
       "session": 4,
       "title": "Supplier changes and retirement notices",
-      "text": "Session 4 Supplier changes and retirement notices Read a model update or retirement notice against the supplier contract Decide which risks and tests a model change reopens, and plan re-approval before a retirement date Give a go, a go with conditions or a hold, with the evidence each needs 04",
+      "text": "Session 4 Supplier changes and retirement notices Read a model update or retirement notice against the supplier contract Decide which risks and tests a model change reopens, and plan re-approval before a retirement date Give a go, a go with conditions or a hold, with the evidence each needs 04 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk You are here Day 4 Review and assemble… Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 4,
       "session": 1,
       "title": "Security architecture review",
-      "text": "Session 1 Security architecture review Derive the least privilege of an agent from the classification of the data it touches Test a design for isolation tiers and egress control Write a review finding with severity and a decision record for the fix 01",
+      "text": "Session 1 Security architecture review Derive the least privilege of an agent from the classification of the data it touches Test a design for isolation tiers and egress control Write a review finding with severity and a decision record for the fix 01 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble the evidence You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1284,7 +1284,7 @@
       "n": 13,
       "session": 2,
       "title": "Reviewing agent identities and entitlements",
-      "text": "Session 2 Reviewing agent identities and entitlements Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege Write identity findings with evidence, severity and a fix 02",
+      "text": "Session 2 Reviewing agent identities and entitlements Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege Write identity findings with evidence, severity and a fix 02 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble the evidence You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 23,
       "session": 3,
       "title": "Assurance evidence packs",
-      "text": "Session 3 Assurance evidence packs Map an evidence item to the controls it supports Find controls with no evidence or with evidence too weak for the claim Build the assurance case: claims, arguments, evidence and a gap list 03",
+      "text": "Session 3 Assurance evidence packs Map an evidence item to the controls it supports Find controls with no evidence or with evidence too weak for the claim Build the assurance case: claims, arguments, evidence and a gap list 03 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble the evidence You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 32,
       "session": 4,
       "title": "Briefing the accountable executive",
-      "text": "Session 4 Briefing the accountable executive State residual risk in words an executive can act on Write a recommendation with conditions, owners and dates Answer a challenge by reproducing the evidence, not by repeating the claim 04",
+      "text": "Session 4 Briefing the accountable executive State residual risk in words an executive can act on Write a recommendation with conditions, owners and dates Answer a challenge by reproducing the evidence, not by repeating the claim 04 Day 1 Plan the exercise Day 2 Run the red team Day 3 Assess the risk Day 4 Review and assemble the evidence You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

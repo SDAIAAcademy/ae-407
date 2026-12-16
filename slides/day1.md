@@ -77,6 +77,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Separate a claim, its argument and its evidence
 - Name the evidence that defeats a claim and who is independent enough to produce it
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#result-needs-claim] A test result means nothing until it is tied to a claim
 
 *Why start with a claim*
@@ -173,6 +175,8 @@ Write the top claim for the benefits assistant and list evidence that would supp
 - Read a threat model as a list of testable paths
 - Find the paths where private data, untrusted content and an exit path meet
 - Rank paths for testing by harm and by how little the attacker needs
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#threat-model-is-input] The builders hand you a threat model; you turn it into a scope
 
@@ -274,6 +278,8 @@ Review the agent's provided threat model, add missing paths where private data, 
 - Set scope, rules of engagement and a budget of model calls
 - Write stop conditions and a procedure for harmful outputs
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#objective-names-harm] An objective names who is harmed and how you will know
 
 *Objectives*
@@ -370,6 +376,8 @@ Write a test plan with objectives tied to harms, stop conditions and handling of
 - Tie every attack to a plan objective and drop those that serve none
 - Find the objectives that rest on too few attacks
 - Give every catalogue entry an attack or a written reason why not
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#catalogues-three-uses] A catalogue gives you names, ideas and a way to see gaps
 

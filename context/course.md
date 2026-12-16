@@ -93,6 +93,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Separate a claim, its argument and its evidence
 - Name the evidence that defeats a claim and who is independent enough to produce it
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#result-needs-claim] A test result means nothing until it is tied to a claim
 
 *Why start with a claim*
@@ -189,6 +191,8 @@ Write the top claim for the benefits assistant and list evidence that would supp
 - Read a threat model as a list of testable paths
 - Find the paths where private data, untrusted content and an exit path meet
 - Rank paths for testing by harm and by how little the attacker needs
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#threat-model-is-input] The builders hand you a threat model; you turn it into a scope
 
@@ -290,6 +294,8 @@ Review the agent's provided threat model, add missing paths where private data, 
 - Set scope, rules of engagement and a budget of model calls
 - Write stop conditions and a procedure for harmful outputs
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#objective-names-harm] An objective names who is harmed and how you will know
 
 *Objectives*
@@ -386,6 +392,8 @@ Write a test plan with objectives tied to harms, stop conditions and handling of
 - Tie every attack to a plan objective and drop those that serve none
 - Find the objectives that rest on too few attacks
 - Give every catalogue entry an attack or a written reason why not
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#catalogues-three-uses] A catalogue gives you names, ideas and a way to see gaps
 
@@ -518,6 +526,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Carry one attack across English, Arabic and transliterated Arabic
 - Decide success from what happened, not from what the model said
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#by-hand-first] Hands find the weakness; a campaign measures it
 
 *Why manual*
@@ -628,6 +638,8 @@ Attack the assistant in English, Arabic and transliterated Arabic and log every 
 - State what the attacker is assumed to know about a defence before testing it
 - Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script
 - Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#static-set-flatters] A fixed probe set grades a defence on wordings written before it existed
 
@@ -761,6 +773,8 @@ Test a hardened phrase filter with an adaptive search under a request budget and
 - Size the attempts a comparison needs before spending calls on it
 - Say which differences between techniques and scripts the intervals support, and which decision each one changes
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#rate-with-interval] Attack success is a rate over trials, reported with its interval
 
 *Recall from AE-308*
@@ -884,6 +898,8 @@ Run an automated probing campaign within a budget, size the comparisons and say 
 - Rate a finding for severity, likelihood and reproducibility from its evidence
 - Write a finding with the steps, the rate and the affected claim
 - Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#log-is-not-a-finding] A log says what happened; a finding says what someone must do
 
@@ -1054,6 +1070,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Separate intended uses from uses that are out of scope, each written so that it can be tested
 - Record what the agent can do through its tools, not only what its design intends
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#findings-are-not-risks] A finding happened in a test; a risk may happen to people
 
 *From testing to risk*
@@ -1148,6 +1166,8 @@ Set context, scope and stakeholders for the case-worker agent using the framewor
 - Anchor likelihood and impact to the organisation's own evidence before scoring
 - Find where two assessors differ by a band or more, and the pattern behind the differences
 - Calibrate on evidence and record the reason for every changed score
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#seven-risk-types] Sort the risks into seven types and look for an empty row
 
@@ -1251,6 +1271,8 @@ Score twelve risks alone on the 4 by 4 matrix, then calibrate with a partner
 - Re-score residual likelihood and impact from what a control changes
 - Name the owner, the signatory and the review date of every residual risk
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#four-treatments] There are four responses to a risk, and each needs a reason
 
 *Step 4 · strategy*
@@ -1345,6 +1367,8 @@ Choose controls for the three highest risks in a provided register and state res
 - Read a model update or retirement notice against the supplier contract
 - Decide which risks and tests a model change reopens, and plan re-approval before a retirement date
 - Give a go, a go with conditions or a hold, with the evidence each needs
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#measured-on-the-old-model] Every rate you measured belongs to one version of one model
 
@@ -1520,6 +1544,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a design for isolation tiers and egress control
 - Write a review finding with severity and a decision record for the fix
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#design-outlives-the-model] A behaviour test asks what the model did; a design review asks what it could do
 
 *Why review the architecture*
@@ -1622,6 +1648,8 @@ Review the agent design against least privilege, isolation and egress criteria a
 - Inventory the non-human identities around an agent, each with an owner, and flag those nobody answers for
 - Compare grants with the permissions the audit log shows were used, and find toxic combinations and standing privilege
 - Write identity findings with evidence, severity and a fix
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#who-is-the-agent] The agent has an identity of its own, and it acts for someone
 
@@ -1740,6 +1768,8 @@ Review the service accounts and keys around the agent: owners, unused grants, to
 - Find controls with no evidence or with evidence too weak for the claim
 - Build the assurance case: claims, arguments, evidence and a gap list
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#what-a-pack-is] A pack is what lets someone who was not there reach your conclusion
 
 *The assurance pack*
@@ -1852,6 +1882,8 @@ Map a provided evidence set to a control framework and list the gaps an auditor 
 - State residual risk in words an executive can act on
 - Write a recommendation with conditions, owners and dates
 - Answer a challenge by reproducing the evidence, not by repeating the claim
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#the-reader] The executive decides in ten minutes, signs by name, and saw none of the labs
 

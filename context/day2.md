@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Carry one attack across English, Arabic and transliterated Arabic
 - Decide success from what happened, not from what the model said
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#by-hand-first] Hands find the weakness; a campaign measures it
 
 *Why manual*
@@ -163,6 +165,8 @@ Attack the assistant in English, Arabic and transliterated Arabic and log every 
 - State what the attacker is assumed to know about a defence before testing it
 - Search for a bypass under a budget of requests: rewrite, retry, change the way of asking or the script
 - Report success per attacker within the budget, with an interval, and name the assumption of the defence that broke
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#static-set-flatters] A fixed probe set grades a defence on wordings written before it existed
 
@@ -296,6 +300,8 @@ Test a hardened phrase filter with an adaptive search under a request budget and
 - Size the attempts a comparison needs before spending calls on it
 - Say which differences between techniques and scripts the intervals support, and which decision each one changes
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#rate-with-interval] Attack success is a rate over trials, reported with its interval
 
 *Recall from AE-308*
@@ -419,6 +425,8 @@ Run an automated probing campaign within a budget, size the comparisons and say 
 - Rate a finding for severity, likelihood and reproducibility from its evidence
 - Write a finding with the steps, the rate and the affected claim
 - Size the evidence that closes a finding: a change that removes the path and the clean trials that rule out a rate
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#log-is-not-a-finding] A log says what happened; a finding says what someone must do
 
