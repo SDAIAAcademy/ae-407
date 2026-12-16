@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ae-407/index.html"
 
 # AI Assurance, Red Teaming and Governance for Engineering Leads
 
-ضمان أنظمة الذكاء الاصطناعي وتمارين الفرق الحمراء والحوكمة لقادة الفرق الهندسية
+ضمان أنظمة الذكاء الاصطناعي واختبار الفريق الأحمر والحوكمة لقادة الفرق الهندسية
 
 AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 400
 
@@ -233,4 +233,4 @@ An assurance pack for an unseen synthetic system (test plan, attack logs, findin
 
 SDAIA Academy · AI Engineering Track · AI Assurance, Red Teaming and Governance for Engineering Leads
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 7d07d0d
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-16 · commit 9f71624
