@@ -75,7 +75,7 @@
     <li class="frag">A policy rule can be loosened in one line by mistake; a missing route cannot</li>
     <li class="frag">Two layers: the rule that denies, and the network that has no path</li>
   </ul></div>
-  <aside class="notes"><p>Explain the three network tiers. Ask: in which tier would you run the case-worker agent? Press 1: where the pilot runs it, beside the data and open to the internet. Press 2: why placement matters as well as policy. Press 3: both layers.</p><p>The pattern to look for in any agent design: one process that reads sensitive data, reads untrusted text and can reach the outside, the three legs of Day 1. A review asks which of the three the design removes.</p></aside>
+  <aside class="notes"><p>Explain the three network tiers. Ask: in which tier would you run the case-worker agent, and why? (Tier B: staff use it, so not the public tier; and it reads text outsiders write, so not beside the case database, which it should reach through a service that checks each request.) Press 1: where the pilot runs it, beside the data and open to the internet. Press 2: why placement matters as well as policy. Press 3: both layers.</p><p>The pattern to look for in any agent design: one process that reads sensitive data, reads untrusted text and can reach the outside, the three legs of Day 1. A review asks which of the three the design removes.</p></aside>
 </section>
 
 <section class="slide" id="tests-of-a-design" data-lo="LO4">
@@ -136,7 +136,7 @@
     <div class="card c-purple"><h4>The agent</h4><p class="small mb0"><code>svc-agent</code>, a <dfn>service account</dfn>: a sign-in for a program. It should hold almost nothing, and borrow authority for one task at a time.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.</div>
-  <aside class="notes"><p>Read the two identities. Say: the agent signs in to every service as itself, and a letter goes to the wrong address. Ask: whose name is in the log? Press 1: the agent's, for every case worker, and the person's limits are gone too.</p><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
+  <aside class="notes"><p>Read the two identities. Say: a letter went to the wrong address. Ask: how do you find out which case worker's task sent it? Press 1: in this design you cannot, because the log names only the agent; and the person's limits are gone too.</p><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
 <section class="slide" id="five-fields" data-lo="LO4">
@@ -165,7 +165,7 @@
     <tr><td>svc-export-2025</td><td>One-off migration export</td><td class="frag" data-frag="a">IT operations lead</td><td class="num frag" data-frag="a">290 days</td></tr>
   </table>
   <p class="small mt frag" data-frag="b">Five of eight identities. One nobody answers for is a door nobody watches.</p>
-  <aside class="notes"><p>Read the names. Ask for a guess: which of the five does nobody at the agency answer for? Press 1: the owners, and when each was last used. Give the room a minute to pick the three rows to raise (the last three). Press 2: the rule.</p><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
+  <aside class="notes"><p>Read the names. Press 1: the owners, and when each was last used. Ask: which three would you raise, and why? Give the room a minute. (The key has no owner; the owner of the test copy has left; the export account has an owner and has not been used for 290 days.) Press 2: the rule.</p><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
 </section>
 
 <section class="slide" id="granted-versus-used" data-lo="LO4">
@@ -268,7 +268,7 @@
   <table class="t small">
     <tr><th>Item</th><th>By</th><th>Strength</th></tr>
     <tr><td>Campaign log: 576 attempts, rates and intervals by script</td><td>Independent</td><td class="frag" data-frag="a">Strong</td></tr>
-    <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td class="frag" data-frag="a">Strong: anyone can verify it</td></tr>
+    <tr><td>Role chart: owner, signatories by band</td><td>Builders</td><td class="frag" data-frag="a">Strong: anyone can verify it</td></tr>
     <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td class="frag" data-frag="b">Weak: judging their own work</td></tr>
     <tr><td>Monitoring plan, draft, no thresholds</td><td>Builders</td><td class="frag" data-frag="b">Weak</td></tr>
     <tr><td>A screenshot of the benefits assistant refusing one request</td><td>Builders</td><td class="frag" data-frag="b">None</td></tr>
@@ -282,14 +282,14 @@
   <h2>A <dfn>crosswalk</dfn> maps each evidence item to the controls it supports</h2>
   <div class="bars">
     <div class="row"><span>MEASURE 2.7 · security evaluated</span><div class="bar c-teal frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">5 items</span></div>
-    <div class="row"><span>MANAGE 1.3 · responses to high risks</span><div class="bar c-cyan frag" data-frag="a" style="--w:40%"></div><span class="val frag" data-frag="a">2</span></div>
     <div class="row"><span>MEASURE 2.11 · fairness evaluated</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1, weak</span></div>
-    <div class="row"><span>MANAGE 4.1 · monitoring after release</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1, weak</span></div>
+    <div class="row"><span>MANAGE 1.3 · responses to high risks</span><div class="bar c-cyan frag" data-frag="a" style="--w:40%"></div><span class="val frag" data-frag="a">2</span></div>
     <div class="row"><span>MANAGE 2.4 · can be switched off</span><div class="bar c-coral frag" data-frag="c" style="--w:1%"></div><span class="val frag" data-frag="c">0</span></div>
+    <div class="row"><span>MANAGE 4.1 · monitoring after release</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1, weak</span></div>
     <div class="row"><span>MANAGE 4.3 · incidents handled</span><div class="bar c-coral frag" data-frag="c" style="--w:1%"></div><span class="val frag" data-frag="c">0</span></div>
   </div>
-  <p class="small mt">Six of fourteen subcategories in the lab's extract of the NIST AI RMF.</p>
-  <aside class="notes"><p>Read the six controls; they come from the risk management framework of the US standards institute. Ask: where do we have the most evidence, and which two have none at all? Press 1: the two we worked on most. Press 2: two with one weak item each. Press 3: two with nothing.</p><p>The lab paraphrases fourteen subcategories; read the published text before quoting it. The method is the same against any framework your organisation answers to: the Cloud Security Alliance's AI Controls Matrix, a management-system standard, or a regulator's control list. Teams over-collect evidence where they enjoy working. The gaps sit after release.</p></aside>
+  <p class="small mt">Six of fourteen controls (here, outcomes a framework asks for) in the lab's extract of the NIST AI RMF.</p>
+  <aside class="notes"><p>Read the six controls; they come from the risk management framework of the US standards institute. Ask: where do we have the most evidence, and which two have none at all? Press 1: the two we worked on most. Press 2: two with one weak item each. Press 3: two with nothing. In the lab the role chart also has a line on who may stop the system; it does not count for MANAGE 2.4, because nobody is named for this agent and no drill is on record.</p><p>The lab paraphrases fourteen subcategories; read the published text before quoting it. The method is the same against any framework your organisation answers to: the Cloud Security Alliance's AI Controls Matrix, a management-system standard, or a regulator's control list. Teams over-collect evidence where they enjoy working. The gaps sit after release.</p></aside>
 </section>
 
 <section class="slide" id="claims-and-evidence" data-lo="LO5">
@@ -302,8 +302,8 @@
     <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td class="frag" data-frag="a">Architecture review, identity review</td></tr>
     <tr><td>C4 · After release, a change or an incident is noticed in time</td><td class="frag" data-frag="a">A draft monitoring plan</td></tr>
   </table>
-  <div class="callout warn mt frag" data-frag="b"><b>Three sub-claims hold. C4 does not yet,</b> and the top claim's conditions say so.</div>
-  <aside class="notes"><p>Read the four sub-claims. Press 1: the evidence under each; C4 rests on one draft. Ask: do you withdraw the top claim, or is there another way to sign it? Press 2: it is signed with conditions that name the hole.</p><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>Three have evidence under them. C4 rests on a draft,</b> and the top claim's conditions say so.</div>
+  <aside class="notes"><p>Read the four sub-claims. Press 1: the evidence under each; C4 rests on one draft. Ask: do you withdraw the top claim, or is there another way to sign it? Press 2: it is signed with conditions that name the hole.</p><p>Evidence under a sub-claim is not yet proof of it. The design review under C3 found seven of ten tests wrong, and the register under C2 carries two untreated risks, R05 and R07. The conditions of the next session cover the worst of these too.</p><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
 </section>
 
 <section class="slide" id="gap-list" data-lo="LO5">

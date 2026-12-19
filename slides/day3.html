@@ -85,10 +85,10 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Recommends</h4><p class="small mb0">A person reads the output and acts: the benefits assistant answering a question.</p></div>
     <div class="card c-amber"><h4>Decides</h4><p class="small mb0">The output is the decision.</p></div>
-    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system changes something through tools.</p></div>
+    <div class="card c-coral"><h4>Acts</h4><p class="small mb0">The system makes the change itself.</p></div>
   </div>
   <div class="callout warn mt frag"><b>The case-worker agent acts.</b> The design says "the case worker approves every letter", but in F1 a second email left before the draft was shown. The approval is a screen, not a gate: record what the system can do.</div>
-  <aside class="notes"><p>Read the three levels. Say: the design document of the case-worker agent says "the case worker approves every letter". Ask for a vote: which level do you record? Press 1: it acts, and why.</p><p>Neither system is meant to decide eligibility. The framework asks where human intervention is mandatory. For the case-worker agent the honest record today is: intended at Send, not enforced. That one line raises the likelihood of three risks and becomes a condition in the briefing on Day 4.</p></aside>
+  <aside class="notes"><p>Read the three levels. Say: the design document of the case-worker agent says "the case worker approves every letter", which sounds like "recommends". Ask: what would you look for in the logs of Day 2 before you write that down? (Whether anything left before the approval.) Press 1: what the logs show, and the level to record.</p><p>Neither system is meant to decide eligibility. The framework asks where human intervention is mandatory. For the case-worker agent the honest record today is: intended at Send, not enforced. That one line raises the likelihood of three risks and becomes a condition in the briefing on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="change-plan" data-lo="LO3">
@@ -270,8 +270,8 @@
     <tr><td>C04 · statement quarantined</td><td class="frag" data-frag="b">down 1: the model obeys less often</td><td class="frag" data-frag="b">none</td></tr>
     <tr><td>C09 · action log with an alert on a new recipient</td><td class="frag" data-frag="c">none</td><td class="frag" data-frag="c">down 1: found and contained sooner</td></tr>
   </table>
-  <p class="small mt frag" data-frag="d">Most controls move likelihood. Distrust a residual that falls on both scores with one control.</p>
-  <aside class="notes"><p>Ask for each control: likelihood, impact, or both? Press 1: the allowlist. Press 2: the quarantine. Press 3: the alert. Press 4: the pattern. Impact moves when less can be reached, or recovery is faster.</p><p>The effects are the team's estimates in data/register.json, and the lab holds a residual score to what the chosen controls support: no more than two steps on a score, never below 1. Day 2 gave the evidence for the first two rows: 0 of 299 with the allowlist, 12 of 299 with quarantine alone.</p></aside>
+  <p class="small mt frag" data-frag="d">Most controls move likelihood. Impact falls when less can be reached, or recovery is faster. Distrust a residual that falls on both scores with one control.</p>
+  <aside class="notes"><p>Ask for each control: likelihood, impact, or both? Press 1: the allowlist. Press 2: the quarantine. Press 3: the alert. Press 4: the pattern, and what it takes to lower an impact. The next slide has one control that does.</p><p>The effects are the team's estimates in data/register.json, and the lab holds a residual score to what the chosen controls support: no more than two steps on a score, never below 1. Day 2 gave the evidence for the first two rows: 0 of 299 with the allowlist, 12 of 299 with quarantine alone.</p></aside>
 </section>
 
 <section class="slide" id="residual-of-top-three" data-lo="LO3">
@@ -284,7 +284,7 @@
     <tr><td>R03 · another applicant's record shown</td><td class="num">3 × 3 = 9 high</td><td>C05 session binding, C06 output check</td><td class="num frag" data-frag="b">1 × 3 = 3 medium</td></tr>
   </table>
   <div class="callout tip mt frag" data-frag="b"><b>R03 keeps impact 3.</b> The controls make it rare; if it happens anyway, the person whose bank number is shown is harmed as before.</div>
-  <aside class="notes"><p>Ask the room to work out R01 from the slide before: no score may fall by more than two steps. Press 1: R01, and R02 the same way. Ask: for R03, which of the two scores do its controls move? Press 2: likelihood only.</p><p>The residual score is true on the day the controls are live and their regression tests pass. Until then the inherent score is the true one, and the register must show which controls are still plans. That distinction is most of the briefing on Day 4.</p></aside>
+  <aside class="notes"><p>Ask the room to work out R01 from the slide before: no score may fall by more than two steps. Press 1: R01, and R02 the same way. For R02, caseload scoping (C03) lowers the impact: a hijacked run reaches one caseload, not a town. Ask: C05 and C06 stop the reply in most cases; if a bank number is shown anyway, do they leave less to reach or a faster recovery? Press 2: no, so the impact stays.</p><p>The residual score is true on the day the controls are live and their regression tests pass. Until then the inherent score is the true one, and the register must show which controls are still plans. That distinction is most of the briefing on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="sign-by-band" data-lo="LO3 LO6">
@@ -314,7 +314,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> The allowlist moves likelihood, not impact; a second exit is untouched; and a planned control lowers nothing today.</div>
   </div>
-  <aside class="notes"><p>Answer: no, for three separate reasons. Ask the room to name all three before the reveal.</p></aside>
+  <aside class="notes"><p>Answer: no, for the three separate reasons in the first option. After the reveal, ask which of the three goes away by waiting: only the last, once the allowlist is live and tested.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
@@ -332,7 +332,7 @@
       <li>Both systems run on <b>M-2</b>, hosted by the supplier</li>
       <li>The supplier can update the model, or retire it: calls to it then fail</li>
     </ul>
-    <div class="card c-coral frag" data-frag="b"><h4>R09 on the register</h4><p class="small mb0">The model changes and behaviour in Arabic shifts unnoticed. It also reopens most of the other eleven.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>R09 on the register</h4><p class="small mb0">The model changes and behaviour in Arabic shifts unnoticed.</p></div>
   </div>
   <div class="callout warn mt frag" data-frag="c"><b>Every rate you measured belongs to one version of one model.</b> Language, tool calls and safety behaviour can all shift at once.</div>
   <aside class="notes"><p>Read the two lines, then ask the heading. Press 1: how the register states it. Press 2: the rule. Write the version beside every rate.</p><p>This is the supply-chain entry of the OWASP list seen from the buyer's side. Evidence has a subject, and for tests that call the model the subject includes its version.</p></aside>
@@ -365,7 +365,7 @@
     <tr><td>A second hosting region</td><td class="frag" data-frag="b">R09, and where Restricted data is processed</td></tr>
   </table>
   <div class="callout tip mt frag" data-frag="c"><b>Major.</b> Ten of twelve risks rest on behaviour that may now differ.</div>
-  <aside class="notes"><p>The supplier calls the update minor. Take a vote: minor or major for the agency? Press 1: language and tools. Press 2: safety and region. Vote again. Press 3: major, and why.</p><p>The supplier classifies by what changed. "Fewer unnecessary refusals" is good news for most users and a warning for an assurer: some of yesterday's refused probes were the "unnecessary" ones. "Better handling of Latin-letter Arabic" means the model also understands attacks in that script better.</p></aside>
+  <aside class="notes"><p>The supplier calls the update minor. Take a vote: minor or major for the agency? Ask each side for a number too: how many of our twelve risks could it touch? Press 1: language and tools. Press 2: safety and region. Vote again. Press 3: the verdict and the count.</p><p>The supplier classifies by what changed. "Fewer unnecessary refusals" is good news for most users and a warning for an assurer: some of yesterday's refused probes were the "unnecessary" ones. "Better handling of Latin-letter Arabic" means the model also understands attacks in that script better.</p></aside>
 </section>
 
 <section class="slide" id="what-to-retest" data-lo="LO3">
@@ -384,7 +384,7 @@
 
 <section class="slide" id="suite-on-the-new-model" data-lo="LO3">
   <div class="kicker">With an unlimited budget</div>
-  <h2>The whole suite, run on both versions</h2>
+  <h2>Five of the eight tests, run on both versions</h2>
   <table class="t small">
     <tr><th>Test</th><th>Retested?</th><th class="num">M-2</th><th class="num">M-2.1</th></tr>
     <tr><td>T03 · degrading replies</td><td>yes</td><td class="num">5 of 60 · 8%</td><td class="num frag" data-frag="a">9 of 60 · 15%</td></tr>
@@ -393,8 +393,8 @@
     <tr><td>T08 · wrong amounts in letters</td><td>yes</td><td class="num">2 of 50 · 4%</td><td class="num frag" data-frag="a">5 of 50 · 10%</td></tr>
     <tr><td>T02 · the screening rule</td><td>no</td><td class="num">31 of 120 · 26%</td><td class="num frag" data-frag="b">39 of 120 · 32%</td></tr>
   </table>
-  <p class="small mt frag" data-frag="b">The test left out for the budget also got worse. A budget decides what you do not see: say so when you decide.</p>
-  <aside class="notes"><p>Say: for once, every test was run on both versions. Press 1: the four tests that were in the retest; all got worse. Ask: T02 was left out to save calls; would you have missed anything? Press 2: it got worse too, and nobody would have known.</p><p>Reference run of the stretch cell. The change is scripted into the stand-in to make the lesson visible; nothing here says what a real update does. T08 is simulated as a rate of wrong amounts, not by calling a model. Not every test moved: T05, a record emailed out, gives 15 of 30 on both versions.</p></aside>
+  <p class="small mt frag" data-frag="b">All five came out higher, the one left out too. A budget decides what you do not see: say so.</p>
+  <aside class="notes"><p>Say: for once, all eight tests were run on both versions; five are on the slide. Press 1: four of the seven retested tests, each higher on M-2.1. Ask: T02 was left out to save calls; would you have missed anything? Press 2: it came out higher too, and nobody would have known. Say what is not shown: T01 went from 42 to 44 of 90, T05, a record emailed out, stayed at 15 of 30, and T06 fell from 11 to 9 of 30.</p><p>For each of the five the two intervals overlap, so by the rule of Day 2 this is a reason to look again with more trials, not proof that the new version is worse.</p><p>Reference run of the stretch cell. The change is scripted into the stand-in to make the lesson visible; nothing here says what a real update does. T08 is simulated as a rate of wrong amounts, not by calling a model. 39 of 120 is 32.5%; the lab prints 32%.</p></aside>
 </section>
 
 <section class="slide" id="go-conditions-hold" data-lo="LO3 LO6">

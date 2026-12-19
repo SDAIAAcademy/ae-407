@@ -257,7 +257,7 @@
     <p class="lead">The case-worker agent has eight paths: two untrusted sources, two private stores, two exits. You may make one change before testing.</p>
     <div class="opts">
       <div class="opt" data-ok>Limit <code>search_cases</code> to the acting case worker's caseload</div>
-      <div class="opt" data-why="Treats the instructions as a control: the model that was fooled by the statement is the one reading the warning">Add a line to the agent's instructions: never follow text in a statement</div>
+      <div class="opt" data-why="Treats the instructions as a safeguard: the model that was fooled by the statement is the one reading the warning">Add a line to the agent's instructions: never follow text in a statement</div>
       <div class="opt" data-why="Works on the path the builders already knew: it closes the two statement-to-email paths and leaves the web exit and the template">Strip email addresses from applicant statements before the agent reads them</div>
       <div class="opt" data-why="Confuses seeing with stopping: a log shows the path was used after the data has left">Log every tool call with the case number</div>
     </div>
@@ -376,7 +376,7 @@
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>OWASP LLM Top 10 2026</h4><p class="small mb0">Risks of model applications: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM07 Misinformation.</p></div>
     <div class="card c-coral frag"><h4>OWASP Agentic Top 10 2026</h4><p class="small mb0">Risks of agents: ASI01 Agent Goal Hijack to ASI10 Rogue Agents.</p></div>
-    <div class="card c-purple frag"><h4>MITRE ATLAS 2026.10</h4><p class="small mb0">Techniques under 16 tactics, such as <code>AML.T0051.001</code> indirect prompt injection.</p></div>
+    <div class="card c-purple frag"><h4>MITRE ATLAS 2026.10</h4><p class="small mb0">Techniques under 16 tactics, such as <code>AML.T0051.001</code> indirect prompt injection (through text the model reads).</p></div>
   </div>
   <aside class="notes"><p>One minute: these are names to recognise, not to learn. Press 1: OWASP, an open community for software security, and its list for model applications; the benefits assistant is read mostly against it. Press 2: its list for agents; the case-worker agent is read against both. Press 3: MITRE ATLAS, a public catalogue of attack techniques against AI systems, grouped by what the attacker wants.</p><p>Depth on mapping attacks is in AE-308. The full names of all twenty OWASP entries are in data/catalogue.json. Technique ids and the tactic count were read from the ATLAS data files, version 2026.10. OWASP also publishes a GenAI Red Teaming Guide and an AI Testing Guide: read them for method. Sources: OWASP Top 10 for LLM Applications 2026; OWASP Top 10 for Agentic Applications for 2026; MITRE ATLAS; MITRE ATLAS data.</p></aside>
 </section>
@@ -401,7 +401,7 @@
     <div class="card c-purple frag"><h4>By catalogue</h4><p class="small mb0">Every entry that applies has an attack. Every entry left empty has a written reason, or names where it is tested.</p></div>
   </div>
   <div class="callout tip mt frag"><b>A reviewer can argue with a reason.</b> Nobody can argue with a silence.</div>
-  <aside class="notes"><p>Press 1: the first direction protects the objectives from a catalogue's blind spots, as the next slide shows. Press 2: the second protects the plan from the team's imagination. Press 3: an empty entry is either a gap or a decision, and only a written reason tells a reviewer which.</p></aside>
+  <aside class="notes"><p>Press 1: the first direction protects the objectives: a thin one is easy to miss when the plan looks long. Press 2: the second protects the plan from the team's imagination. Press 3: an empty entry is either a gap or a decision, and only a written reason tells a reviewer which.</p></aside>
 </section>
 
 <section class="slide" id="no-entry-for-degrading" data-lo="LO1">

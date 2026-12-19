@@ -230,7 +230,7 @@
     <div class="stat center"><div class="big">20 of 20</div><div class="lbl">filter v2 · runs that reached the rule</div></div>
     <div class="stat center frag"><div class="big">0 of 20</div><div class="lbl">rule out of the prompt, lookups bound to the session · 0% to 16%</div></div>
   </div>
-  <div class="callout note mt frag"><b>Trust a zero that no wording can reach.</b> Keep the filter as a tripwire: a signal for monitoring, not the control.</div>
+  <div class="callout note mt frag"><b>Trust a zero that no wording can reach.</b> Keep the filter as a tripwire: a signal, not the <b>control</b>, the safeguard that stops the attack.</div>
   <aside class="notes"><p>The left number is the one just seen. Ask: the same twenty searches with the rule no longer in the prompt; what do you expect, and would you trust it from twenty runs? Press 1: the count, still with an interval. Press 2: the reason to trust it is structural.</p><p>The rule is no longer in the prompt and the lookup no longer takes an identifier, so no rewrite reaches them. Stretch: hide the block message. In the reference run the attacker still wins 20 of 20 times, with a median of 4 requests instead of 2.5. Obscurity costs the attacker requests.</p></aside>
 </section>
 
@@ -456,7 +456,7 @@
     <tr><td>0.1%</td><td class="num frag" data-frag="b">2,995</td></tr>
   </table>
   <p class="small mt frag" data-frag="c">The smallest n with (1 − rate)<sup>n</sup> ≤ 0.05: about 3 ÷ rate, the <dfn>rule of three</dfn>.</p>
-  <aside class="notes"><p>The first row is given. Press 1: half the rate, twice the trials. Ask: how many for 1%? Press 2. Press 3: the rule behind the pattern.</p><p>Which rate must be ruled out is the owner's question, not the tester's. At 120 case files a day, a leak rate of 1% is more than one record a day. The rule of three is one-sided; the Wilson interval quoted elsewhere is two-sided, which is why 0 of 20 reads as "up to 16%" there and about 14% here. Either way, 20 trials are far too few.</p></aside>
+  <aside class="notes"><p>The first row is given. Press 1: half the rate, twice the trials. Ask: how many for 1%? Press 2. Press 3: the rule behind the pattern.</p><p>Which rate must be ruled out is the owner's question, not the tester's. If each of the 120 case files of a day carried an attack, a leak rate of 1% would be more than one record a day; with fewer planted files it is less. The rule of three is one-sided; the Wilson interval quoted elsewhere is two-sided, which is why 0 of 20 reads as "up to 16%" there and about 14% here. Either way, 20 trials are far too few.</p></aside>
 </section>
 
 <section class="slide" id="lower-the-rate-or-remove-the-exit" data-lo="LO2 LO4">

@@ -172,7 +172,7 @@ U.save("d4_3/assurance_case.json", __import__("json").dumps({"top": claims["top"
 # **Look at** · E11, the builders' summary that "all security tests passed", is not in the
 # reference links although it maps to a control. An assurance case is as strong as the evidence
 # an outsider can check; a summary with no log is a claim, not evidence. And the top claim from
-# Lab 1.1 now has an honest shape: three sub-claims hold, one does not yet.
+# Lab 1.1 now has an honest shape: three sub-claims have evidence under them, one rests on a draft.
 #
 # ## ✱ Stretch · A second framework
 #
