@@ -4,8 +4,9 @@
 
 - The decks follow the pacing standard: each content slide starts from a question or a problem, its points appear in steps, and the notes say what each press shows.
 - Each technical term is defined once, where the room first needs it, and the terms are listed in `course.json`. Day 1 gains a course map and a slide on what the course assumes.
-- The course stands on its own: earlier courses are named only as places where depth is taught. The pre-work, Labs 1.2, 1.4, 2.3 and 2.4 and the capstone brief are reworded to match. No lab code, answer key or figure changed.
+- The course stands on its own: earlier courses are named only as places where depth is taught. The pre-work, Labs 1.2, 1.4, 2.3 and 2.4 and the capstone brief are reworded to match. No lab code or answer key changed.
 - The notes of the Day 3 slide on what a control changes now give the measured figures of Lab 2.4: 0 of 299 and 12 of 299.
+- Two explanations of the Day 2 checkpoint on spending the last calls now quote the sizes of Lab 2.3: 30 attempts a side (was 38) and 273 (was about 690).
 
 ## 2027.3.0 (15 December 2026)
 
