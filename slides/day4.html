@@ -70,11 +70,11 @@
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Tier C</b>case database</div>
   </div>
-  <ul class="bullets tight mt">
+  <div class="mt"><ul class="bullets tight">
     <li class="frag">The pilot runs the agent's <dfn>runtime</dfn>, the program that executes it, <b>in tier C</b>, with a default route to the internet</li>
     <li class="frag">A policy rule can be loosened in one line by mistake; a missing route cannot</li>
     <li class="frag">Two layers: the rule that denies, and the network that has no path</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Explain the three network tiers. Ask: in which tier would you run the case-worker agent? Press 1: where the pilot runs it, beside the data and open to the internet. Press 2: why placement matters as well as policy. Press 3: both layers.</p><p>The pattern to look for in any agent design: one process that reads sensitive data, reads untrusted text and can reach the outside, the three legs of Day 1. A review asks which of the three the design removes.</p></aside>
 </section>
 
