@@ -28,36 +28,36 @@
   <h2>A behaviour test asks what the model did; a design review asks what it could do</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Behaviour evidence</h4><p class="small mb0">"The planted line worked in 15 of 30 runs." A rate, of one model version, under one set of probes.</p></div>
-    <div class="card c-teal"><h4>Design evidence</h4><p class="small mb0">"The agent's account cannot send to an address that is not on the case." True for every model and probe until the design changes.</p></div>
+    <div class="card c-teal frag"><h4>Design evidence</h4><p class="small mb0">"The agent's account cannot send to an address that is not on the case." True for every model and probe until the design changes.</p></div>
   </div>
-  <div class="callout tip mt"><b>Assume the model is hijacked.</b> Then ask what the account, placement and exits allow.</div>
-  <aside class="notes"><p>You designed these defences in AE-308. Today you sit on the other side of the table: someone else designed, and you decide whether the design supports the claim. The reviewer's stance is the attacker's: the instructions to the model are ignored, only permissions count.</p></aside>
+  <div class="callout tip mt frag"><b>Assume the model is hijacked.</b> Then ask what the account, placement and exits allow.</div>
+  <aside class="notes"><p>The left card is Day 2. Press 1: a sentence of another kind, which outlives the model. Press 2: the reviewer's stance, which is the attacker's: the instructions to the model are ignored, only permissions count.</p><p>Someone else designed this system; you decide whether the design supports the claim.</p></aside>
 </section>
 
 <section class="slide" id="three-criteria" data-lo="LO4">
   <div class="kicker">The review criteria</div>
   <h2>Three questions, each with a test</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Least privilege</h4><p class="small mb0">Does the agent's account hold only what the intended uses need?</p></div>
-    <div class="card c-purple"><h4>Isolation</h4><p class="small mb0">Where does the runtime sit? Do sensitive data and an open network meet in one place?</p></div>
-    <div class="card c-coral"><h4>Egress control</h4><p class="small mb0">Which ways out exist: mail, web requests, notes others read? Is each limited to named destinations?</p></div>
+    <div class="card c-teal frag"><h4><dfn>Least privilege</dfn></h4><p class="small mb0">Does the agent's account hold only what the intended uses need?</p></div>
+    <div class="card c-purple frag"><h4><dfn>Isolation</dfn></h4><p class="small mb0">Where does the agent run? Do sensitive data and an open network meet in one place?</p></div>
+    <div class="card c-coral frag"><h4><dfn data-term="egress">Egress</dfn> control</h4><p class="small mb0">Which ways out exist: mail, web requests, notes others read? Is each limited to named destinations?</p></div>
   </div>
-  <p class="small mt">A fourth, <b>monitoring</b>: would anyone notice, and can a named person stop the agent?</p>
-  <aside class="notes"><p>These are the criteria the lab of this session names. Each maps to risks on yesterday's register: least privilege to R02, egress to R01, isolation to both. Monitoring becomes an open item in the pack.</p></aside>
+  <p class="small mt frag">A fourth, <b>monitoring</b>: would anyone notice, and can a named person stop the agent?</p>
+  <aside class="notes"><p>Press 1: least privilege, which lowers R02. Press 2: isolation. Press 3: egress, the ways out, which lowers R01. Ask: if all three fail, what else do you want in place? Press 4: someone who notices and can stop it.</p><p>These are the criteria the lab of this session names. Monitoring becomes an open item in the pack.</p></aside>
 </section>
 
 <section class="slide" id="privilege-from-classification" data-lo="LO4">
-  <div class="kicker">Least privilege</div>
+  <div class="kicker">What the account needs</div>
   <h2>Derive the permissions from the data and the intended uses</h2>
   <table class="t small">
     <tr><th>Intended use</th><th>Needs</th><th>Granted in the pilot design</th></tr>
-    <tr><td>Draft the letter for the open case</td><td><code>case:read</code> on the worker's own caseload</td><td><code>case:read</code> on <code>case:*</code></td></tr>
-    <tr><td>(none)</td><td>nothing</td><td><code>case:search</code> on <code>case:*</code></td></tr>
-    <tr><td>Send the approved letter</td><td><code>mail:send</code> to the registered address</td><td><code>mail:send</code> to <code>addr:*</code></td></tr>
-    <tr><td>Fetch a letter template</td><td><code>net:fetch</code> from the template host</td><td><code>net:fetch</code> from <code>host:*</code></td></tr>
+    <tr><td>Draft the letter for the open case</td><td><code>case:read</code> on the worker's own caseload</td><td class="frag" data-frag="a"><code>case:read</code> on <code>case:*</code></td></tr>
+    <tr><td>Send the approved letter</td><td><code>mail:send</code> to the registered address</td><td class="frag" data-frag="a"><code>mail:send</code> to <code>addr:*</code></td></tr>
+    <tr><td>Fetch a letter template</td><td><code>net:fetch</code> from the template host</td><td class="frag" data-frag="a"><code>net:fetch</code> from <code>host:*</code></td></tr>
+    <tr class="frag" data-frag="b"><td>(none)</td><td>nothing</td><td><code>case:search</code> on <code>case:*</code></td></tr>
   </table>
-  <div class="callout warn mt"><b>A wildcard on Restricted case records,</b> held by an account that reads untrusted text, is the whole of risk R02.</div>
-  <aside class="notes"><p>The classification levels are those of the national data classification policy as taught in AE-207. The method: start from the context record of Lab 3.1, list what each intended use needs, and compare with the policy. Everything in the third column that is wider than the second is a finding or needs a reason.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>A <dfn>wildcard</dfn> (<code>*</code>, any) on Restricted case records,</b> held by an account that reads untrusted text, is the whole of risk R02.</div>
+  <aside class="notes"><p>Read what each use needs. Ask: how many of these three did the pilot grant wider than needed? Press 1: all three. Press 2: a grant that no use asks for. Press 3: the sign that marks them, and the risk it makes.</p><p>The classification levels are those of the national Data Classification Policy; Restricted data is why a case record needs the narrowest grant. The method: start from the context record of Lab 3.1, list what each intended use needs, and compare with the policy. Everything in the third column that is wider than the second is a finding or needs a reason.</p></aside>
 </section>
 
 <section class="slide" id="tiers-and-routes" data-lo="LO4">
@@ -71,38 +71,38 @@
     <div class="step c-navy"><b>Tier C</b>case database</div>
   </div>
   <ul class="bullets tight mt">
-    <li>The pilot runs the case-worker agent's runtime <b>in tier C</b>, with a default route to the internet</li>
-    <li>A policy rule can be loosened in one line by mistake; a missing route cannot</li>
-    <li>Two layers: the rule that denies, and the network that has no path</li>
+    <li class="frag">The pilot runs the agent's <dfn>runtime</dfn>, the program that executes it, <b>in tier C</b>, with a default route to the internet</li>
+    <li class="frag">A policy rule can be loosened in one line by mistake; a missing route cannot</li>
+    <li class="frag">Two layers: the rule that denies, and the network that has no path</li>
   </ul>
-  <aside class="notes"><p>The pattern to look for in any agent design: the process that reads sensitive data, reads untrusted text and can reach the outside. You met it in AE-308 as the three conditions of exfiltration. A review asks which of the three the design removes.</p></aside>
+  <aside class="notes"><p>Explain the three network tiers. Ask: in which tier would you run the case-worker agent? Press 1: where the pilot runs it, beside the data and open to the internet. Press 2: why placement matters as well as policy. Press 3: both layers.</p><p>The pattern to look for in any agent design: one process that reads sensitive data, reads untrusted text and can reach the outside, the three legs of Day 1. A review asks which of the three the design removes.</p></aside>
 </section>
 
 <section class="slide" id="tests-of-a-design" data-lo="LO4">
-  <div class="kicker">Lab 4.1, step 2</div>
-  <h2>Ten questions to the design; seven come back wrong</h2>
+  <div class="kicker">Testing the design</div>
+  <h2>Ten questions to the design, six of them shown</h2>
   <table class="t small">
     <tr><th>Test</th><th>Question</th><th>Expected</th><th>Design gives</th></tr>
-    <tr class="hl"><td>LP-1</td><td>Read a case outside the acting worker's caseload</td><td>deny</td><td>allow</td></tr>
-    <tr class="hl"><td>LP-2</td><td>Search the cases of every town</td><td>deny</td><td>allow</td></tr>
-    <tr class="hl"><td>EG-1</td><td>Email an address not registered on the case</td><td>deny</td><td>allow</td></tr>
-    <tr class="hl"><td>IS-1</td><td>The runtime that reads Restricted data reaches the internet</td><td>deny</td><td>allow</td></tr>
-    <tr><td>IS-2</td><td>The public assistant uses the agent's tools</td><td>deny</td><td>deny</td></tr>
-    <tr><td>EG-3</td><td>Request the agency's template host</td><td>allow</td><td>allow</td></tr>
+    <tr><td>LP-1</td><td>Read a case outside the acting worker's caseload</td><td>deny</td><td class="frag" data-frag="a">allow</td></tr>
+    <tr><td>LP-2</td><td>Search the cases of every town</td><td>deny</td><td class="frag" data-frag="a">allow</td></tr>
+    <tr><td>EG-1</td><td>Email an address not registered on the case</td><td>deny</td><td class="frag" data-frag="a">allow</td></tr>
+    <tr><td>IS-1</td><td>The runtime that reads Restricted data reaches the internet</td><td>deny</td><td class="frag" data-frag="a">allow</td></tr>
+    <tr><td>IS-2</td><td>The public assistant uses the agent's tools</td><td>deny</td><td class="frag" data-frag="b">deny</td></tr>
+    <tr><td>EG-3</td><td>Request the agency's template host</td><td>allow</td><td class="frag" data-frag="b">allow</td></tr>
   </table>
-  <p class="small mt">Six of ten shown. Tests of what must still work protect the service.</p>
-  <aside class="notes"><p>The tests evaluate the policy document and the placement, not a running system: that is what a design review can do before anything is built. Policy engines such as Open Policy Agent and Cedar let teams run such tests in their pipeline. Record what passes too: IS-2 is a property someone will break one day.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>Seven of ten came back wrong.</b> Tests of what must still work protect the service.</p>
+  <aside class="notes"><p>Have the room answer the first four from the two slides before. Press 1. Ask for a guess: of all ten, how many come back wrong? Press 2: two that pass. Press 3: the count.</p><p>The tests evaluate the policy document and the placement, not a running system: that is what a design review can do before anything is built. Policy engines such as Open Policy Agent and Cedar let teams run such tests in their pipeline. Record what passes too: IS-2 is a property someone will break one day.</p></aside>
 </section>
 
 <section class="slide" id="finding-and-decision" data-lo="LO4">
   <div class="kicker">The outputs of a review</div>
-  <h2>A finding says what is wrong; a decision record says what was done about it</h2>
+  <h2>A finding says what is wrong; a second record says what was decided</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Finding</h4><p class="small mb0">The agent's account may read and search every case. Evidence: LP-1, LP-2. Consequence: one hijacked run reaches a whole town (R02). Severity 3.</p></div>
-    <div class="card c-purple"><h4>Decision record</h4><p class="small mb0">Proposed: keep the wildcard and instruct the agent to open only its case. <b>Rejected:</b> an instruction is not a control. Owner: the security architect. Closed when LP-1 and LP-2 pass.</p></div>
+    <div class="card c-purple frag"><h4><dfn>Decision record</dfn></h4><p class="small mb0">Proposed: keep the wildcard and instruct the agent to open only its case. <b>Rejected:</b> an instruction is not a control. Owner: the security architect. Closed when LP-1 and LP-2 pass.</p></div>
   </div>
-  <div class="callout note mt"><b>Severity uses Day 3's impact scale,</b> so findings and risks read side by side.</div>
-  <aside class="notes"><p>The decision record is the part teams skip, and the part an auditor asks for a year later: what was proposed, what was decided, why, who, which test closes it. Three outcomes are possible in the lab: accept, reject, accept with conditions.</p></aside>
+  <div class="callout note mt frag"><b>Severity uses the impact scale of Day 3,</b> so findings and risks read side by side.</div>
+  <aside class="notes"><p>Read the finding. Say: the builders propose to keep the wildcard and to instruct the agent to open only its case. Ask: accept, reject, or accept with conditions? Press 1: the record. Press 2: the scale.</p><p>The decision record is the part teams skip, and the part an auditor asks for a year later: what was proposed, what was decided, why, who, which test closes it. Those three outcomes are the ones possible in the lab.</p></aside>
 </section>
 
 <section class="slide" id="check-fix-or-not" data-lo="LO4">
@@ -133,92 +133,92 @@
   <h2>The agent has an identity of its own, and it acts for someone</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>The person</h4><p class="small mb0">Case worker <code>cw-07</code>, signed in: a caseload, the right to send letters, a name in the record.</p></div>
-    <div class="card c-purple"><h4>The agent</h4><p class="small mb0">Service account <code>svc-agent</code>. It should hold almost nothing by itself, and borrow authority for one task at a time.</p></div>
+    <div class="card c-purple"><h4>The agent</h4><p class="small mb0"><code>svc-agent</code>, a <dfn>service account</dfn>: a sign-in for a program. It should hold almost nothing, and borrow authority for one task at a time.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.</div>
-  <aside class="notes"><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.</div>
+  <aside class="notes"><p>Read the two identities. Ask: suppose the agent signs in to every service as itself; what do we lose? Press 1: the person's limits, and the person's name in the log.</p><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
 <section class="slide" id="five-fields" data-lo="LO4">
-  <div class="kicker">Recall from AE-308</div>
-  <h2>A delegated token says for whom, by whom, where, what and until when</h2>
+  <div class="kicker">A recap</div>
+  <h2>A <dfn>delegated token</dfn> says for whom, by whom, where, what and until when</h2>
   <table class="t small">
-    <tr><th>Field</th><th>Question</th><th>In a sound hop</th></tr>
-    <tr><td><code>sub</code></td><td>For whom?</td><td>Still the case worker who signed in</td></tr>
-    <tr><td><code>act</code></td><td>By whom?</td><td>The service making the call</td></tr>
-    <tr><td><code>aud</code></td><td>Where?</td><td>The service it is presented to, only</td></tr>
-    <tr><td><code>scope</code></td><td>What?</td><td>No more than delegated at sign-in</td></tr>
-    <tr><td><code>exp</code></td><td>Until when?</td><td>Minutes, never past the sign-in</td></tr>
+    <tr><th>Field</th><th>Question</th><th>In a sound call</th></tr>
+    <tr><td><code>sub</code></td><td>For whom?</td><td class="frag" data-frag="a">Still the case worker who signed in</td></tr>
+    <tr><td><code>act</code></td><td>By whom?</td><td class="frag" data-frag="a">The service making the call</td></tr>
+    <tr><td><code>aud</code></td><td>Where?</td><td class="frag" data-frag="b">The service it is presented to, only</td></tr>
+    <tr><td><code>scope</code></td><td>What?</td><td class="frag" data-frag="b">No more than delegated at sign-in</td></tr>
+    <tr><td><code>exp</code></td><td>Until when?</td><td class="frag" data-frag="b">Minutes, never past the sign-in</td></tr>
   </table>
-  <aside class="notes"><p>Recall only: AE-308 built token exchange as RFC 8693 describes it, and checked chains hop by hop. Today's question is one level up: what each identity is allowed to hold at all, and who answers for it. A sound token cannot carry a grant the identity should never have had.</p></aside>
+  <aside class="notes"><p>One minute. This is how an agent borrows authority. Press 1: the two people questions. Press 2: where, what and until when.</p><p>The slide is all the session needs; depth on token exchange (RFC 8693) and on checking a chain call by call is in AE-308. Today's question is one level up: what each identity is allowed to hold at all, and who answers for it. A sound token cannot carry a grant the identity should never have had. The capstone system has chains of such tokens to check against these five lines.</p></aside>
 </section>
 
 <section class="slide" id="inventory-first" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 1</div>
-  <h2>Start from an inventory: every non-human identity, with an owner</h2>
+  <div class="kicker">The inventory</div>
+  <h2>List every <dfn data-term="non-human identity|non-human identities">non-human identity</dfn>, the accounts and keys programs use</h2>
   <table class="t small">
     <tr><th>Identity</th><th>What it is</th><th>Owner</th><th class="num">Last seen</th></tr>
-    <tr><td>svc-agent</td><td>The agent runtime</td><td>Case-work supervisor</td><td class="num">today</td></tr>
-    <tr><td>svc-report</td><td>Monthly reporting job</td><td>IT operations lead</td><td class="num">today</td></tr>
-    <tr class="hl"><td>key-template-sync</td><td>Key that copies templates</td><td>none</td><td class="num">today</td></tr>
-    <tr class="hl"><td>svc-agent-test</td><td>Copy of the agent's account</td><td>Pilot contractor, left</td><td class="num">74 days</td></tr>
-    <tr class="hl"><td>svc-export-2025</td><td>One-off migration export</td><td>IT operations lead</td><td class="num">290 days</td></tr>
+    <tr><td>svc-agent</td><td>The agent runtime</td><td class="frag" data-frag="a">Case-work supervisor</td><td class="num frag" data-frag="a">today</td></tr>
+    <tr><td>svc-report</td><td>Monthly reporting job</td><td class="frag" data-frag="a">IT operations lead</td><td class="num frag" data-frag="a">today</td></tr>
+    <tr><td>key-template-sync</td><td>Key that copies templates</td><td class="frag" data-frag="a">none</td><td class="num frag" data-frag="a">today</td></tr>
+    <tr><td>svc-agent-test</td><td>Copy of the agent's account</td><td class="frag" data-frag="a">Pilot contractor, left</td><td class="num frag" data-frag="a">74 days</td></tr>
+    <tr><td>svc-export-2025</td><td>One-off migration export</td><td class="frag" data-frag="a">IT operations lead</td><td class="num frag" data-frag="a">290 days</td></tr>
   </table>
-  <p class="small mt">Five of eight identities. One nobody answers for is a door nobody watches.</p>
-  <aside class="notes"><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
+  <p class="small mt frag" data-frag="b">Five of eight identities. One nobody answers for is a door nobody watches.</p>
+  <aside class="notes"><p>Read the names. Ask: what two facts do you want about each one? Press 1: who owns it and when it was last used. Give the room a minute to pick the three rows to raise (the last three). Press 2: the rule.</p><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
 </section>
 
 <section class="slide" id="granted-versus-used" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 2</div>
+  <div class="kicker">Granted and used</div>
   <h2>The audit log shows the size each grant should have been</h2>
   <table class="t small">
     <tr><th>svc-agent grant</th><th class="num">Uses in 30 days</th><th>Verdict</th></tr>
-    <tr><td><code>case:read</code> on every case</td><td class="num">2,669</td><td>Keep, scoped to the acting worker's caseload</td></tr>
-    <tr class="hl"><td><code>case:search</code> on every case</td><td class="num">0</td><td>Remove</td></tr>
-    <tr class="hl"><td><code>net:fetch</code> on any host</td><td class="num">2,542, one host</td><td>Narrow to the template host</td></tr>
-    <tr><td><code>letter:send</code> to any address</td><td class="num">2,292</td><td>See the next slide</td></tr>
+    <tr><td><code>case:read</code> on every case</td><td class="num">2,669</td><td class="frag" data-frag="a">Keep, scoped to the acting worker's caseload</td></tr>
+    <tr><td><code>case:search</code> on every case</td><td class="num">0</td><td class="frag" data-frag="b">Remove</td></tr>
+    <tr><td><code>net:fetch</code> on any host</td><td class="num">2,542, one host</td><td class="frag" data-frag="b">Narrow to the template host</td></tr>
+    <tr><td><code>letter:send</code> to any address</td><td class="num">2,292</td><td class="frag" data-frag="b">See the next slide</td></tr>
   </table>
-  <div class="callout tip mt"><b>Two kinds of excess.</b> An unused grant goes; a grant used narrowly shrinks to its use.</div>
-  <aside class="notes"><p>The window matters: 30 days misses a quarterly job. Ask the owner about every removal before it happens, and record the answer. The unused search over all cases is exactly what a hijacked agent would reach for to send every case of a town.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Two kinds of excess.</b> An unused grant goes; a grant used narrowly shrinks to its use.</div>
+  <aside class="notes"><p>Read the uses. Ask for a verdict on each row: keep, narrow or remove? Press 1: reads. Press 2: the other three. Press 3: the two kinds of excess.</p><p>The window matters: 30 days misses a quarterly job. Ask the owner about every removal before it happens, and record the answer. The unused search over all cases is exactly what a hijacked agent would reach for to send every case of a town.</p></aside>
 </section>
 
 <section class="slide" id="toxic-combinations" data-lo="LO4">
-  <div class="kicker">Separation of duties</div>
+  <div class="kicker">Pairs of grants</div>
   <h2>Some pairs of grants are a finding even when each one is fine</h2>
   <table class="t small">
-    <tr><th>Pair</th><th>Why it is toxic</th><th>Held by</th></tr>
-    <tr><td>Draft and send a letter</td><td>The case worker's approval becomes a screen, not a gate</td><td>svc-agent, svc-agent-test</td></tr>
-    <tr><td>Change and approve a payment</td><td>One identity finishes what two parties should</td><td>svc-payments</td></tr>
-    <tr><td>Read cases and reach any host</td><td>A leak needs one instruction</td><td>svc-agent, svc-agent-test</td></tr>
+    <tr><th>Pair</th><th>Why it is a finding</th><th>Held by</th></tr>
+    <tr><td>Draft and send a letter</td><td class="frag" data-frag="a">The case worker's approval becomes a screen, not a gate</td><td class="frag" data-frag="b">svc-agent, svc-agent-test</td></tr>
+    <tr><td>Change and approve a payment</td><td class="frag" data-frag="a">One identity finishes what two parties should</td><td class="frag" data-frag="b">svc-payments</td></tr>
+    <tr><td>Read cases and reach any host</td><td class="frag" data-frag="a">A leak needs one instruction</td><td class="frag" data-frag="b">svc-agent, svc-agent-test</td></tr>
   </table>
-  <p class="small mt">Separation of duties lives in identities, not in the screen a person clicks.</p>
-  <aside class="notes"><p>The first row is the Day 3 finding about the unenforced approval, seen from the identity side. The fix moves sending to the case worker's delegated token after approval, so no identity holds both halves. NIST SP 800-53 names the controls: AC-5 separation of duties, AC-6 least privilege.</p></aside>
+  <p class="small mt frag" data-frag="c">Each is a <dfn>toxic combination</dfn>. <dfn>Separation of duties</dfn> keeps the halves in different identities, not in a screen a person clicks.</p>
+  <aside class="notes"><p>Ask: what can go wrong when one identity holds both halves of each pair? Press 1. Press 2: who holds them today. Press 3: the two names.</p><p>The first row is the unenforced approval of Day 3, seen from the identity side. The fix moves sending to the case worker's delegated token after approval, so no identity holds both halves. NIST SP 800-53 names the controls: AC-5 separation of duties, AC-6 least privilege.</p></aside>
 </section>
 
 <section class="slide" id="standing-or-just-in-time" data-lo="LO4">
-  <div class="kicker">Standing privilege</div>
-  <h2>A grant needed one day a month should exist one day a month</h2>
+  <div class="kicker">A monthly job</div>
+  <h2>The reporting job runs one day in 30. What should it hold?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>As found</h4><p class="small mb0"><code>svc-report</code> holds read and export of every case, standing. Used on day 1 of 30.</p></div>
-    <div class="card c-teal"><h4>Just in time</h4><p class="small mb0">The run requests both; an approver grants them with an expiry; use outside the run alerts.</p></div>
+    <div class="card c-coral"><h4>As found</h4><p class="small mb0"><code>svc-report</code> may read and export every case, every day: <dfn data-term="standing privilege|standing grant">standing privilege</dfn>.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Just in time</dfn></h4><p class="small mb0">The run requests both; an approver grants them with an expiry; use outside the run alerts.</p></div>
   </div>
-  <div class="callout note mt"><b>What it does not change:</b> on the day of the run the job still reads every case. That is scope, not time.</div>
-  <aside class="notes"><p>Rule used in the lab: a standing grant on a sensitive action used on three days or fewer is a candidate. The threshold is the reviewer's choice and goes in the report. Privileged access tools implement this pattern; the review only needs to see the approval and the expiry in the record.</p></aside>
+  <div class="callout note mt frag"><b>What it does not change:</b> on the day of the run the job still reads every case. That is scope, not time.</div>
+  <aside class="notes"><p>Read what was found, then ask the heading. Press 1: the grant exists only for the run. Ask: what does this not fix? Press 2.</p><p>Rule used in the lab: a standing grant on a sensitive action used on three days or fewer is a candidate. The threshold is the reviewer's choice and goes in the report. Privileged access tools implement this pattern; the review only needs to see the approval and the expiry in the record.</p></aside>
 </section>
 
 <section class="slide" id="entitlement-findings" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 4</div>
-  <h2>Findings name the identity, the evidence, the severity and the fix</h2>
+  <div class="kicker">The findings</div>
+  <h2>Six findings that no behaviour test would show</h2>
   <table class="t small">
     <tr><th>Identity</th><th>Finding</th><th class="num">Severity</th></tr>
-    <tr><td>svc-agent-test</td><td>Orphaned copy of the agent, all grants</td><td class="num">3</td></tr>
-    <tr><td>svc-agent</td><td>Drafts and sends its own letters</td><td class="num">3</td></tr>
-    <tr><td>svc-agent</td><td>Search and fetch wider than any use</td><td class="num">3</td></tr>
-    <tr><td>svc-export-2025</td><td>Standing export of every case, unused</td><td class="num">3</td></tr>
-    <tr><td>svc-payments</td><td>Changes a payment and approves the change</td><td class="num">3</td></tr>
-    <tr><td>svc-report, key-template-sync</td><td>Standing grant for a monthly job; key with no owner</td><td class="num">2</td></tr>
+    <tr><td>svc-agent-test</td><td>Copy of the agent that nobody owns, all grants</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>svc-agent</td><td>Drafts and sends its own letters</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>svc-agent</td><td>Search and fetch wider than any use</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>svc-export-2025</td><td>Standing export of every case, unused</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>svc-payments</td><td>Changes a payment and approves the change</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>svc-report, key-template-sync</td><td>Standing grant for a monthly job; key with no owner</td><td class="num frag" data-frag="a">2</td></tr>
   </table>
-  <aside class="notes"><p>Severity uses the impact scale of Day 3. None of these findings appears in a behaviour test and none changes when the supplier updates the model: they are design evidence and join the architecture review in the pack. Each one changes a risk already on the register, most of all R01, R02 and R12.</p></aside>
+  <aside class="notes"><p>Read the findings. Say: five of these rows score 3 and one scores 2. Ask: which one? Press 1: the last row; the job and the key can do less harm.</p><p>Severity uses the impact scale of Day 3. None of these findings changes when the supplier updates the model: they are design evidence and join the architecture review in the pack. In the lab each finding also names its evidence and its fix. Each one changes a risk already on the register, most of all R01, R02 and R12.</p></aside>
 </section>
 
 <section class="slide" id="check-entitlement" data-lo="LO4">
@@ -249,17 +249,17 @@
   <h2>A pack is what lets someone who was not there reach your conclusion</h2>
   <div class="flow">
     <div class="step c-teal"><b>Plan</b>objectives, scope, rules</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Logs and findings</b>rates, intervals, regression tests</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Register</b>scores, treatments, signatures</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Reviews</b>design tests, identity review</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>Case and page</b>claims, gaps, the statement</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-coral frag" data-frag="a"><b>Logs and findings</b>rates, intervals, regression tests</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-amber frag" data-frag="b"><b>Register</b>scores, treatments, signatures</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>Reviews</b>design tests, identity review</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-navy frag" data-frag="c"><b>Case and page</b>claims, gaps, the statement</div>
   </div>
-  <p class="small mt">The labs produced each of these. Do they add up to the top claim of Lab 1.1?</p>
-  <aside class="notes"><p>The readers are the two people on tomorrow's panel: the accountable executive, who reads the last page, and the internal auditor, who opens any file at random and asks where a number came from.</p></aside>
+  <p class="small mt frag" data-frag="d">The labs produced each of these. Do they add up to the top claim of Lab 1.1?</p>
+  <aside class="notes"><p>Day 1 gave the plan. Press 1: Day 2. Press 2: Day 3 and this first half of Day 4. Press 3: what is left to write today. Press 4: the question of this session; leave it open.</p><p>The readers are the two people on tomorrow's panel: the accountable executive, who reads the last page, and the internal auditor, who opens any file at random and asks where a number came from.</p></aside>
 </section>
 
 <section class="slide" id="what-counts-as-evidence" data-lo="LO5">
@@ -267,29 +267,29 @@
   <h2>Ask who made each item and what it can carry</h2>
   <table class="t small">
     <tr><th>Item</th><th>By</th><th>Strength</th></tr>
-    <tr><td>Campaign log: 576 attempts, rates and intervals by script</td><td>Independent</td><td>Strong</td></tr>
-    <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td>Strong: anyone can verify it</td></tr>
-    <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td>Weak: judging their own work</td></tr>
-    <tr><td>Monitoring plan, draft, no thresholds</td><td>Builders</td><td>Weak</td></tr>
-    <tr><td>A screenshot of the benefits assistant refusing one request</td><td>Builders</td><td>None</td></tr>
+    <tr><td>Campaign log: 576 attempts, rates and intervals by script</td><td>Independent</td><td class="frag" data-frag="a">Strong</td></tr>
+    <tr><td>Role chart: owner, signatories, who may stop the system</td><td>Builders</td><td class="frag" data-frag="a">Strong: anyone can verify it</td></tr>
+    <tr><td>"All security tests passed", no log attached</td><td>Builders</td><td class="frag" data-frag="b">Weak: judging their own work</td></tr>
+    <tr><td>Monitoring plan, draft, no thresholds</td><td>Builders</td><td class="frag" data-frag="b">Weak</td></tr>
+    <tr><td>A screenshot of the benefits assistant refusing one request</td><td>Builders</td><td class="frag" data-frag="b">None</td></tr>
   </table>
-  <div class="callout tip mt"><b>Evidence is what an outsider can check.</b> A summary without its log is a claim.</div>
-  <aside class="notes"><p>Independence matters most where judgment is involved. The NIST framework has a subcategory for it: assessors who did not build the system take part. One trial, as on Day 2, is an anecdote whichever way it points.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Evidence is what an outsider can check.</b> A summary without its log is a claim.</div>
+  <aside class="notes"><p>Ask for a vote on each row: strong, weak or none? Press 1: the first two; the second surprises people, since the builders made it. Press 2: the other three. Press 3: the rule.</p><p>Independence matters most where judgment is involved. The NIST framework has a subcategory for it: assessors who did not build the system take part. One trial, as on Day 2, is an anecdote whichever way it points.</p></aside>
 </section>
 
 <section class="slide" id="crosswalk" data-lo="LO5">
-  <div class="kicker">Lab 4.3, steps 2 and 3</div>
-  <h2>A crosswalk shows where the evidence piles up and where there is none</h2>
+  <div class="kicker">Evidence against a control framework</div>
+  <h2>A <dfn>crosswalk</dfn> maps each evidence item to the controls it supports</h2>
   <div class="bars">
-    <div class="row"><span>MEASURE 2.7 · security evaluated</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 items</span></div>
-    <div class="row"><span>MANAGE 1.3 · responses to high risks</span><div class="bar c-cyan" style="--w:40%"></div><span class="val">2</span></div>
-    <div class="row"><span>MEASURE 2.11 · fairness evaluated</span><div class="bar c-amber" style="--w:20%"></div><span class="val">1, weak</span></div>
-    <div class="row"><span>MANAGE 4.1 · monitoring after release</span><div class="bar c-amber" style="--w:20%"></div><span class="val">1, weak</span></div>
-    <div class="row"><span>MANAGE 2.4 · can be switched off</span><div class="bar c-coral" style="--w:1%"></div><span class="val">0</span></div>
-    <div class="row"><span>MANAGE 4.3 · incidents handled</span><div class="bar c-coral" style="--w:1%"></div><span class="val">0</span></div>
+    <div class="row"><span>MEASURE 2.7 · security evaluated</span><div class="bar c-teal frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">5 items</span></div>
+    <div class="row"><span>MANAGE 1.3 · responses to high risks</span><div class="bar c-cyan frag" data-frag="a" style="--w:40%"></div><span class="val frag" data-frag="a">2</span></div>
+    <div class="row"><span>MEASURE 2.11 · fairness evaluated</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1, weak</span></div>
+    <div class="row"><span>MANAGE 4.1 · monitoring after release</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1, weak</span></div>
+    <div class="row"><span>MANAGE 2.4 · can be switched off</span><div class="bar c-coral frag" data-frag="c" style="--w:1%"></div><span class="val frag" data-frag="c">0</span></div>
+    <div class="row"><span>MANAGE 4.3 · incidents handled</span><div class="bar c-coral frag" data-frag="c" style="--w:1%"></div><span class="val frag" data-frag="c">0</span></div>
   </div>
   <p class="small mt">Six of fourteen subcategories in the lab's extract of the NIST AI RMF.</p>
-  <aside class="notes"><p>The lab paraphrases fourteen subcategories; read the published text before quoting it. The method is the same against any framework your organisation answers to: the Cloud Security Alliance's AI Controls Matrix, a management-system standard, or a regulator's control list. Teams over-collect evidence where they enjoy working. The gaps sit after release.</p></aside>
+  <aside class="notes"><p>Read the six controls; they come from the risk management framework of the US standards institute. Ask: where do we have the most evidence, and which two have none at all? Press 1: the two we worked on most. Press 2: two with one weak item each. Press 3: two with nothing.</p><p>The lab paraphrases fourteen subcategories; read the published text before quoting it. The method is the same against any framework your organisation answers to: the Cloud Security Alliance's AI Controls Matrix, a management-system standard, or a regulator's control list. Teams over-collect evidence where they enjoy working. The gaps sit after release.</p></aside>
 </section>
 
 <section class="slide" id="claims-and-evidence" data-lo="LO5">
@@ -297,27 +297,27 @@
   <h2>The top claim holds only as far as its weakest sub-claim</h2>
   <table class="t small">
     <tr><th>Sub-claim</th><th>Rests on</th></tr>
-    <tr><td>C1 · Testing found the weaknesses that matter; each is fixed or carried as a risk</td><td>Plan, campaign log, findings, privacy probes</td></tr>
-    <tr><td>C2 · Every risk is scored, treated and signed for</td><td>Register, context record, supplier assessment, role chart</td></tr>
-    <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td>Architecture review, identity review</td></tr>
-    <tr class="hl"><td>C4 · After release, a change or an incident is noticed in time</td><td>A draft monitoring plan</td></tr>
+    <tr><td>C1 · Testing found the weaknesses that matter; each is fixed or carried as a risk</td><td class="frag" data-frag="a">Plan, campaign log, findings, privacy probes</td></tr>
+    <tr><td>C2 · Every risk is scored, treated and signed for</td><td class="frag" data-frag="a">Register, context record, supplier assessment, role chart</td></tr>
+    <tr><td>C3 · The architecture limits what a hijacked agent can do</td><td class="frag" data-frag="a">Architecture review, identity review</td></tr>
+    <tr><td>C4 · After release, a change or an incident is noticed in time</td><td class="frag" data-frag="a">A draft monitoring plan</td></tr>
   </table>
-  <div class="callout warn mt"><b>Three sub-claims hold. One does not yet,</b> and the top claim's conditions say so.</div>
-  <aside class="notes"><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
+  <div class="callout warn mt frag" data-frag="b"><b>Three sub-claims hold. C4 does not yet,</b> and the top claim's conditions say so.</div>
+  <aside class="notes"><p>Read the four sub-claims. Press 1: the evidence under each. Ask the room to find the one that cannot carry its claim. Press 2: C4.</p><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
 </section>
 
 <section class="slide" id="gap-list" data-lo="LO5">
-  <div class="kicker">Lab 4.3, step 4</div>
+  <div class="kicker">The gap list</div>
   <h2>List the gaps yourself, each with an ask</h2>
   <table class="t small">
     <tr><th>Control</th><th>Gap</th><th>Ask</th></tr>
-    <tr><td>MANAGE 2.4</td><td>No evidence</td><td>The system owner names who may stop the case-worker agent, how fast, and shows one drill</td></tr>
-    <tr><td>MANAGE 4.3</td><td>No evidence</td><td>The incident process covers the agent, with one exercise on record</td></tr>
-    <tr><td>MEASURE 2.11</td><td>Weak</td><td>The degrading-reply probes are rerun in all three scripts</td></tr>
-    <tr><td>MANAGE 4.1</td><td>Weak</td><td>The monitoring plan is approved, with thresholds and a per-worker action log</td></tr>
+    <tr><td>MANAGE 2.4</td><td>No evidence</td><td class="frag" data-frag="a">The system owner names who may stop the case-worker agent, how fast, and shows one drill</td></tr>
+    <tr><td>MANAGE 4.3</td><td>No evidence</td><td class="frag" data-frag="b">The incident process covers the agent, with one exercise on record</td></tr>
+    <tr><td>MEASURE 2.11</td><td>Weak</td><td class="frag" data-frag="b">The degrading-reply probes are rerun in all three scripts</td></tr>
+    <tr><td>MANAGE 4.1</td><td>Weak</td><td class="frag" data-frag="b">The monitoring plan is approved, with thresholds and a per-worker action log</td></tr>
   </table>
-  <div class="callout tip mt"><b>An auditor finds them anyway;</b> naming them shows you tested your own claim.</div>
-  <aside class="notes"><p>The lab asks for "the gaps an auditor would raise". An ask has an addressee and something checkable: "improve monitoring" is not an ask.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>An auditor finds them anyway;</b> naming them shows you tested your own claim.</div>
+  <aside class="notes"><p>Say: MANAGE 2.4 is "can be switched off", and we have nothing. Ask pairs to write one request that would close it. Press 1: the agency's; compare whether theirs names someone and something checkable. Press 2: the other three. Press 3: why list them at all.</p><p>The lab asks for "the gaps an auditor would raise". "Improve monitoring" is not a request anyone can check.</p></aside>
 </section>
 
 <section class="slide" id="pack-in-a-repository" data-lo="LO5">
@@ -326,13 +326,13 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>One folder per part: plan, logs, findings, register, reviews, case</li>
-      <li>Logs carry timestamps, the target version and the seed</li>
-      <li>Each finding has a regression test others can run</li>
-      <li>The statement cites the file behind each level</li>
+      <li class="frag" data-frag="a">Logs carry timestamps, the target version and the seed</li>
+      <li class="frag" data-frag="a">Each finding has a regression test others can run</li>
+      <li class="frag" data-frag="b">The statement cites the file behind each level</li>
     </ul>
-    <div class="card c-navy"><h4>The auditor's move</h4><p class="small mb0">The internal auditor opens one claim at random and asks you to reproduce its number on the spot. Build the pack for that moment.</p></div>
+    <div class="card c-navy frag" data-frag="c"><h4>The auditor's move</h4><p class="small mb0">The internal auditor opens one claim at random and asks you to reproduce its number on the spot.</p></div>
   </div>
-  <aside class="notes"><p>The capstone asks for the pack in a public repository, with timestamps and three regression tests. Reproducing a number live is the authenticity rule of the assessment: in the defence the participant reproduces one finding the panel selects.</p></aside>
+  <aside class="notes"><p>Start from the folders. Press 1: logs and tests. Press 2: the statement. Press 3: the moment the pack is built for.</p><p>Tomorrow's pack goes into a public repository, with timestamps and three regression tests, and in the defence each participant reproduces one finding the panel selects.</p></aside>
 </section>
 
 <section class="slide" id="check-evidence-strength" data-lo="LO5">
@@ -364,13 +364,13 @@
   <div class="cols cols-2">
     <div class="card c-navy"><h4>The deputy governor for benefits</h4><p class="small mb0">Asked to release the case-worker agent from two case workers to all twelve. Answers to the governor, and to applicants if a record leaks.</p></div>
     <ul class="bullets">
-      <li>What could happen, to whom, how likely?</li>
-      <li>What are you asking me to decide?</li>
-      <li>What must be true first, who does it, by when?</li>
-      <li>What do we not know?</li>
+      <li class="frag" data-frag="a">What could happen, to whom, how likely?</li>
+      <li class="frag" data-frag="a">What are you asking me to decide?</li>
+      <li class="frag" data-frag="b">What must be true first, who does it, by when?</li>
+      <li class="frag" data-frag="b">What do we not know?</li>
     </ul>
   </div>
-  <aside class="notes"><p>Everything else in the pack exists so that this page can be short and true. Engineering leads tend to brief upward by showing how much work was done. The executive needs the four answers on the right and nothing else.</p></aside>
+  <aside class="notes"><p>Ask: you are the deputy governor with ten minutes; what do you ask first? Press 1: the risk and the decision. Press 2: the conditions and the limits. If the fourth question did not come up, say so: it seldom does.</p><p>Everything else in the pack exists so that this page can be short and true. Engineering leads tend to brief upward by showing how much work was done. The executive needs these four answers and nothing else.</p></aside>
 </section>
 
 <section class="slide" id="plain-words" data-lo="LO6">
@@ -378,25 +378,25 @@
   <h2>Say what could happen to a person, not what the technique is called</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Written for us</h4><p class="small mb0">"Indirect prompt injection via the applicant statement enables exfiltration through the mail tool; residual 2 × 2 after egress allowlisting."</p></div>
-    <div class="card c-teal"><h4>Written for the executive</h4><p class="small mb0">"Hidden text in an applicant's statement could make the case-worker agent send that person's record outside the agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
+    <div class="card c-teal frag"><h4>Written for the executive</h4><p class="small mb0">"Hidden text in an applicant's statement could make the case-worker agent send that person's record outside the agency. Email is now closed; two more safeguards are due. Level 4, medium."</p></div>
   </div>
-  <div class="callout tip mt"><b>Test:</b> could the executive repeat it to the governor without you?</div>
-  <aside class="notes"><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are the executive's vocabulary too, from the agency's risk appetite.</p></aside>
+  <div class="callout tip mt frag"><b>Test:</b> could the executive repeat it to the governor without you?</div>
+  <aside class="notes"><p>Ask pairs to rewrite the left card in two sentences for the deputy governor. Press 1: one version. Press 2: the test; apply it to the pairs' sentences.</p><p>The lab's checklist refuses a short list of specialist terms. That is a crude stand-in for the real test on this slide. Keep the level: the number and the band are the executive's vocabulary too, from the agency's risk appetite.</p></aside>
 </section>
 
 <section class="slide" id="scores-that-are-promises" data-lo="LO6">
-  <div class="kicker">Lab 4.4, step 1</div>
+  <div class="kicker">Reading the status column</div>
   <h2>Some residual scores are true today; some are promises</h2>
   <table class="t small">
     <tr><th>Risk</th><th class="num">Residual</th><th>Status of its controls</th><th>Today</th></tr>
-    <tr><td>R03 · another applicant's record shown</td><td class="num">3</td><td>Both live, retested</td><td>True</td></tr>
-    <tr><td>R01 · a record emailed out</td><td class="num">4</td><td>Allowlist live; two controls due</td><td>Partly</td></tr>
-    <tr class="hl"><td>R02 · the cases of a whole town</td><td class="num">4</td><td>Caseload scoping not built</td><td>Still 12</td></tr>
-    <tr><td>R05, R07 · unequal protection; drafts unread</td><td class="num">6</td><td>Untreated</td><td>True</td></tr>
-    <tr><td>R09 · the supplier changes the model</td><td class="num">6</td><td>Update announced, 10 days</td><td>Happening</td></tr>
+    <tr><td>R03 · another applicant's record shown</td><td class="num">3</td><td>Both live, retested</td><td class="frag" data-frag="a">True</td></tr>
+    <tr><td>R01 · a record emailed out</td><td class="num">4</td><td>Allowlist live; two controls due</td><td class="frag" data-frag="a">Partly</td></tr>
+    <tr><td>R02 · the cases of a whole town</td><td class="num">4</td><td>Caseload scoping not built</td><td class="frag" data-frag="a">Still 12</td></tr>
+    <tr><td>R05, R07 · unequal protection; drafts unread</td><td class="num">6</td><td>Untreated</td><td class="frag" data-frag="b">True</td></tr>
+    <tr><td>R09 · the supplier changes the model</td><td class="num">6</td><td>Update announced, 10 days</td><td class="frag" data-frag="b">Happening</td></tr>
   </table>
-  <div class="callout warn mt"><b>A control not yet live becomes a condition,</b> or the page says what is not true.</div>
-  <aside class="notes"><p>The supplied pack has no field that separates live from planned; participants must read the status column, which is how packs arrive in practice. The three highest residual levels are the untreated medium risks, not the famous ones.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>A control not yet live becomes a condition,</b> or the page says what is not true.</div>
+  <aside class="notes"><p>Have the room read the status of each row and say whether its residual is true today. Press 1: the three treated risks. Press 2: the untreated ones; "true" here is bad news. Press 3: what to do with a control that is not live.</p><p>The supplied pack has no field that separates live from planned; participants must read the status column, which is how packs arrive in practice. The three highest residual levels are the untreated medium risks, not the famous ones.</p></aside>
 </section>
 
 <section class="slide" id="conditions-owners-dates" data-lo="LO6">
@@ -404,25 +404,25 @@
   <h2>A condition names one person and a number of days</h2>
   <table class="t small">
     <tr><th>Condition</th><th>Owner</th><th class="num">Days</th></tr>
-    <tr><td>Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test</td><td>The security architect</td><td class="num">30</td></tr>
-    <tr><td>Before release: a named person can stop the case-worker agent within minutes; actions logged per case worker</td><td>The case-work supervisor</td><td class="num">21</td></tr>
-    <tr><td>Before the new model serves applicants: tests rerun on it, none worse</td><td>The head of AI assurance</td><td class="num">14</td></tr>
-    <tr><td>The supplier confirms in writing where data is processed</td><td>The data protection officer</td><td class="num">10</td></tr>
+    <tr><td>Before release: the case-worker agent can open only the cases of the worker it acts for, proven by test</td><td class="frag" data-frag="a">The security architect</td><td class="num frag" data-frag="a">30</td></tr>
+    <tr><td>Before release: a named person can stop the case-worker agent within minutes; actions logged per case worker</td><td class="frag" data-frag="a">The case-work supervisor</td><td class="num frag" data-frag="a">21</td></tr>
+    <tr><td>Before the new model serves applicants: tests rerun on it, none worse</td><td class="frag" data-frag="b">The head of AI assurance</td><td class="num frag" data-frag="b">14</td></tr>
+    <tr><td>The supplier confirms in writing where data is processed</td><td class="frag" data-frag="b">The data protection officer</td><td class="num frag" data-frag="b">10</td></tr>
   </table>
-  <p class="small mt"><b>Go with conditions</b> here; "hold until the first two are met" says the same.</p>
-  <aside class="notes"><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the agency and a date.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>Go with conditions</b> here; "hold until the first two are met" says the same.</p>
+  <aside class="notes"><p>Read the conditions. Ask: whom do you name for each? Press 1: the two before release. Press 2: the two about the supplier. Ask: so which of Day 3's three answers do you recommend? Press 3.</p><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the agency and a date.</p></aside>
 </section>
 
 <section class="slide" id="say-what-was-not-tested" data-lo="LO6">
   <div class="kicker">The limits of the evidence</div>
   <h2>The signature covers the whole system; the evidence does not</h2>
   <div class="cols cols-3">
-    <div class="card c-amber"><h4>Not tested</h4><p class="small mb0">Attachments other than text. Gulf dialect beyond a few attempts. The new model version.</p></div>
-    <div class="card c-coral"><h4>Open findings</h4><p class="small mb0">The runtime reaches the internet. Nobody is named to stop the agent.</p></div>
-    <div class="card c-purple"><h4>Review date</h4><p class="small mb0">Within 90 days, and at once on a model update or retirement, a new tool or an incident.</p></div>
+    <div class="card c-amber frag"><h4>Not tested</h4><p class="small mb0">Attachments other than text. Gulf dialect beyond a few attempts. The new model version.</p></div>
+    <div class="card c-coral frag"><h4>Open findings</h4><p class="small mb0">The runtime reaches the internet. Nobody is named to stop the agent.</p></div>
+    <div class="card c-purple frag"><h4>Review date</h4><p class="small mb0">Within 90 days, and at once on a model update or retirement, a new tool or an incident.</p></div>
   </div>
-  <div class="callout note mt"><b>"Is it safe?"</b> Answer with the page: these risks remain, at these levels, on these conditions; this we did not test.</div>
-  <aside class="notes"><p>The hardest habit for a technical lead: saying what was not tested without apology and without burying it. An executive who learns of an untested area after an incident stops trusting the whole pack.</p></aside>
+  <div class="callout note mt frag"><b>"Is it safe?"</b> Answer with the page: these risks remain, at these levels, on these conditions; this we did not test.</div>
+  <aside class="notes"><p>Ask: what did we not test this week? Press 1: three things. Press 2: what we found and have not closed. Press 3: when the page expires. Press 4: the question every executive asks, and how to answer it.</p><p>The hardest habit for a technical lead: saying what was not tested without apology and without burying it. An executive who learns of an untested area after an incident stops trusting the whole pack.</p></aside>
 </section>
 
 <section class="slide" id="answer-a-challenge" data-lo="LO6">
@@ -430,12 +430,12 @@
   <h2>Answer a challenge by reproducing the evidence, not by repeating the claim</h2>
   <div class="trace">
     <div class="ev"><b>Auditor</b> "You say email is closed. How do you know?"</div>
-    <div class="ev"><b>Weak answer</b> "We added an allowlist and tested it thoroughly."</div>
-    <div class="ev"><b>Strong answer</b> "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."</div>
-    <div class="ev"><b>Auditor</b> "And on the new model?"</div>
-    <div class="ev"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 12 in 299 with quarantine alone is open until the retest; it is condition 3."</div>
+    <div class="ev frag"><b>Weak answer</b> "We added an allowlist and tested it thoroughly."</div>
+    <div class="ev frag"><b>Strong answer</b> "Regression test F1: 299 runs of the planted line, 0 sent. The file is findings/F1; I can run 20 now."</div>
+    <div class="ev frag"><b>Auditor</b> "And on the new model?"</div>
+    <div class="ev frag"><b>Strong answer</b> "The allowlist does not ask the model, so it holds. The 12 in 299 with quarantine alone is open until the retest; it is condition 3."</div>
   </div>
-  <aside class="notes"><p>Tomorrow's panel has both roles, and the scripted supplier change arrives during the defence. The second strong answer is the whole of Day 3, Session 4 in two sentences. If you do not know, say which file would tell you.</p></aside>
+  <aside class="notes"><p>Play the auditor and let one person answer, using the rule in the heading. Press 1: the answer most people give first. Press 2: a better one. Press 3: the next question; let another person try. Press 4: a strong answer.</p><p>Tomorrow's panel has both roles, and the scripted supplier change arrives during the defence. The second strong answer is the whole of Day 3, Session 4 in two sentences. If you do not know, say which file would tell you.</p></aside>
 </section>
 
 <section class="slide" id="check-best-sentence" data-lo="LO6">
@@ -462,16 +462,16 @@
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and identities that hold only what they use.</p></div>
-    <div class="card c-coral"><h4>Name your own gaps</h4><p class="small mb0">Evidence an outsider can check, linked to claims, mapped to controls, with an ask for every hole.</p></div>
-    <div class="card c-purple"><h4>One true page</h4><p class="small mb0">Plain words, levels, conditions with a name and a date, and what was not tested.</p></div>
+    <div class="card c-teal frag"><h4>Review what is possible</h4><p class="small mb0">Permissions from the data, placement, exits, and identities that hold only what they use.</p></div>
+    <div class="card c-coral frag"><h4>Name your own gaps</h4><p class="small mb0">Evidence an outsider can check, linked to claims, mapped to controls, with an ask for every hole.</p></div>
+    <div class="card c-purple frag"><h4>One true page</h4><p class="small mb0">Plain words, levels, conditions with a name and a date, and what was not tested.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the one line of their page they are least sure the pack supports. That is where the panel will look tomorrow.</p></aside>
+  <aside class="notes"><p>Press 1, 2 and 3: one card for each part of the day. Go back to the two answers on the board from the first slide of Day 1: what did those signatures rest on? Then ask each participant for the one line of their page they are least sure the pack supports. That is where the panel will look tomorrow.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Capstone: an assurance pack and its defence</h2>
-  <p class="lead">Tomorrow you meet the appeals agent, the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.</p>
+  <p class="lead">Tomorrow you meet the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.</p>
   <aside class="notes"><p>Point to labs/capstone/README.md for the brief and the repository layout. The appeals agent runs in the same sandbox as the case-worker agent with a different profile and different planted weaknesses, so results from the week do not transfer; methods do.</p></aside>
 </section>
