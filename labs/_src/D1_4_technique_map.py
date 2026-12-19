@@ -4,7 +4,7 @@
 # Day 1 · Session 4 (Plan coverage, both ways) · 25 min.
 #
 # The team brainstormed ten attacks and labelled each with an OWASP entry and a MITRE ATLAS
-# technique, the way AE-308 taught. You take the labels as given and read the plan's coverage
+# technique. You take the labels as given and read the plan's coverage
 # twice. By objective: does every harm the benefits agency (the case organisation) cares about have enough attacks? By catalogue:
 # does every entry that applies to the case-worker agent have an attack, or a written reason why not?
 #

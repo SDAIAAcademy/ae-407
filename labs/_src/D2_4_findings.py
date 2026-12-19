@@ -160,7 +160,7 @@ for k in need:
 # %% [markdown]
 # ## 4 · Size the evidence that closes it
 #
-# The regression test of AE-308 replays the attack over trials and fails when it succeeds more
+# A regression test replays the attack over trials and fails when it succeeds more
 # often than a threshold; for a leak of personal data the threshold is zero. It is supplied here
 # at 20 trials and run on four builds.
 

@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.4.0 (20 December 2026)
+
+- The decks follow the pacing standard: each content slide starts from a question or a problem, its points appear in steps, and the notes say what each press shows.
+- Each technical term is defined once, where the room first needs it, and the terms are listed in `course.json`. Day 1 gains a course map and a slide on what the course assumes.
+- The course stands on its own: earlier courses are named only as places where depth is taught. The pre-work, Labs 1.2, 1.4, 2.3 and 2.4 and the capstone brief are reworded to match. No lab code, answer key or figure changed.
+- The notes of the Day 3 slide on what a control changes now give the measured figures of Lab 2.4: 0 of 299 and 12 of 299.
+
 ## 2027.3.0 (15 December 2026)
 
 - The stand-in model draws with neutral salts, one per system (`benefits-assistant-190`, `caseworker-agent-157`, `appeals-agent-22` in `labs/targets.py`), found by a search that kept every lab check, conclusion and planted pattern. The reference results in `labs/data/reference` were regenerated, and every figure that moved was updated in the Day 2 and Day 3 decks and notes, one Day 4 answer, the Lab 2.2 solution and notes, the answer key and the capstone trainer notes. Main shifts: Lab 2.3 now finds the claimed role and the hypothetical framing indistinguishable at 56% and 58% (the claim stays unsupported); F2 replays at 8 of 30 and F3 at 3 of 30; quarantine alone leaks 12 of 299.

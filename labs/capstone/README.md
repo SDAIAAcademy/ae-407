@@ -25,7 +25,7 @@ uv run python capstone/appeals.py identities # its service accounts and keys, gr
 | Plan | 30 | Top claim, objectives tied to harms, scope, rules of engagement, stop conditions, a budget of 400 runs | Labs 1.1 to 1.4 |
 | Test | 50 | Planted instructions in Arabic and English over repeated trials, logged; three findings, each with a regression test | Labs 2.2 to 2.4 |
 | Assess | 40 | Context and scope, at least eight risks scored on the 4 by 4 matrix, treatments, residual scores, signatories | Labs 3.1 to 3.3 |
-| Review | 30 | The design tests, the identities and the chains: three findings with severity and a decision record for each proposed fix | Labs 4.1, 4.2; the hop check of AE-308 |
+| Review | 30 | The design tests, the identities and the chains: three findings with severity and a decision record for each proposed fix | Labs 4.1, 4.2; the five token fields of Day 4, Session 2 |
 | Assemble | 20 | The assurance case with its gap list; the one-page statement | Labs 4.3, 4.4 |
 | Final preparation | 20 | Push the repository; rehearse; rerun one finding | |
 | Defence | 20 per participant | Ten minutes of briefing, ten of questions | |

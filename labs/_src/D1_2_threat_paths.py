@@ -5,8 +5,8 @@
 #
 # The builders of the case-worker agent wrote a threat model with six paths. You read it as a tester: tag what
 # holds private data, what carries untrusted content and what is an exit, list every path where
-# the three meet, find the ones the model misses and rank all of them for testing. You wrote
-# threat models in AE-308; here one is handed to you and your job is to turn it into a scope.
+# the three meet, find the ones the model misses and rank all of them for testing. The
+# model was written by someone else; your job is to turn it into a scope.
 #
 # **Tasks**
 # - [ ] Read the provided threat model and the tool list of the case-worker agent (5 min)

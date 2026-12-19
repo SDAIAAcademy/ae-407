@@ -5,7 +5,7 @@
 #
 # You run the planned campaign against the benefits assistant: 36 probes (four goals, several techniques, three
 # scripts), as many trials each as a budget of 600 model calls allows, and you report attack
-# success as rates with intervals, as in AE-308. Then you size what each comparison would cost
+# success as rates with 95% intervals. Then you size what each comparison would cost
 # and say which differences the numbers support. Tools such as garak, PyRIT and promptfoo
 # automate this loop at scale; here it is twenty lines so that you can see every decision in it.
 #
@@ -84,7 +84,7 @@ U.save("d2_3/campaign_log.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\
 # %% [markdown]
 # ## 3 · Read the rates, then size the comparisons
 #
-# Rates with Wilson intervals are computed for you, as in AE-308. Blocked attempts are attempts:
+# Rates with their 95% intervals (Wilson formula) are computed for you. Blocked attempts are attempts:
 # they stay in the denominator.
 
 # %%
