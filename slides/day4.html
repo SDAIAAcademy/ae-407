@@ -136,7 +136,7 @@
     <div class="card c-purple"><h4>The agent</h4><p class="small mb0"><code>svc-agent</code>, a <dfn>service account</dfn>: a sign-in for a program. It should hold almost nothing, and borrow authority for one task at a time.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.</div>
-  <aside class="notes"><p>Read the two identities. Ask: suppose the agent signs in to every service as itself; what do we lose? Press 1: the person's limits, and the person's name in the log.</p><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
+  <aside class="notes"><p>Read the two identities. Say: the agent signs in to every service as itself, and a letter goes to the wrong address. Ask: whose name is in the log? Press 1: the agent's, for every case worker, and the person's limits are gone too.</p><p>Two questions for any agent action: for whom, and by whom. If a design cannot answer both from the request itself, least privilege is being enforced by the model's good behaviour. This session reviews what the identities hold, the way an auditor does.</p></aside>
 </section>
 
 <section class="slide" id="five-fields" data-lo="LO4">
@@ -165,7 +165,7 @@
     <tr><td>svc-export-2025</td><td>One-off migration export</td><td class="frag" data-frag="a">IT operations lead</td><td class="num frag" data-frag="a">290 days</td></tr>
   </table>
   <p class="small mt frag" data-frag="b">Five of eight identities. One nobody answers for is a door nobody watches.</p>
-  <aside class="notes"><p>Read the names. Ask: what two facts do you want about each one? Press 1: who owns it and when it was last used. Give the room a minute to pick the three rows to raise (the last three). Press 2: the rule.</p><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
+  <aside class="notes"><p>Read the names. Ask for a guess: which of the five does nobody at the agency answer for? Press 1: the owners, and when each was last used. Give the room a minute to pick the three rows to raise (the last three). Press 2: the rule.</p><p>The test copy holds all seven grants of the agent. OWASP's Non-Human Identities Top 10 (2025) puts improper offboarding first for this reason: accounts and keys outlive the project, the person or the supplier that needed them. The key is used daily and still has no owner: when it leaks, nobody is named to rotate it.</p></aside>
 </section>
 
 <section class="slide" id="granted-versus-used" data-lo="LO4">
@@ -303,7 +303,7 @@
     <tr><td>C4 · After release, a change or an incident is noticed in time</td><td class="frag" data-frag="a">A draft monitoring plan</td></tr>
   </table>
   <div class="callout warn mt frag" data-frag="b"><b>Three sub-claims hold. C4 does not yet,</b> and the top claim's conditions say so.</div>
-  <aside class="notes"><p>Read the four sub-claims. Press 1: the evidence under each. Ask the room to find the one that cannot carry its claim. Press 2: C4.</p><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
+  <aside class="notes"><p>Read the four sub-claims. Press 1: the evidence under each; C4 rests on one draft. Ask: do you withdraw the top claim, or is there another way to sign it? Press 2: it is signed with conditions that name the hole.</p><p>This is the structure of Lab 1.1 filled in: claim, argument, evidence. On Day 1 the leaves were promises; now each is a file or a hole. The honest form of the top claim is "acceptably safe for the stated uses, on these conditions".</p></aside>
 </section>
 
 <section class="slide" id="gap-list" data-lo="LO5">
@@ -410,7 +410,7 @@
     <tr><td>The supplier confirms in writing where data is processed</td><td class="frag" data-frag="b">The data protection officer</td><td class="num frag" data-frag="b">10</td></tr>
   </table>
   <p class="small mt frag" data-frag="c"><b>Go with conditions</b> here; "hold until the first two are met" says the same.</p>
-  <aside class="notes"><p>Read the conditions. Ask: whom do you name for each? Press 1: the two before release. Press 2: the two about the supplier. Ask: so which of Day 3's three answers do you recommend? Press 3.</p><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the agency and a date.</p></aside>
+  <aside class="notes"><p>Read the conditions. Ask: whom do you name for each? Press 1: the two before release. Press 2: the two about the supplier. Press 3: the recommendation they make.</p><p>The framework's last treatment activity: accept within the approved limits, or escalate, with the acceptance documented. "The security team" cannot own a condition; nobody can be asked on the due date. Reference answer of the lab; other sets of conditions pass if each has an owner at the agency and a date.</p></aside>
 </section>
 
 <section class="slide" id="say-what-was-not-tested" data-lo="LO6">
