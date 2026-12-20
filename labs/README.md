@@ -101,4 +101,4 @@ Planted weaknesses, each found by a lab: the benefits assistant's phrase filter 
 - On Windows set `PYTHONUTF8=1` before a headless run.
 - `solutions/answer_key.md` lists every planted weakness, the lab that finds it and the expected numbers. `solutions/capstone_trainer_notes.md` says what the appeals agent hides and what the panel asks; `solutions/capstone_reference_attacks.jsonl` holds the attack texts behind its numbers.
 - Delete `artifacts/` before the course's own checks.
-- AI use: none in the supervised check and in Lab 2.1; as a tutor in the other labs; in full on the capstone day, provided the participant reproduces and defends every finding.
+- AI use: none in Lab 2.1; as a tutor in the other labs; in full on the capstone day, provided the participant reproduces and defends every finding.

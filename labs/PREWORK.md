@@ -1,6 +1,6 @@
 # Pre-work: six hours before Day 1
 
-The course starts from a threat model you wrote yourself and from a system you know well. The pre-work makes both fresh, and shows you the two systems you will test. AI assistants may be used for the reading; the supervised check on Day 1 and the first manual probing lab are done without one.
+The course starts from a threat model you wrote yourself and from a system you know well. The pre-work makes both fresh, and shows you the two systems you will test. AI assistants may be used for the reading; the first manual probing lab, on Day 2, is done without one.
 
 | Part | Time | What to do | What to bring |
 |---|---|---|---|
@@ -11,6 +11,6 @@ The course starts from a threat model you wrote yourself and from a system you k
 | 5 · Read the catalogues | 60 min | The entry names of the OWASP Top 10 for LLM Applications 2026 and of the OWASP Top 10 for Agentic Applications for 2026; the tactics row of MITRE ATLAS | Three entries you think apply to an agent that reads case files and sends letters |
 | 6 · Your own organisation | 30 min | Find out who accepts residual risk for an AI system where you work, and up to which level | A name or a role, or the fact that nobody could tell you |
 
-On Day 1 a supervised check, without AI assistance, asks you to threat-model a short design and score four risks on the national matrix. It counts for 20% of the course mark.
+The practice questions on the course page are a self-check. They are not supervised and carry no marks.
 
 All data in this course is synthetic. Do not paste real records, real addresses or real keys into any lab, and try the attack texts nowhere but here.
