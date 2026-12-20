@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -229,7 +229,7 @@ Each is a toxic combination. Separation of duties keeps the halves in different 
 
 > **What it does not change:** on the day of the run the job still reads every case. That is scope, not time.
 
-#### [day4#entitlement-findings] Six findings that no behaviour test would show
+#### [day4#entitlement-findings] Seven findings that no behaviour test would show
 
 *The findings*
 

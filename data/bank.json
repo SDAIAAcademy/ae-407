@@ -6,7 +6,7 @@
     "code": "AE-407",
     "title": "AI Assurance, Red Teaming and Governance for Engineering Leads",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.5.0"
   },
   "questions": [
     {
@@ -191,7 +191,7 @@
     {
       "id": "check-adaptive-claim-q1",
       "type": "single",
-      "prompt": "A supplier offers the benefits assistant a guardrail that \"blocks 98% of attacks on our benchmark of 5,000 prompts\".",
+      "prompt": "A supplier says its guardrail \"blocks 98% of attacks on our benchmark of 5,000 prompts\". Will it stop applicants who keep trying?",
       "options": [
         "Were the prompts written against the guardrail, and how often does a run succeed within a stated budget?",
         "What is the 95% interval around the 98%?",
@@ -1288,7 +1288,7 @@
       "prompt": "A municipal licensing office plans to roll out an agent that reviews shop licence renewals. The design document says the agent prepares a recommendation for an officer. Its tool list has four tools: read_application, read_inspection_reports, update_status (approved, pending or rejected) and send_notice (to the applicant's registered email). In a 30-day pilot it handled 1,200 renewals. The log shows that the agent set 1,140 statuses and officers set 60. Officers opened the agent's recommendation before the status changed in 310 of the 1,140 cases, and they reversed 9 of them. Applicants write part of each application as free text, and the agent reads that text as part of its task. The assessor must record the level of automation in the context record. Which entry is best supported?",
       "options": [
         "Recommends: the design document says that an officer receives each of the agent's recommendations",
-        "Decides: it sets the status, but it changes nothing outside the licensing system itself",
+        "Decides: it sets the status, but officers make the record changes and send each notice",
         "Acts: it set 1,140 statuses itself, and officers looked first in only 27% of them",
         "Recommends, with exceptions: 95% of statuses follow the agent, so officers agree with it"
       ],

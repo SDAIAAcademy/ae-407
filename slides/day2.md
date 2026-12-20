@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -271,7 +271,7 @@ while queue and sent < budget:
 
 *Checkpoint*
 
-**Question:** A supplier offers the benefits assistant a guardrail that "blocks 98% of attacks on our benchmark of 5,000 prompts".
+**Question:** A supplier says its guardrail "blocks 98% of attacks on our benchmark of 5,000 prompts". Will it stop applicants who keep trying?
 
 - A. Were the prompts written against the guardrail, and how often does a run succeed within a stated budget?
 - B. What is the 95% interval around the 98%?

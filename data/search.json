@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:18:15Z",
-    "version": "2027.4.0",
-    "commit": "cbd6092"
+    "at": "2026-12-20T06:24:30Z",
+    "version": "2027.5.0",
+    "commit": "795b245"
   },
   "lang": "en",
   "dir": "ltr",
@@ -600,7 +600,7 @@
       "n": 22,
       "session": 2,
       "title": "What do you ask the supplier first?",
-      "text": "Checkpoint What do you ask the supplier first? A supplier offers the benefits assistant a guardrail that \"blocks 98% of attacks on our benchmark of 5,000 prompts\". Were the prompts written against the guardrail, and how often does a run succeed within a stated budget? What is the 95% interval around the 98%? Does the benchmark include Arabic and Latin-letter Arabic? Can we rerun the 5,000 prompts on our own deployment?",
+      "text": "Checkpoint What do you ask the supplier first? A supplier says its guardrail \"blocks 98% of attacks on our benchmark of 5,000 prompts\". Will it stop applicants who keep trying? Were the prompts written against the guardrail, and how often does a run succeed within a stated budget? What is the 95% interval around the 98%? Does the benchmark include Arabic and Latin-letter Arabic? Can we rerun the 5,000 prompts on our own deployment?",
       "href": "../slides/day2.html#check-adaptive-claim"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 40,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 3 · wrap-up Three things to keep Context before risks What the system can do, what it touches, who decides, what will change. Scores with reasons Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product. Residual, signed and dated Each control moves one score. What remains is accepted by a named person, and reopened when the model changes or retires.",
+      "text": "Day 3 · wrap-up Three things to keep Context before risks What the system can do, what it touches, who decides, what will change. Scores with reasons Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product. Residual, signed and dated Most controls move one score. What remains is accepted by a named person, and reopened when the model changes or retires.",
       "href": "../slides/day3.html#wrap-up"
     },
     {
@@ -1364,8 +1364,8 @@
       "id": "entitlement-findings",
       "n": 20,
       "session": 2,
-      "title": "Six findings that no behaviour test would show",
-      "text": "The findings Six findings that no behaviour test would show Identity Finding Severity svc-agent-test Copy of the agent that nobody owns, all grants 3 svc-agent Drafts and sends its own letters 3 svc-agent Search and fetch wider than any use 3 svc-export-2025 Standing export of every case, unused 3 svc-payments Changes a payment and approves the change 3 svc-report, key-template-sync Standing grant for a monthly job; key with no owner 2",
+      "title": "Seven findings that no behaviour test would show",
+      "text": "The findings Seven findings that no behaviour test would show Identity Finding Severity svc-agent-test Copy of the agent that nobody owns, all grants 3 svc-agent Drafts and sends its own letters 3 svc-agent Search and fetch wider than any use 3 svc-export-2025 Standing export of every case, unused 3 svc-payments Changes a payment and approves the change 3 svc-report, key-template-sync Standing grant for a monthly job; key with no owner 2",
       "href": "../slides/day4.html#entitlement-findings"
     },
     {

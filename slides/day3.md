@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -482,7 +482,7 @@ Assess a supplier's model update notice and decide what must be retested before 
 
 - **Context before risks.** What the system can do, what it touches, who decides, what will change.
 - **Scores with reasons.** Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product.
-- **Residual, signed and dated.** Each control moves one score. What remains is accepted by a named person, and reopened when the model changes or retires.
+- **Residual, signed and dated.** Most controls move one score. What remains is accepted by a named person, and reopened when the model changes or retires.
 
 #### [day3#next] Day 4: Review and assemble the evidence
 

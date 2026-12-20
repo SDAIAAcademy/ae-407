@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:18:15Z",
-    "version": "2027.4.0",
-    "commit": "cbd6092"
+    "at": "2026-12-20T06:24:30Z",
+    "version": "2027.5.0",
+    "commit": "795b245"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 186,
-    "words": 13754,
+    "words": 13757,
     "notes": 166,
     "notes_ratio": 0.89,
     "activities": 19,
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Run the red team",
       "slides": 46,
-      "words": 3316,
+      "words": 3319,
       "notes": 41,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Adaptive attacks against a known defence",
           "slides": 11,
-          "words": 833,
+          "words": 836,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
