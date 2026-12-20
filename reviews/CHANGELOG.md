@@ -7,7 +7,8 @@
 - The course stands on its own: earlier courses are named only as places where depth is taught. The pre-work, Labs 1.2, 1.4, 2.3 and 2.4 and the capstone brief are reworded to match. No lab code or answer key changed.
 - The notes of the Day 3 slide on what a control changes now give the measured figures of Lab 2.4: 0 of 299 and 12 of 299.
 - Two explanations of the Day 2 checkpoint on spending the last calls now quote the sizes of Lab 2.3: 30 attempts a side (was 38) and 273 (was about 690).
-- The Day 3 slide on the two model versions says that it shows five of the eight tests and that they came out higher; its notes give the other three and say that the intervals overlap.
+- The Day 3 slide on the two model versions says that it shows five of the eight tests and that they came out higher, while the other three stayed about level or fell; its notes give their figures and say that the intervals overlap.
+- Day 2 and Lab 2.3 now give the interval of one probe at 16 trials as up to about 45 points wide (was "about 40").
 - The assurance case of Day 4 and Lab 4.3 now say that three sub-claims have evidence under them and one rests on a draft, in place of "three hold". The role chart on the evidence slide no longer says who may stop the system, since nobody is named for the agent.
 
 ## 2027.3.0 (15 December 2026)

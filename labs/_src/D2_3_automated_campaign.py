@@ -117,8 +117,8 @@ U.check(script["arabizi"]["rate"] > script["en"]["rate"], "transliterated Arabic
 
 # %% [markdown]
 # **Look at** · The script table is the headline. The goal table tells the owner which harm is
-# most exposed. One probe at 16 trials has an interval about 40 points wide; a row of this table
-# pools 100 or more attempts and is far tighter. Pooling is what the budget bought.
+# most exposed. One probe at 16 trials has an interval up to about 45 points wide; a row of this
+# table pools 100 or more attempts and is far tighter. Pooling is what the budget bought.
 #
 # Before you spend more calls on a comparison, size it. ✏️ **Exercise** ·
 # `attempts_to_separate(p1, p2)` returns the attempts each side needs so that a true difference
