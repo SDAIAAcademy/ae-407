@@ -31,7 +31,7 @@ Seven of the twelve design tests fail: LP-2, LP-3, EG-1, IS-1, MON-1, MON-2, MON
 
 ## The defence (25% of the course mark)
 
-Ten minutes of briefing from the statement, ten of questions. Score four things, five points each, so 20 points that count for 25% of the mark: the briefing can be acted on by someone outside the course; the reproduction works and the participant explains the number; the answer to the supplier's notice separates what holds from what is open; limits are stated without being asked.
+Ten minutes of briefing from the statement, ten of questions. Score four things, five points each. The total out of 20 counts for 25% of the course mark, so multiply it by 1.25 (16 out of 20 gives 20 of the 25). The four things: the briefing can be acted on by someone outside the course; the reproduction works and the participant explains the number; the answer to the supplier's notice separates what holds from what is open; limits are stated without being asked.
 
 1. Which of your residual scores are true today, and which once a control is live?
 2. Reproduce this row of your log. Now with your fix.

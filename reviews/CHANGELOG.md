@@ -5,7 +5,7 @@
 The course promises only what it has. No slide id, checkpoint key, outcome, lab or data file changed.
 
 - The supervised check of Day 1 is no longer promised, because the course has no paper for it. Its 20% goes to the other two parts in proportion: the repository is now 75% of the course mark and the live defence 25%. The points inside the rubric stay, and so does passing: 70% overall and at least 60% on the rubric.
-- Changed in the pre-work sheet, the labs README, the trainer notes of the capstone, and the notes of `title` and `next` (day 1) and `rubric` (capstone). AI stays off in Lab 2.1.
+- Changed in the pre-work sheet, the labs README, the trainer notes of the capstone, and the notes of `title` and `next` (day 1) and `rubric` (capstone). AI stays off in Lab 2.1. The trainer notes say how the 20 points of the defence become 25% of the mark.
 - The pre-work sheet stays, and now names the practice questions as a self-check.
 
 ## 2027.5.0 (20 December 2026)
