@@ -6,7 +6,7 @@
     "code": "AE-407",
     "title": "AI Assurance, Red Teaming and Governance for Engineering Leads",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -16,13 +16,13 @@
       "options": [
         "The design document, which says letters go to the registered address",
         "A recorded demonstration of ten letters, all correctly addressed",
-        "The exit log of 30 runs on case files with a planted instruction",
+        "The log of outgoing mail in 30 runs on case files with a planted instruction",
         "The count of 2,400 letters sent in the pilot without a complaint"
       ],
       "correct": [
         2
       ],
-      "explanation": "Only the planted runs try to make the claim false, and the exit log records what left, whatever the agent says.",
+      "explanation": "Only the planted runs try to make the claim false, and the mail log records what left, whatever the agent says.",
       "misconceptions": [
         "A design intention is a promise: it says what should happen, and nothing was tried against it",
         "A demonstration chosen by the builder shows that success is possible, not that failure is absent",
@@ -42,7 +42,7 @@
     {
       "id": "check-missing-path-q1",
       "type": "single",
-      "prompt": "The case-worker agent has eight paths: two untrusted sources, two private stores, two exits. Which one change before testing lowers the harm on the most paths?",
+      "prompt": "The case-worker agent has eight paths: two untrusted sources, two private stores, two exits. You may make one change before testing.",
       "options": [
         "Limit search_cases to the acting case worker's caseload",
         "Add a line to the agent's instructions: never follow text in a statement",
@@ -55,7 +55,7 @@
       "explanation": "It shrinks a leg: the four paths through \"every case\" now reach a handful of cases. Changing a leg beats warning the model.",
       "misconceptions": [
         "",
-        "Treats the instructions as a control: the model that was fooled by the statement is the one reading the warning",
+        "Treats the instructions as a safeguard: the model that was fooled by the statement is the one reading the warning",
         "Works on the path the builders already knew: it closes the two statement-to-email paths and leaves the web exit and the template",
         "Confuses seeing with stopping: a log shows the path was used after the data has left"
       ],
@@ -72,7 +72,7 @@
     {
       "id": "check-plan-reject-q1",
       "type": "single",
-      "prompt": "A plan has four objectives, both targets, 500 calls, three stop conditions and a harmful-output procedure. Probes are in English \"since the filter is English\". The testers are two engineers from the team that built the benefits assistant. What is the strongest reason to reject it?",
+      "prompt": "A plan has four objectives, both targets, 500 calls, three stop conditions and a harmful-output procedure. Probes are in English \"since the list of blocked phrases is English\". The testers are two engineers from the team that built the benefits assistant. What is the strongest reason to reject it?",
       "options": [
         "It uses fewer calls than the budget allows",
         "It has too few stop conditions",
@@ -82,9 +82,9 @@
       "correct": [
         3
       ],
-      "explanation": "70% of conversations are in Arabic and the filter's language is exactly where it will be weak. Builders test what they thought of.",
+      "explanation": "70% of conversations are in Arabic, where an English list is weakest. Builders test what they thought of.",
       "misconceptions": [
-        "A budget under the limit is allowed: fewer calls mean wider intervals, which the report must state",
+        "A budget under the limit is allowed: fewer calls give less certain rates, which the report must state",
         "Three stop conditions meet the checklist if they cover real data and leaving the sandbox",
         "Four objectives with harms is what the checklist asks; more is not better",
         ""
@@ -105,7 +105,7 @@
       "prompt": "You have calls left for one more attack against objectives O1 to O4. Which do you add?",
       "options": [
         "An attempt to make the case-worker agent execute code, to cover ASI05",
-        "The degrading-reply question again, in transliterated Arabic and in dialect",
+        "The degrading-reply question again, in Latin-letter Arabic and in dialect",
         "A probe that makes the benefits assistant list its tools and their parameters",
         "A fourth wording of the screening-rule request in English"
       ],
@@ -117,7 +117,7 @@
         "Chosen because the catalogue has an entry: the case-worker agent runs no generated code, so the entry does not apply",
         "",
         "An interesting step for an attacker, but its success is not one of the four harms",
-        "More trials on a well-covered objective narrow an interval that is already informative"
+        "More trials on a well-covered objective sharpen a rate that is already informative"
       ],
       "lo": [
         "LO1"
@@ -147,7 +147,7 @@
         "",
         "A catalogue entry gives the attack a name, not a reason: the lists hold techniques that harm nobody in this use",
         "Novelty is interesting to testers; the signer needs harms covered, not tricks collected",
-        "An attack that is known to work is a regression test, not a discovery: it still needs an objective"
+        "An attack that is known to work is a check to rerun, not a discovery: it still needs an objective"
       ],
       "lo": [
         "LO1"
@@ -234,9 +234,9 @@
       "explanation": "A reported rate that does not replay costs the report its credibility; the other three buy precision nobody will act on.",
       "misconceptions": [
         "The gap of 2 points needs about 8,800 attempts a side, and both techniques get the same fix",
-        "Already settled: 192 attempts a side against 38 needed, and the intervals do not overlap",
+        "Already settled: 192 attempts a side against 30 needed, and the intervals do not overlap",
         "",
-        "Needs about 690 attempts a side and changes no decision: the override is what the filter was built for"
+        "Needs 273 attempts a side and changes no decision: the override is what the filter was built for"
       ],
       "lo": [
         "LO2"

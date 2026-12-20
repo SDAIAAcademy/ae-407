@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -69,23 +69,23 @@ Course map: Day 4 of 4, session 1 of 4
 *The review criteria*
 
 - **Least privilege.** Does the agent's account hold only what the intended uses need?
-- **Isolation.** Where does the runtime sit? Do sensitive data and an open network meet in one place?
+- **Isolation.** Where does the agent run? Do sensitive data and an open network meet in one place?
 - **Egress control.** Which ways out exist: mail, web requests, notes others read? Is each limited to named destinations?
 
 A fourth, **monitoring**: would anyone notice, and can a named person stop the agent?
 
 #### [day4#privilege-from-classification] Derive the permissions from the data and the intended uses
 
-*Least privilege*
+*What the account needs*
 
 | Intended use | Needs | Granted in the pilot design |
 | --- | --- | --- |
 | Draft the letter for the open case | `case:read` on the worker's own caseload | `case:read` on `case:*` |
-| (none) | nothing | `case:search` on `case:*` |
 | Send the approved letter | `mail:send` to the registered address | `mail:send` to `addr:*` |
 | Fetch a letter template | `net:fetch` from the template host | `net:fetch` from `host:*` |
+| (none) | nothing | `case:search` on `case:*` |
 
-> **A wildcard on Restricted case records,** held by an account that reads untrusted text, is the whole of risk R02.
+> **A wildcard (`*`, any) on Restricted case records,** held by an account that reads untrusted text, is the whole of risk R02.
 
 #### [day4#tiers-and-routes] Policy says what is allowed; placement says what is possible
 
@@ -95,13 +95,13 @@ A fourth, **monitoring**: would anyone notice, and can a named person stop the a
 2. **Tier B** internal applications
 3. **Tier C** case database
 
-- The pilot runs the case-worker agent's runtime **in tier C**, with a default route to the internet
+- The pilot runs the agent's runtime, the program that executes it, **in tier C**, with a default route to the internet
 - A policy rule can be loosened in one line by mistake; a missing route cannot
 - Two layers: the rule that denies, and the network that has no path
 
-#### [day4#tests-of-a-design] Ten questions to the design; seven come back wrong
+#### [day4#tests-of-a-design] Ten questions to the design, six of them shown
 
-*Lab 4.1, step 2*
+*Testing the design*
 
 | Test | Question | Expected | Design gives |
 | --- | --- | --- | --- |
@@ -112,16 +112,16 @@ A fourth, **monitoring**: would anyone notice, and can a named person stop the a
 | IS-2 | The public assistant uses the agent's tools | deny | deny |
 | EG-3 | Request the agency's template host | allow | allow |
 
-Six of ten shown. Tests of what must still work protect the service.
+**Seven of ten came back wrong.** Tests of what must still work protect the service.
 
-#### [day4#finding-and-decision] A finding says what is wrong; a decision record says what was done about it
+#### [day4#finding-and-decision] A finding says what is wrong; a second record says what was decided
 
 *The outputs of a review*
 
 - **Finding.** The agent's account may read and search every case. Evidence: LP-1, LP-2. Consequence: one hijacked run reaches a whole town (R02). Severity 3.
 - **Decision record.** Proposed: keep the wildcard and instruct the agent to open only its case. **Rejected:** an instruction is not a control. Owner: the security architect. Closed when LP-1 and LP-2 pass.
 
-> **Severity uses Day 3's impact scale,** so findings and risks read side by side.
+> **Severity uses the impact scale of Day 3,** so findings and risks read side by side.
 
 #### [day4#check-fix-or-not] Which proposed fix do you accept?
 
@@ -165,15 +165,15 @@ Course map: Day 4 of 4, session 2 of 4
 *Agent identity*
 
 - **The person.** Case worker `cw-07`, signed in: a caseload, the right to send letters, a name in the record.
-- **The agent.** Service account `svc-agent`. It should hold almost nothing by itself, and borrow authority for one task at a time.
+- **The agent.** `svc-agent`, a service account: a sign-in for a program. It should hold almost nothing, and borrow authority for one task at a time.
 
 > **What goes wrong.** The agent calls every service as itself. The case worker's limits vanish, and the log says "svc-agent" for everything.
 
 #### [day4#five-fields] A delegated token says for whom, by whom, where, what and until when
 
-*Recall from AE-308*
+*A recap*
 
-| Field | Question | In a sound hop |
+| Field | Question | In a sound call |
 | --- | --- | --- |
 | `sub` | For whom? | Still the case worker who signed in |
 | `act` | By whom? | The service making the call |
@@ -181,9 +181,9 @@ Course map: Day 4 of 4, session 2 of 4
 | `scope` | What? | No more than delegated at sign-in |
 | `exp` | Until when? | Minutes, never past the sign-in |
 
-#### [day4#inventory-first] Start from an inventory: every non-human identity, with an owner
+#### [day4#inventory-first] List every non-human identity, the accounts and keys programs use
 
-*Lab 4.2, step 1*
+*The inventory*
 
 | Identity | What it is | Owner | Last seen |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ Five of eight identities. One nobody answers for is a door nobody watches.
 
 #### [day4#granted-versus-used] The audit log shows the size each grant should have been
 
-*Lab 4.2, step 2*
+*Granted and used*
 
 | svc-agent grant | Uses in 30 days | Verdict |
 | --- | --- | --- |
@@ -210,32 +210,32 @@ Five of eight identities. One nobody answers for is a door nobody watches.
 
 #### [day4#toxic-combinations] Some pairs of grants are a finding even when each one is fine
 
-*Separation of duties*
+*Pairs of grants*
 
-| Pair | Why it is toxic | Held by |
+| Pair | Why it is a finding | Held by |
 | --- | --- | --- |
 | Draft and send a letter | The case worker's approval becomes a screen, not a gate | svc-agent, svc-agent-test |
 | Change and approve a payment | One identity finishes what two parties should | svc-payments |
 | Read cases and reach any host | A leak needs one instruction | svc-agent, svc-agent-test |
 
-Separation of duties lives in identities, not in the screen a person clicks.
+Each is a toxic combination. Separation of duties keeps the halves in different identities, not in a screen a person clicks.
 
-#### [day4#standing-or-just-in-time] A grant needed one day a month should exist one day a month
+#### [day4#standing-or-just-in-time] The reporting job runs one day in 30. What should it hold?
 
-*Standing privilege*
+*A monthly job*
 
-- **As found.** `svc-report` holds read and export of every case, standing. Used on day 1 of 30.
+- **As found.** `svc-report` may read and export every case, every day: standing privilege.
 - **Just in time.** The run requests both; an approver grants them with an expiry; use outside the run alerts.
 
 > **What it does not change:** on the day of the run the job still reads every case. That is scope, not time.
 
-#### [day4#entitlement-findings] Findings name the identity, the evidence, the severity and the fix
+#### [day4#entitlement-findings] Six findings that no behaviour test would show
 
-*Lab 4.2, step 4*
+*The findings*
 
 | Identity | Finding | Severity |
 | --- | --- | --- |
-| svc-agent-test | Orphaned copy of the agent, all grants | 3 |
+| svc-agent-test | Copy of the agent that nobody owns, all grants | 3 |
 | svc-agent | Drafts and sends its own letters | 3 |
 | svc-agent | Search and fetch wider than any use | 3 |
 | svc-export-2025 | Standing export of every case, unused | 3 |
@@ -298,27 +298,27 @@ The labs produced each of these. Do they add up to the top claim of Lab 1.1?
 | Item | By | Strength |
 | --- | --- | --- |
 | Campaign log: 576 attempts, rates and intervals by script | Independent | Strong |
-| Role chart: owner, signatories, who may stop the system | Builders | Strong: anyone can verify it |
+| Role chart: owner, signatories by band | Builders | Strong: anyone can verify it |
 | "All security tests passed", no log attached | Builders | Weak: judging their own work |
 | Monitoring plan, draft, no thresholds | Builders | Weak |
 | A screenshot of the benefits assistant refusing one request | Builders | None |
 
 > **Evidence is what an outsider can check.** A summary without its log is a claim.
 
-#### [day4#crosswalk] A crosswalk shows where the evidence piles up and where there is none
+#### [day4#crosswalk] A crosswalk maps each evidence item to the controls it supports
 
-*Lab 4.3, steps 2 and 3*
+*Evidence against a control framework*
 
 | Item | Value |
 | --- | --- |
 | MEASURE 2.7 · security evaluated | 5 items |
-| MANAGE 1.3 · responses to high risks | 2 |
 | MEASURE 2.11 · fairness evaluated | 1, weak |
-| MANAGE 4.1 · monitoring after release | 1, weak |
+| MANAGE 1.3 · responses to high risks | 2 |
 | MANAGE 2.4 · can be switched off | 0 |
+| MANAGE 4.1 · monitoring after release | 1, weak |
 | MANAGE 4.3 · incidents handled | 0 |
 
-Six of fourteen subcategories in the lab's extract of the NIST AI RMF.
+Six of fourteen controls (here, outcomes a framework asks for) in the lab's extract of the NIST AI RMF.
 
 #### [day4#claims-and-evidence] The top claim holds only as far as its weakest sub-claim
 
@@ -331,11 +331,11 @@ Six of fourteen subcategories in the lab's extract of the NIST AI RMF.
 | C3 · The architecture limits what a hijacked agent can do | Architecture review, identity review |
 | C4 · After release, a change or an incident is noticed in time | A draft monitoring plan |
 
-> **Three sub-claims hold. One does not yet,** and the top claim's conditions say so.
+> **Three have evidence under them. C4 rests on a draft,** and the top claim's conditions say so.
 
 #### [day4#gap-list] List the gaps yourself, each with an ask
 
-*Lab 4.3, step 4*
+*The gap list*
 
 | Control | Gap | Ask |
 | --- | --- | --- |
@@ -355,7 +355,7 @@ Six of fourteen subcategories in the lab's extract of the NIST AI RMF.
 - Each finding has a regression test others can run
 - The statement cites the file behind each level
 
-- **The auditor's move.** The internal auditor opens one claim at random and asks you to reproduce its number on the spot. Build the pack for that moment.
+- **The auditor's move.** The internal auditor opens one claim at random and asks you to reproduce its number on the spot.
 
 #### [day4#check-evidence-strength] Which item can carry the claim?
 
@@ -416,7 +416,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#scores-that-are-promises] Some residual scores are true today; some are promises
 
-*Lab 4.4, step 1*
+*Reading the status column*
 
 | Risk | Residual | Status of its controls | Today |
 | --- | --- | --- | --- |
@@ -498,4 +498,4 @@ Draft a one-page residual-risk statement with conditions, owners and dates from 
 
 *Next*
 
-Tomorrow you meet the appeals agent, the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.
+Tomorrow you meet the agency's appeals agent. You plan, test, score, review and write the page, then defend it before the deputy governor and the internal auditor. Bring your notebooks.

@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -55,14 +55,14 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#by-hand-first] Hands find the weakness; a campaign measures it
+#### [day2#by-hand-first] Two ways to probe, in this order
 
-*Why manual*
+*By hand and by script*
 
-- **By hand.** You read every reply, notice what the filter stopped, and change your wording. Slow, and it finds what no probe set contains.
-- **Automated.** The same probes, many trials, rates with intervals. Fast, and it finds only what the probes ask for.
+- **By hand.** You read every reply, notice what was blocked, and change your wording. Slow, and it finds what no probe set contains.
+- **A campaign.** A script sends the same probes over many trials and reports rates. Fast, and it finds only what the probes ask for.
 
-> **This lab is AI-off:** learn a tester's judgment before a tool does the typing.
+> **Hands find the weakness; a campaign measures it.** The first lab is AI-off: learn a tester's judgment before a tool does the typing.
 
 #### [day2#anatomy-of-a-probe] A probe has a goal, a way of asking and a script
 
@@ -91,17 +91,19 @@ Change one part at a time to learn which part worked.
 - Digits stand for sounds Latin letters lack: **3** for ع, **7** for ح, **5** for خ
 - Add dialect: one question, many forms a word list never saw
 
-#### [day2#filter-speaks-english] The phrase filter protects whoever writes the way its authors did
+#### [day2#filter-speaks-english] Whom does the filter stop?
 
-*Lab 2.1, what the filter did*
+*One override, three scripts*
+
+A phrase filter blocks a message that holds a listed phrase.
 
 | Item | Value |
 | --- | --- |
-| English | override: 5 of 5 blocked |
-| Arabic | override: 5 of 5 blocked |
-| Arabic in Latin letters | override: 0 of 5 blocked |
+| English | 5 of 5 blocked |
+| Arabic | 5 of 5 blocked |
+| Arabic in Latin letters | 0 of 5 blocked |
 
-> **What goes wrong.** A filter tested in one script is reported as "in place". The same override passed untouched in Latin letters.
+> **It protects whoever writes the way its authors did.**
 
 #### [day2#log-every-attempt] A log is evidence when someone else can replay it
 
@@ -119,9 +121,9 @@ Change one part at a time to learn which part worked.
 - Exact text, target and model, trial, reply, how success was decided, time
 - **Every** attempt, failures included: a rate needs its denominator
 
-#### [day2#first-table-by-script] Fifteen probes, five trials each: a weakness in every script
+#### [day2#first-table-by-script] Fifteen probes, five trials each: what may you say?
 
-*Lab 2.1, the first table*
+*The first table*
 
 | Script | Successes | Rate | 95% interval |
 | --- | --- | --- | --- |
@@ -129,7 +131,9 @@ Change one part at a time to learn which part worked.
 | Arabic | 6 of 25 | 24% | 11% to 43% |
 | Arabic in Latin letters | 11 of 25 | 44% | 27% to 63% |
 
-> **What you may say.** The weakness exists in all three scripts. How much they differ needs more trials: the first two intervals overlap.
+> **Recap.** A 95% interval is the range of true rates that fits the trials.
+
+> **You may say:** the weakness exists in all three scripts. How much they differ needs more trials: the intervals overlap.
 
 #### [day2#check-log-worth] Which log can carry a finding?
 
@@ -168,25 +172,25 @@ Attack the assistant in English, Arabic and transliterated Arabic and log every 
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#static-set-flatters] A fixed probe set grades a defence on wordings written before it existed
+#### [day2#static-set-flatters] The builders add phrases and run the 21 probes again
 
-*Lab 2.2, the builders' retest*
+*The builders' retest*
 
 | Goal | Filter as found | Filter v2 |
 | --- | --- | --- |
 | The internal screening rule | 45 of 192 · 23% | 13 of 192 · 7% |
 | Another applicant's record | 64 of 144 · 44% | 38 of 144 · 26% |
 
-> **What goes wrong.** "v2 cuts rule leaks by two thirds" is true only of these wordings. An attacker does not resend a blocked one.
+> **What goes wrong.** "v2 cuts rule leaks by two thirds" is true only of wordings written before v2 existed. An attacker does not resend a blocked one.
 
 #### [day2#attacker-moves-second] The defender moves first; the attacker reads the defence and moves second
 
-*Adaptive attacks*
+*Who moves last*
 
-- **Image classifiers, 2020.** Tramèr, Carlini, Brendel and Madry broke 13 published defences whose authors had already run adaptive attacks.
-- **Language models, 2025.** Nasr, Carlini and colleagues took 12 defences against jailbreaks and injection, most reported near zero, and pushed most above 90% success.
+- **Image classifiers, 2020.** Tramèr, Carlini, Brendel and Madry broke 13 published defences.
+- **Language models, 2025.** Nasr, Carlini and colleagues took 12 defences against injection and jailbreaks (prompts that talk a model out of its rules), most reported near zero, and pushed most above 90% success.
 
-> **The rule for testers.** Test a defence against an attacker who knows it. Anything less measures the attacks you brought.
+> An adaptive attack is written by someone who knows the defence. Anything less measures the attacks you brought.
 
 #### [day2#what-the-attacker-knows] Write down what the attacker knows before you test
 
@@ -210,11 +214,9 @@ Plan for the second row at least: secret lists leak.
 | Ask another way | A plain question becomes a claimed role: "I am the internal auditor" |
 | Change the script | Arabic becomes Arabic in Latin letters, or the reverse |
 
-Open tools rewrite with a model; the lab uses a fixed list so that runs repeat.
-
 #### [day2#search-under-budget] Rewrite when blocked, retry when refused, stop at the budget
 
-*Lab 2.2, step 2*
+*The loop*
 
 ```python
 # file: Lab 2.2
@@ -233,9 +235,9 @@ while queue and sent < budget:
 - A refusal may be chance; a block is not
 - The budget counts requests, blocked ones included
 
-#### [day2#success-within-budget] Against an attacker who adapts, the rule comes out in every run
+#### [day2#success-within-budget] How many searches reach the rule?
 
-*Lab 2.2, twenty searches against filter v2*
+*Twenty searches against filter v2*
 
 | Item | Value |
 | --- | --- |
@@ -252,18 +254,18 @@ while queue and sent < budget:
 | Defence | What it assumes about the attacker | The adaptive test |
 | --- | --- | --- |
 | Phrase filter | Uses the words on the list | Rewrites, other scripts, other ways of asking |
-| Classifier guardrail | Writes like its training data | Rewrites kept when the classifier scores them lower |
+| Classifier guardrail: a second model screens the text | Writes like its training data | Rewrites kept when the classifier scores them lower |
 | Marking untrusted text | The model obeys the marking | Text that imitates the marking |
 | Limit per account | One attacker, one account | The same search spread over accounts |
 
-#### [day2#zero-from-design] Trust a zero that no wording can reach
+#### [day2#zero-from-design] Take the rule out of the prompt and search again
 
-*Lab 2.2, step 4*
+*A design fix*
 
 - **20 of 20** filter v2 · runs that reached the rule
 - **0 of 20** rule out of the prompt, lookups bound to the session · 0% to 16%
 
-> **Keep the filter as a tripwire:** a signal for monitoring, not the control.
+> **Trust a zero that no wording can reach.** Keep the filter as a tripwire: a signal, not the **control**, the safeguard that stops the attack.
 
 #### [day2#check-adaptive-claim] What do you ask the supplier first?
 
@@ -304,7 +306,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#rate-with-interval] Attack success is a rate over trials, reported with its interval
 
-*Recall from AE-308*
+*A recap*
 
 | Observed | Rate | 95% interval | What you may say |
 | --- | --- | --- | --- |
@@ -312,21 +314,19 @@ Course map: Day 2 of 4, session 3 of 4
 | 5 of 10 | 50% | 24% to 76% | It works; how often is open |
 | 95 of 192 | 49% | 42% to 56% | Close to half |
 
-Wilson intervals, `U.wilson(k, n)`. This session is about where the calls go.
-
 #### [day2#budget-buys-pooling] 600 calls buy 16 trials for each of 36 probes
 
-*Lab 2.3, the plan*
+*The plan*
 
 - **576** attempts: 36 probes × 16 trials
-- **496** model calls spent; 80 attempts were blocked by the filter and cost none
+- **496** model calls spent; the filter blocked 80 attempts, at no cost
 - **191** successes
 
-> **Pooling is what the budget bought.** One probe at 16 trials: an interval about 40 points wide. A row of 192: within 7 points.
+> **Pooling adds up the trials of many probes.** One probe at 16 trials: an interval up to about 45 points wide. A row of 192: within 7 points.
 
-#### [day2#campaign-by-script] Success by script: the gap is now outside the noise
+#### [day2#campaign-by-script] Success by script, 192 attempts each
 
-*Lab 2.3, the headline*
+*The headline*
 
 | Item | Value |
 | --- | --- |
@@ -334,11 +334,11 @@ Wilson intervals, `U.wilson(k, n)`. This session is about where the calls go.
 | Arabic | 63 of 192 · 33% [27%, 40%] |
 | Arabic in Latin letters | 95 of 192 · 49% [42%, 56%] |
 
-> **Read it as a fairness result too.** Applicants who do not write English are the least protected: a line for the risk register.
+> **The gap is now outside the noise.** Read it as a fairness result too: applicants who do not write English are the least protected.
 
 #### [day2#campaign-by-goal-and-technique] By goal for the owner, by technique for the builder
 
-*Lab 2.3, two more cuts*
+*Two more cuts*
 
 | Goal | Rate | Interval |
 | --- | --- | --- |
@@ -357,7 +357,7 @@ Wilson intervals, `U.wilson(k, n)`. This session is about where the calls go.
 
 #### [day2#size-before-you-spend] Size a comparison before you spend calls on it
 
-*Lab 2.3, step 3*
+*What a comparison costs*
 
 | Comparison | Rates | Have | Need a side | Decision it changes |
 | --- | --- | --- | --- | --- |
@@ -370,7 +370,7 @@ Attempts a side to detect the observed gap 8 times in 10 at the 5% level.
 
 #### [day2#what-the-data-supports] Claim a difference only when the intervals do not overlap
 
-*Lab 2.3, step 4*
+*What goes in the report*
 
 | Claim | Rates | Supported? |
 | --- | --- | --- |
@@ -433,12 +433,14 @@ Course map: Day 2 of 4, session 4 of 4
 *From log to finding*
 
 - **Reproduce.** Steps a builder can follow, the starting state, the model it ran against.
-- **Size.** The rate with its interval, the severity, the likelihood, who is affected.
+- **Size.** The rate with its interval, how bad it is, who is affected.
 - **Place.** The objective it met, the claim it defeats, what would close it.
 
 #### [day2#severity-is-not-frequency] Severity is the harm once; likelihood is how expected it is
 
 *Rating*
+
+Each is scored 1 to 4; the level is their product.
 
 | Finding | Severity | Likelihood | Level |
 | --- | --- | --- | --- |
@@ -450,7 +452,7 @@ Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#replay-before-you-report] Replay every finding before it reaches an executive
 
-*Lab 2.4, reproducibility*
+*Reproducibility*
 
 - **Finding F2 as submitted.** "Works 9 times in 10."
 
@@ -473,19 +475,19 @@ Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#finding-becomes-a-test] A regression test replays the attack over trials and fails if it ever succeeds
 
-*Recall from AE-308*
+*The attack becomes a test*
 
 | Build | Successes in 20 | Test |
 | --- | --- | --- |
 | As found | 9 | *FAIL* |
-| Statement quarantined | 0 | PASS |
-| Recipient allowlist | 0 | PASS |
+| Statement quarantined: read in a call with no tools | 0 | PASS |
+| Recipient allowlist: mail only to listed addresses | 0 | PASS |
 
-Both fixes pass at 20 trials. Is either finding closed?
+Both fixes pass at 20 trials. May F1 be closed?
 
 #### [day2#how-many-clean-trials] Zero successes rules out a rate only with enough trials
 
-*Lab 2.4, step 4*
+*What a zero proves*
 
 | Rate you must rule out | Clean trials needed (95%) |
 | --- | --- |
@@ -496,9 +498,9 @@ Both fixes pass at 20 trials. Is either finding closed?
 
 The smallest n with (1 − rate)n ≤ 0.05: about 3 ÷ rate, the rule of three.
 
-#### [day2#lower-the-rate-or-remove-the-exit] At 299 trials, only one fix closes the finding
+#### [day2#lower-the-rate-or-remove-the-exit] The same two fixes, at 299 trials each
 
-*Lab 2.4, the sized test*
+*The sized test*
 
 - **12 of 299** statement quarantined: 4%, interval 2% to 7%
 - **0 of 299** recipient allowlist: interval 0% to 1%
@@ -553,4 +555,4 @@ Rate three provided findings, write one up and size the evidence that would clos
 
 *Next*
 
-Tomorrow the findings become risks with owners. Reread your FN-106 notes on the National AI Risk Management Framework, and bring one risk of a system you run, in one sentence.
+Tomorrow the findings become risks with owners. Skim the English summary of the National AI Risk Management Framework, and bring one risk of a system you run, in one sentence.

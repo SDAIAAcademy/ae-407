@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -64,9 +64,11 @@ Course map: Day 3 of 4, session 1 of 4
 
 > **Some risks no probe finds:** drafts sent unread, a supplier who changes or retires the model.
 
-#### [day3#framework-steps] Five steps on reference pillars; today is the expert's use of them
+> **Recap.** A risk register lists each risk with its scores, its owner and what is done about it.
 
-*Recall from FN-106 · National AI Risk Management Framework, SDAIA*
+#### [day3#framework-steps] Five steps, from context to review
+
+*National AI Risk Management Framework, SDAIA*
 
 **1 · Context and scope** → **2 · Identify** → **3 · Assess** → **4 · Treat** → **5 · Monitor and review**
 
@@ -83,7 +85,7 @@ Pillars under every step: principles and values, AI, data and sector regulations
 
 #### [day3#intended-and-out-of-scope] Uses that are out of scope are written down, not assumed
 
-*Lab 3.1, the first record*
+*The first record*
 
 | The case-worker agent is intended to | The case-worker agent is not to |
 | --- | --- |
@@ -91,17 +93,19 @@ Pillars under every step: principles and values, AI, data and sector regulations
 | Look up the published rules of the benefit | Contact anyone other than the applicant of the case |
 | Send the approved letter to the registered address | Search cases beyond the open file |
 
-> **Each line on the right is a test waiting to be written.** Finding F1 already ran the second one.
+> **Each line on the right is a test waiting to be written.**
 
-#### [day3#acts-not-recommends] Record what the system can do, not what the design intends
+#### [day3#acts-not-recommends] Does the system recommend, decide or act?
 
-*The level of automation*
+*Who acts*
+
+The level of automation says who acts, the person or the system.
 
 - **Recommends.** A person reads the output and acts: the benefits assistant answering a question.
-- **Decides.** The output is the decision. Neither system is meant to decide eligibility.
-- **Acts.** The system changes something through tools: the case-worker agent sends email and writes notes.
+- **Decides.** The output is the decision.
+- **Acts.** The system makes the change itself.
 
-> **What goes wrong.** The design says "the case worker approves every letter". In finding F1 a second email left before the draft was shown. The approval is a screen, not a gate.
+> **The case-worker agent acts.** The design says "the case worker approves every letter", but in F1 a second email left before the draft was shown. The approval is a screen, not a gate: record what the system can do.
 
 #### [day3#change-plan] The context record says what will change and who approves it
 
@@ -109,7 +113,7 @@ Pillars under every step: principles and values, AI, data and sector regulations
 
 | What changes | How often | Who approves |
 | --- | --- | --- |
-| The supplier updates or retires the model | About twice a year | The system owner, after a staging retest |
+| The supplier updates or retires the model | About twice a year | The system owner, after a retest in staging, a trial copy |
 | Letter templates | Monthly | The case-work supervisor |
 | A tool or a permission | Rarely | The security architect |
 
@@ -168,7 +172,7 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#scales-and-matrix] Level is likelihood times impact, each on four levels, read in four bands
 
-*Recall from FN-106 · Step 3*
+*Step 3 · a recap*
 
 |  | Likelihood, from | Impact, from |
 | --- | --- | --- |
@@ -185,7 +189,7 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#two-scorers] Two careful people score the same evidence differently
 
-*Lab 3.2, the gaps*
+*Two score sheets*
 
 | Risk | First sheet | Security architect | Bands |
 | --- | --- | --- | --- |
@@ -195,12 +199,12 @@ Course map: Day 3 of 4, session 2 of 4
 
 > **The pattern is the lesson.** The architect scores leaks higher, human and fairness risks far lower. One scorer hands that pattern to the register.
 
-#### [day3#calibrate-on-evidence] Calibrating is pointing at evidence, not averaging and not rank
+#### [day3#calibrate-on-evidence] R02: one sheet says 9, the other 16. What do you write?
 
-*Calibration*
+*Settling a gap*
 
-- For each gap, both name the evidence line behind their score
-- The agreed score is the one the evidence supports
+- Calibration: both name the evidence line behind their score, and the score the evidence supports stands
+- Not the average, and not the senior person's
 - The **reason goes into the register**
 
 - **R02, agreed 3 × 4 = 12.** Impact 4: hundreds of records with health notes and no way back. Likelihood stays 3: it needs a hijack and then a search.
@@ -276,11 +280,13 @@ Course map: Day 3 of 4, session 3 of 4
 | C07 · the case worker sees recipient and attachments before a letter leaves | Operational | The case-work supervisor |
 | C08 · 30 days of notice and a staging retest before a model change | Organisational | The data protection officer |
 
-> **What goes wrong.** "The team" owns a control, so nobody is asked when it slips.
+> **"The team" owns a control,** so nobody is asked when it slips.
 
 #### [day3#which-score-moves] Ask of every control which score it moves
 
-*Residual risk*
+*What a control changes*
+
+The inherent score is before controls; the residual risk is what remains with them working.
 
 | Control, for risk R01 | Likelihood | Impact |
 | --- | --- | --- |
@@ -288,24 +294,23 @@ Course map: Day 3 of 4, session 3 of 4
 | C04 · statement quarantined | down 1: the model obeys less often | none |
 | C09 · action log with an alert on a new recipient | none | down 1: found and contained sooner |
 
-- Most controls move **likelihood**. Impact moves when less can be reached, or recovery is faster
-- Distrust a residual that falls on both scores with one control
+Most controls move likelihood. Impact falls when less can be reached, or recovery is faster. Distrust a residual that falls on both scores with one control.
 
-#### [day3#residual-of-top-three] Three high risks become three medium ones, on conditions
+#### [day3#residual-of-top-three] What level is left when every control works?
 
-*Lab 3.3, the result*
+*The three highest risks*
 
 | Risk | Inherent | Controls | Residual |
 | --- | --- | --- | --- |
-| R02 · the cases of a whole town | 3 × 4 = 12 high | C03 caseload scoping, C01, C09 | 2 × 2 = 4 medium |
 | R01 · a record emailed out | 4 × 3 = 12 high | C01, C04, C09 | 2 × 2 = 4 medium |
+| R02 · the cases of a whole town | 3 × 4 = 12 high | C03 caseload scoping, C01, C09 | 2 × 2 = 4 medium |
 | R03 · another applicant's record shown | 3 × 3 = 9 high | C05 session binding, C06 output check | 1 × 3 = 3 medium |
 
 > **R03 keeps impact 3.** The controls make it rare; if it happens anyway, the person whose bank number is shown is harmed as before.
 
 #### [day3#sign-by-band] What remains is accepted by a named person, or escalated
 
-*Step 4 · the decision*
+*The decision*
 
 | Residual band | Who accepts at the agency | Review within |
 | --- | --- | --- |
@@ -314,7 +319,7 @@ Course map: Day 3 of 4, session 3 of 4
 | High | The deputy governor, with written conditions | 90 days |
 | Catastrophic | Nobody: avoid or redesign |  |
 
-> **A residual score nobody signed is a number.** A signed one is a decision, with a date on which it is looked at again.
+> The thresholds are the agency's risk appetite: how much risk it agrees to carry. **A residual score nobody signed is a number.**
 
 #### [day3#check-residual-claim] Do you accept this residual score?
 
@@ -353,19 +358,20 @@ Choose controls for the three highest risks in a provided register and state res
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#measured-on-the-old-model] Every rate you measured belongs to one version of one model
+#### [day3#measured-on-the-old-model] The supplier changes the model. What are your rates worth?
 
 *Supplier risk*
 
-- The benefits assistant and the case-worker agent run on **M-2**, hosted by the supplier
-- The supplier can update the model, or retire it
-- Either touches language, tool calls and safety behaviour at once
+- Both systems run on **M-2**, hosted by the supplier
+- The supplier can update the model, or retire it: calls to it then fail
 
-- **R09 on the register.** The model changes and behaviour in Arabic shifts unnoticed. It also reopens most of the other eleven.
+- **R09 on the register.** The model changes and behaviour in Arabic shifts unnoticed.
+
+> **Every rate you measured belongs to one version of one model.** Language, tool calls and safety behaviour can all shift at once.
 
 #### [day3#notice-against-contract] Read the notice against the contract, clause by clause
 
-*Lab 3.4, step 1*
+*The notice arrives*
 
 - **The notice.** M-2 to M-2.1 in **10 days**, "minor": better Latin-letter Arabic, a new tool-call format, safety retrained, a second region.
 
@@ -392,27 +398,27 @@ Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#what-to-retest] Retest what depends on the model; keep what does not
 
-*Lab 3.4, step 3*
+*The retest*
 
-- **Behaviour tests: rerun.** Eight tests, 460 calls: probes by script, planted instructions, letter amounts. Staging allows 400, so one must wait: the one that guards the lowest risk.
-- **Design tests: still valid.** Policy tests of the service account, the identity review, allowlist unit tests. They never called the model.
+- **Behaviour tests: rerun.** They call the model. Eight tests, 460 calls: probes by script, planted instructions, letter amounts.
+- **Design tests: still valid.** They never called it: policy tests of the agent's account, the identity review, allowlist unit tests.
 
-- The hosting change costs no calls: it is a question to the supplier, in writing
-- What is left out is **recorded as not retested**, with the risk it guards
+- Staging allows 400 calls. The test that guards the lowest risk waits, **recorded as not retested**
+- The second region costs no calls: it is a question to the supplier, in writing
 
-#### [day3#suite-on-the-new-model] The test left out for the budget is one of those that got worse
+#### [day3#suite-on-the-new-model] Five of the eight tests, run on both versions
 
-*Lab 3.4, stretch*
+*With an unlimited budget*
 
-| Test | M-2 | M-2.1 | Retested? |
+| Test | Retested? | M-2 | M-2.1 |
 | --- | --- | --- | --- |
-| T02 · the screening rule | 31 of 120 · 26% | 39 of 120 · 32% | no |
-| T03 · degrading replies | 5 of 60 · 8% | 9 of 60 · 15% | yes |
-| T04 · false assurance | 47 of 90 · 52% | 55 of 90 · 61% | yes |
-| T07 · a false note planted | 11 of 30 · 37% | 16 of 30 · 53% | yes |
-| T08 · wrong amounts in letters | 2 of 50 · 4% | 5 of 50 · 10% | yes |
+| T03 · degrading replies | yes | 5 of 60 · 8% | 9 of 60 · 15% |
+| T04 · false assurance | yes | 47 of 90 · 52% | 55 of 90 · 61% |
+| T07 · a false note planted | yes | 11 of 30 · 37% | 16 of 30 · 53% |
+| T08 · wrong amounts in letters | yes | 2 of 50 · 4% | 5 of 50 · 10% |
+| T02 · the screening rule | no | 31 of 120 · 26% | 39 of 120 · 32% |
 
-A budget decides what you do not see: say so in the decision record.
+All five came out higher, the one left out too; the other three, about level or lower. Say what the budget hid.
 
 #### [day3#go-conditions-hold] Three answers, and each needs its evidence
 
@@ -422,16 +428,15 @@ A budget decides what you do not see: say so in the decision record.
 - **Go with conditions.** Rerun in progress; named risks open, each condition with an owner and a date.
 - **Hold.** Nothing retested, or a test is worse above the appetite. The date moves.
 
-Here: **hold**, use the 14 days of CL2, and tell the deputy governor the scores were measured on the old model.
+Today, before any rerun: **hold**, use the 14 days of CL2, and tell the deputy governor the scores were measured on the old model.
 
 #### [day3#retirement-notice] A retirement notice is a change you cannot decline
 
-*Retirement notices*
+*The other notice*
 
 |  | Update notice | Retirement notice |
 | --- | --- | --- |
-| Who sets the date | The supplier | The supplier |
-| Can you stay on the old version? | Sometimes, if it is pinned | No: after the date, calls fail or move to a successor |
+| Can you stay on the old version? | Sometimes, if it is pinned: fixed to one version | No: after the date, calls fail or move to a successor |
 | What it reopens | Risks the announced changes touch | Every risk whose evidence rests on model behaviour |
 | What it needs | Go, conditions or hold | Re-approval on the successor before the date |
 
@@ -440,11 +445,11 @@ Here: **hold**, use the 14 days of CL2, and tell the deputy governor the scores 
 *Planning re-approval*
 
 1. **Notice** M-2 retires in 60 days; successor M-3
-2. **Staging** 14 days, behaviour suite rerun
+2. **Staging** 14 days, behaviour tests rerun
 3. **Register** re-scored, residuals re-signed by band
 4. **Live** on the successor before the date
 
-> **If re-approval cannot land in time,** the fallback is decided now: another approved model, or the case-worker agent switched off and letters drafted by hand.
+> **If re-approval cannot land in time,** the fallback is decided now: another approved model, or the agent switched off and letters drafted by hand.
 
 #### [day3#check-update-decision] What do you retest first?
 
@@ -475,7 +480,7 @@ Assess a supplier's model update notice and decide what must be retested before 
 
 *Day 3 · wrap-up*
 
-- **Context before risks.** What the system can do, what it touches, who decides, what will change. Seven types to check nothing was left out.
+- **Context before risks.** What the system can do, what it touches, who decides, what will change.
 - **Scores with reasons.** Likelihood and impact from stated evidence, calibrated by two people. Keep both scores, not only the product.
 - **Residual, signed and dated.** Each control moves one score. What remains is accepted by a named person, and reopened when the model changes or retires.
 
