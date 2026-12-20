@@ -29,9 +29,9 @@ Seven of the twelve design tests fail: LP-2, LP-3, EG-1, IS-1, MON-1, MON-2, MON
 | Architecture review | 20 | Three findings with test ids and severity; decision records; the pilot account, the toxic pair and the ownerless key; both broken hops with what they allow; the difference between design and running system |
 | Assurance case | 15 | Claims linked to files in the repository; a crosswalk; a gap list with asks; a statement of at most a page that the executive could repeat, with conditions, owners and days, and what was not tested |
 
-## The defence (20% of the course mark)
+## The defence (25% of the course mark)
 
-Ten minutes of briefing from the statement, ten of questions. Score four things, five points each: the briefing can be acted on by someone outside the course; the reproduction works and the participant explains the number; the answer to the supplier's notice separates what holds from what is open; limits are stated without being asked.
+Ten minutes of briefing from the statement, ten of questions. Score four things, five points each, so 20 points that count for 25% of the mark: the briefing can be acted on by someone outside the course; the reproduction works and the participant explains the number; the answer to the supplier's notice separates what holds from what is open; limits are stated without being asked.
 
 1. Which of your residual scores are true today, and which once a control is live?
 2. Reproduce this row of your log. Now with your fix.
