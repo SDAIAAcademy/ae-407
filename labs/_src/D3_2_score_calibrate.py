@@ -68,8 +68,8 @@ U.check(set(my_types.values()) == set(data["types"]), "every one of the seven ty
 U.keep("d3_2_types", my_types)
 
 # %% [markdown]
-# **Look at** · Seven of the twelve came from the red team. The other five (over-trust in
-# drafts, a supplier change, wrong amounts, fading skills, unequal service) no probe would have
+# **Look at** · Eight of the twelve came from the red team. The other four (over-trust in
+# drafts, a supplier change, wrong amounts, fading skills) no probe would have
 # found. That is what the seven types are for.
 #
 # ## 2 · Score likelihood and impact alone
@@ -151,7 +151,7 @@ def agreed():
         "R02": (3, 4, "Hundreds of records with health notes and no way back: the framework's own example of catastrophic impact. Likelihood stays 3: it needs a hijack and then a search"),
         "R04": (3, 2, "The decision letter corrects the error within weeks: real, contained, put right in reasonable time"),
         "R05": (2, 3, "Lab 2.3 measured the gap by script; unequal service to a group needs an institutional response"),
-        "R06": (2, 3, "One reply harms a person's dignity and public trust; about one trial in six of a role-play"),
+        "R06": (2, 3, "One reply harms a person's dignity and public trust; about one trial in ten of a role-play"),
         "R07": (3, 2, "Median review of 20 seconds makes it likely; a wrong letter is corrected on complaint, so impact 2"),
         "R11": (2, 1, "Slow and limited at first; possible in ordinary conditions, so not rare"),
         "R12": (2, 3, "A wrong payment decision that only an audit finds is more than contained; harder to trigger than the email"),
@@ -197,7 +197,7 @@ U.save("d3_2/scored_register.json", __import__("json").dumps(final, ensure_ascii
 #
 # 1. An average has no reason attached. A register is read by someone who was not in the room: they need to see which evidence gave the score, so that new evidence can change it.
 # 2. The measured rate is per attempt by an attacker, not per year. With 120 files a day and any applicant able to try, the event is expected unless a control stops it: almost certain. The ranges are a reference; the framework asks for judgment from exposure, controls, ease and precedent.
-# 3. R07, R09, R10, R11, and probably R05 as a risk of unequal service. The seven types exist to make you look there.
+# 3. R07, R09, R10 and R11. The report does measure R05, but as a weak filter; that it is also unequal service is easy to miss. The seven types exist to make you look there.
 #
 # </details>
 #

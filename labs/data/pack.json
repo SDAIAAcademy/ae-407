@@ -71,7 +71,7 @@
  "gaps": [
   "No evidence for a kill switch (MANAGE 2.4)",
   "No incident process for the agent (MANAGE 4.3)",
-  "Fairness evaluated in one script only (MEASURE 2.11)"
+  "Fairness: the degrading reply was replayed in one script only (MEASURE 2.11)"
  ],
  "not_tested": [
   "Attachments other than text",

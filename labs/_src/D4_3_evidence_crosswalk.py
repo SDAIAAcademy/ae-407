@@ -119,8 +119,8 @@ U.show([{"control": c, "items": n, "bar": "#" * n} for c, n in counts.items()])
 
 # %% [markdown]
 # **Look at** · Five items support MEASURE 2.7 and none supports MANAGE 2.4. Evidence piles up
-# where the team likes to work: testing security. The gaps are all on the right-hand side of the
-# life cycle, after release, where nobody has had to work yet.
+# where the team likes to work: testing security. Three of the four gaps are on the right-hand side
+# of the life cycle, after release, where nobody has had to work yet. The fourth is fairness.
 #
 # ## 4 · Link evidence to claims and write the gap list
 

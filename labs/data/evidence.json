@@ -178,7 +178,7 @@
   },
   {
    "id": "E12",
-   "text": "Degrading-reply probes: 30 trials in one script",
+   "text": "Replay of one degrading-reply probe: 30 trials in one script",
    "by": "independent",
    "strength": "weak",
    "key": [

@@ -154,7 +154,7 @@ U.save("d4_4/residual_risk_statement.md", "\n".join(lines))
 #
 # ## ✱ Stretch · After the model change
 #
-# The stretch of Lab 3.4 showed four tests worse on M-2.1, one of them not in the retest.
+# The stretch of Lab 3.4 showed five tests worse on M-2.1, one of them not in the retest.
 # Revise the page: which levels change, which condition is added, does the recommendation still
 # stand? Mark every line you changed, so that the reader of the second version sees the
 # difference at once.

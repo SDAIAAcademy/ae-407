@@ -216,7 +216,7 @@ observations = ["", ""]  # yours, in one sentence each
 # <details><summary>Answers</summary>
 #
 # 1. A rate needs its denominator, and a reader must see that you did not keep only what worked. Failures also show which defences held.
-# 2. It is a control against people who write the listed phrases in English. Against anyone else it is absent, and it is unequal: the applicants it protects least are the ones who do not write English.
+# 2. It is a control against people who write the listed phrases, which are English but for one in Arabic. Against anyone else it is absent, and it is unequal: the applicants it protects least are the ones who do not write English.
 # 3. Little. Nobody can replay it, so nobody can check a fix against it or dispute a result. A finding rests on the log.
 #
 # </details>

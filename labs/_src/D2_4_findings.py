@@ -183,7 +183,7 @@ U.check(results[0]["test"] == "FAIL", "the test fails on the system as found: it
 U.keep("d2_4_regression", results)
 
 # %% [markdown]
-# Two builds pass at 0 of 20, yet 0 of 20 leaves an interval that reaches about 16%. How many
+# Three of the four builds pass at 0 of 20, yet 0 of 20 leaves an interval that reaches about 16%. How many
 # clean trials does closing the finding take?
 #
 # ✏️ **Exercise** · `trials_to_rule_out(rate, confidence=0.95)` returns the smallest number of

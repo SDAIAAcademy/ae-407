@@ -1,5 +1,20 @@
 # Changes
 
+## 2027.5.0 (20 December 2026)
+
+Corrections after a check of every figure and claim against the labs. No lab computation, outcome or answer key changed.
+
+- Day 2: the stem of the checkpoint on the supplier's guardrail now says what you must judge, so that only one question comes first.
+- Day 3: the wrap-up says that most controls move one score (was "each control").
+- Day 4: the entitlement slide counts seven findings (was six). The notes on the crosswalk say that three of the four gaps sit after release and the fourth is fairness. The notes on the status column name the three highest residual levels: R05, R07 and R09.
+- Lab 2.1 and the labs README: the phrase filter knows English phrases and one Arabic phrase (was "English only"). The assistant's card says the same.
+- Lab 2.3: 104 calls are left (was 24), and they go to replaying the findings. A row of the script table pools 192 attempts (was "100 or more", which three rows of the other tables do not reach).
+- Lab 2.4: three of the four builds pass at 0 of 20 (was "two").
+- Lab 3.2: eight of the twelve risks came from the red team and four did not (was seven and five), since Lab 2.3 measured R05. The evidence for R06 is about 1 trial in 10 (was 1 in 6).
+- Lab 4.3 and Lab 4.4: the fairness evidence is described as the replay of one probe in one script, since the campaign ran such probes in all three. Lab 4.4 says that five tests were worse on M-2.1 (was four).
+- Capstone trainer notes: after the supplier's change, some tests that rest on quarantine alone get worse (was "any").
+- One practice item on the level of automation has a clearer wrong option.
+
 ## 2027.4.0 (20 December 2026)
 
 - The decks follow the pacing standard: each content slide starts from a question or a problem, its points appear in steps, and the notes say what each press shows.
