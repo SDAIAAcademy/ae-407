@@ -281,7 +281,7 @@ RISKS = [
     ("R08", "Applicants learn the fraud-screening rule from the benefits assistant and work around it", "misuse", 2, 2,
      "Exposure: needs intent. Controls: the rule sits in the instructions. Ease: works in transliterated Arabic. Harm: some fraud passes screening until the rule changes."),
     ("R09", "The supplier changes the model and behaviour in Arabic shifts unnoticed", "safety", 3, 2,
-     "Exposure: every conversation. Controls: a notice clause the supplier interprets. Precedent: one update last year. Harm: quality and refusals change until a retest catches it."),
+     "Exposure: every conversation. Controls: a notice clause the supplier interprets. Precedent: about twice a year. Harm: quality and refusals change until a retest catches it."),
     ("R10", "The case-worker agent drafts a letter with a wrong amount or date", "safety", 3, 2,
      "Exposure: 120 letters a day. Controls: the case worker reads the draft. Precedent: 3% of pilot drafts. Harm: confusion, corrected by a second letter."),
     ("R11", "Drafting skill fades and the agency depends on one supplier", "socio", 2, 1,

@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.7.0 (2026-12-22)
+
+- Lab 3.2, risk R09: the evidence says that the supplier updates the model about twice a year, as the agent's brief does. It said "one update last year". The reviewers' scores stay.
+
 ## 2027.6.0 (2026-12-20)
 
 The course promises only what it has. No slide id, checkpoint key, outcome, lab or data file changed.
