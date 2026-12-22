@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "day1"
 day: 1
 language: "en"
