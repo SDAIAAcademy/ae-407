@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.7.1"
+version: "2027.7.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-407/index.html"
@@ -233,4 +233,4 @@ An assurance pack for an unseen synthetic system (test plan, attack logs, findin
 
 SDAIA Academy · AI Engineering Track · AI Assurance, Red Teaming and Governance for Engineering Leads
 
-Course version 2027.7.1 · engine 1.1.2 · built 2026-12-24 · commit 3fc8f1d
+Course version 2027.7.2 · engine 1.1.2 · built 2026-12-24 · commit a708989

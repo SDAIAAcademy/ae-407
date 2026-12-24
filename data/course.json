@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-24T03:03:07Z",
-    "version": "2027.7.1",
-    "commit": "3fc8f1d"
+    "at": "2026-12-24T07:39:55Z",
+    "version": "2027.7.2",
+    "commit": "a708989"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-407",
     "code": "AE-407",
-    "version": "2027.7.1",
+    "version": "2027.7.2",
     "title": "AI Assurance, Red Teaming and Governance for Engineering Leads",
     "tagline": "Plan and run a bilingual red-team exercise, assess the risk with the national framework, review the architecture and brief the accountable executive on what remains",
     "description": "Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.",
