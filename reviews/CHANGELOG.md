@@ -5,6 +5,7 @@
 No outcome, slide id, lab, data or question changed.
 
 - Capstone notes: the Expert level is named as the badge's, not the track's.
+- Capstone notes: say the deadline of the follow-up task aloud as a date.
 
 ## 2027.7.1 (2026-12-24)
 
