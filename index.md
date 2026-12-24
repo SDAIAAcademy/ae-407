@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.7.0"
+version: "2027.7.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-407/index.html"
@@ -17,7 +17,7 @@ Plan and run a bilingual red-team exercise, assess the risk with the national fr
 
 Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.
 
-**Who it is for:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
+**Who it is for:** Practitioners. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -233,4 +233,4 @@ An assurance pack for an unseen synthetic system (test plan, attack logs, findin
 
 SDAIA Academy · AI Engineering Track · AI Assurance, Red Teaming and Governance for Engineering Leads
 
-Course version 2027.7.0 · engine 1.1.2 · built 2026-12-22 · commit 8418149
+Course version 2027.7.1 · engine 1.1.2 · built 2026-12-24 · commit 3fc8f1d

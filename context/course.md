@@ -1,7 +1,7 @@
 ---
 course: "AI Assurance, Red Teaming and Governance for Engineering Leads"
 code: "AE-407"
-version: "2027.7.0"
+version: "2027.7.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Plan and run a bilingual red-team exercise, assess the risk with the national fr
 
 Participants lead the assurance of AI systems that act on an organisation's data. For a fictional regional public benefits agency, the case organisation, with a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters, they plan and run a red-team exercise in Arabic and English, manually and with automated probes, assess the risks with the National AI Risk Management Framework, review the security architecture for agent identity, least privilege, isolation and egress, and assemble an assurance case that ends in a residual-risk briefing. Targets run in a sandbox on synthetic case data. Hardening a single application is AE-308.
 
-- **Audience:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
+- **Audience:** Practitioners. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 - **Prerequisites:** AE-308 Securing Language Model and Agent Applications; AE-303 Evaluation-Driven Development for Language Model Applications; Has written a threat model for a system they built; Reads a risk register and the national 4 by 4 likelihood and impact matrix, as taught in FN-106
 - **Case study:** A regional public benefits agency: A fictional regional agency that pays family, disability and housing benefits. Its assurance team, led by the head of AI assurance, examines two systems before the deputy governor signs for them: a bilingual benefits assistant and a case-worker agent that reads case files and drafts letters. Both run in a sandbox on 300 synthetic case files written with a fixed seed; no real person, case or address is described.
 
