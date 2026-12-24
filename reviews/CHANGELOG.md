@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.7.1 (2026-12-24)
+
+No slide, lab, data, outcome or question changed.
+
+- The audience line now opens with "Practitioners", the word the Academy uses for people who do, or are training to do, the hands-on work of a field. It said "Specialists". Who the course is for has not changed.
+
 ## 2027.7.0 (2026-12-22)
 
 - Lab 3.2, risk R09: the evidence says that the supplier updates the model about twice a year, as the agent's brief does. It said "one update last year". The reviewers' scores stay.

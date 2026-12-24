@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-407",
   "code": "AE-407",
-  "version": "2027.7.0",
+  "version": "2027.7.1",
   "lang": "en",
   "title": {
     "en": "AI Assurance, Red Teaming and Governance for Engineering Leads",
@@ -17,7 +17,7 @@
     "name": "AI Engineering",
     "level": "Expert"
   },
-  "audience": "Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
+  "audience": "Practitioners. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
   "prerequisites": [
     "AE-308 Securing Language Model and Agent Applications",
     "AE-303 Evaluation-Driven Development for Language Model Applications",
