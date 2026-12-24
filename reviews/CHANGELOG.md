@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.7.2 (2026-12-24)
+
+No outcome, slide id, lab, data or question changed.
+
+- Capstone notes: the Expert level is named as the badge's, not the track's.
+
 ## 2027.7.1 (2026-12-24)
 
 No slide, lab, data, outcome or question changed.
